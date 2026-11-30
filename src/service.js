@@ -99,6 +99,7 @@ export function validatePre(p, { short = false, takes }) {
   if (!SECTOR_IDS.has(sector)) errors.activity = 'required';
   const role = p.get('role') || '';
   if (!ROLE_IDS.has(role)) errors.role = 'required';
+  const roleOther = role === 'other' ? clip(p.get('role_other'), 80) : '';   // "Other" carries what they typed: stored as other:<text>
   if (p.get('consent_aggregate') !== '1') errors.consent_aggregate = 'required';
   const goalOther = clip(p.get('goal_other'), 80);
   const goals = [...new Set(p.getAll('goal'))].filter((g) => GOAL_IDS.has(g)).map((g) => (g === 'other' && goalOther ? 'other:' + goalOther : g));   // pick as many as you like; 'Something else' carries what they wrote
@@ -111,7 +112,7 @@ export function validatePre(p, { short = false, takes }) {
   return {
     errors,
     clean: {
-      first_name: first, surname, email: email || null, country, sector, activities, role,
+      first_name: first, surname, email: email || null, country, sector, activities, role: roleOther ? 'other:' + roleOther : role,
       project: short ? null : clip(p.get('project'), 140) || null,
       goal: short ? null : goal || null, goals: short ? [] : goals, memory: clip(p.get('memory'), 140) || null, values,
       contact_opt_in: short ? false : p.get('contact_opt_in') === '1',

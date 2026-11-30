@@ -86,6 +86,35 @@
   }
   initEnding();
   // after "Lock it in" the ending replaces the questions in the SAME page, so the music keeps playing right through (it only stops when they leave the page)
+  // ---- optional: send a readable copy of a finished onboarding to YOUR collector (a Google Sheet web app: see docs/COLLECT_TO_GOOGLE_SHEET.md). Only runs when the site was built with one. ----
+  function labelOf(inp) { var s = inp && inp.nextElementSibling; if (!s) return ''; var n = s.firstChild; return String((n && n.nodeType === 3 ? n.textContent : s.textContent) || '').replace(/\s+/g, ' ').trim(); }
+  function sendRecord(rec) {
+    var url = window.CCA_COLLECT_URL; if (!url) return Promise.resolve();
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec), keepalive: true }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { if (!j || j.ok !== true) throw new Error('x'); });
+  }
+  function outbox() { try { return JSON.parse(load('cca-outbox') || '[]'); } catch (e) { return []; } }
+  function flush() {
+    var q = outbox(); if (!q.length || !window.CCA_COLLECT_URL) return;
+    var rec = q[0]; sendRecord(rec).then(function () { var cur = outbox().filter(function (r) { return r.id !== rec.id; }); store('cca-outbox', cur.length ? JSON.stringify(cur) : null); flush(); }).catch(function () {});
+  }
+  function collect(form, code) {
+    if (!window.CCA_COLLECT_URL) return;
+    var v = function (n) { var e = form.elements[n]; return e && e.value ? e.value : ''; };
+    var chosen = function (n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? labelOf(c) : ''; };
+    var many = function (n) { return [].slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(labelOf).filter(Boolean); };
+    var rec = { id: String(Date.now()) + Math.random().toString(36).slice(2, 7), time: new Date().toISOString(), code: code || '', language: doc.documentElement.lang || 'en',
+      first_name: v('first_name'), surname: v('surname'), email: v('email'), country: v('country'),
+      role: chosen('role') + (v('role_other') ? ': ' + v('role_other') : ''),
+      activities: many('activity').concat([].slice.call(form.querySelectorAll('input[name="activity"][value^="custom:"]')).map(function (i) { return i.value.slice(7); })).join('; '),
+      goals: many('goal').concat(v('goal_other') ? [v('goal_other')] : []).join('; '), memory: v('memory') };
+    [].slice.call(form.querySelectorAll('input[name$="_stance"]')).forEach(function (i) {
+      var id = i.name.replace(/^t_|_stance$/g, ''); if (rec[id + '_choice'] !== undefined) return;
+      rec[id + '_choice'] = chosen('t_' + id + '_stance'); rec[id + '_strength'] = chosen('t_' + id + '_strength'); rec[id + '_level'] = chosen('t_' + id + '_level');
+    });
+    rec.consent = form.querySelector('input[name=consent_aggregate]:checked') ? 'yes' : '';
+    var q = outbox(); q.push(rec); store('cca-outbox', JSON.stringify(q)); flush();
+  }
+  flush();
   function goDone(url) {
     fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (t) {
       var d = new DOMParser().parseFromString(t, 'text/html'), m = d.querySelector('main'), cur = doc.querySelector('main');
@@ -161,6 +190,15 @@
     });
   }
 
+  // ---- role "Other": a box opens to say what they mean ----
+  var roleBox = form.querySelector('[data-role-other]');
+  if (roleBox) [].slice.call(form.querySelectorAll('input[name=role]')).forEach(function (r) { r.addEventListener('change', function () {
+    var isOther = form.querySelector('input[name=role][value=other]').checked; roleBox.hidden = !isOther;
+    var t = roleBox.querySelector('input'), st = r.closest('[data-step]'), nx = form.querySelector('[data-next]');
+    if (nx) nx.hidden = !isOther;
+    if (isOther && t) setTimeout(function () { try { t.focus(); } catch (x) {} }, 60);
+  }); });
+
   // ---- values: max 3 ----
   [].slice.call(form.querySelectorAll('[data-maxcheck]')).forEach(function (g) {
     var max = +g.getAttribute('data-maxcheck'), msg = g.querySelector('[data-maxmsg]');
@@ -224,10 +262,15 @@
       else addCustom(q.value);
     });
     addRow.addEventListener('click', function () { addCustom(q.value); q.focus(); });
+    // "Other" opens a box: what they type becomes their own entry
+    var ob2 = box.querySelector('[data-acts-other]');
+    if (ob2) { var oi2 = ob2.querySelector('input'), add2 = function () { if (norm(oi2.value)) { addCustom(oi2.value); oi2.value = ''; ob2.hidden = true; } };
+      ob2.querySelector('button').addEventListener('click', add2);
+      oi2.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); add2(); } }); }
     list.addEventListener('change', function () {
       // "Other" is a doorway, not a pick: it opens the box where they type their own
-      var oth = list.querySelector('input[value="other_activity"]');
-      if (oth && oth.checked) { oth.checked = false; q.value = ''; q.placeholder = IS_FR ? '\u00c9crivez-le ici, puis touchez Ajouter' : 'Type it here, then tap Add'; filter(); list.scrollTop = 0; q.focus(); }
+      var oth = list.querySelector('input[value="other_activity"]'), ob = box.querySelector('[data-acts-other]');
+      if (oth && oth.checked && ob) { oth.checked = false; ob.hidden = false; var oi = ob.querySelector('input'); setTimeout(function () { try { oi.focus(); } catch (x) {} }, 60); }
       refresh();
     });
     az.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return; var h = list.querySelector('[data-letter="' + b.getAttribute('data-jump') + '"]'); if (h) list.scrollTop = h.offsetTop; });
@@ -286,6 +329,7 @@
   form.addEventListener('click', function (e) {
     var st = steps[cur];
     if (!st || !st.hasAttribute('data-auto') || !e.target || e.target.type !== 'radio' || !st.contains(e.target) || st.classList.contains('locking')) return;
+    if (e.target.name === 'role' && e.target.value === 'other') return;   // "Other" opens a box to explain, so it never auto-advances
     st.classList.add('locking');
     var chosen = e.target.closest('label');
     [].slice.call(st.querySelectorAll('label.choice, label.chip')).forEach(function (l) { l.classList.toggle('fade', l !== chosen); });
@@ -328,7 +372,7 @@
     sending = true; submit.disabled = true;
     var body = new URLSearchParams(new FormData(form)).toString();
     post(body, 3).then(function (j) {
-      if (j && j.ok) { store(key, null); goDone(j.redirect); return; }
+      if (j && j.ok) { store(key, null); try { collect(form, j.code); } catch (x) {} goDone(j.redirect); return; }
       if (j && j.errors) { var first = Object.keys(j.errors)[0], si = stepOf(first); if (si > -1) show(si);
         errBox.textContent = (j.message || T.fix); errBox.hidden = false; return; }
       errBox.textContent = (j && j.message) || T.network; errBox.hidden = false;

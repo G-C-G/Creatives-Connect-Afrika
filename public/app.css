@@ -480,3 +480,9 @@ body.q .lang-btns .btn{padding:11px 16px;font-size:14px;min-height:0;flex:1 1 au
 body.q .choices.detail small i.one{font-size:13.5px;line-height:1.25}
 html[lang=fr] body.q .choices.detail small i.one{font-size:12.5px;line-height:1.2}
 @media (max-height:620px){html[lang=fr] body.q .roles .chip span{min-height:36px;padding:6px 10px;font-size:13.5px;line-height:1.15}}
+
+/* "Other" opens a box to say what they mean */
+body.q .other-box{margin:10px 0 0}
+body.q .other-box input{width:100%;box-sizing:border-box;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 14px;border:0;border-radius:0;background:#fff;color:#111;border-bottom:3px solid #111}
+body.q .other-box.row{display:flex;gap:8px}body.q .other-box.row input{flex:1}body.q .other-box.row .btn{padding:10px 16px;min-height:0;white-space:nowrap}
+@media (max-height:620px){body.q .roles .chips{gap:5px}body.q .roles .chip span{min-height:36px;padding:6px 12px}body.q .other-box{margin-top:6px}}

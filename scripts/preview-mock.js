@@ -16,7 +16,7 @@
       if (/\/(start|door)$/.test(path)) {
         var p = new URLSearchParams(opts.body), code = String(1000 + Math.floor(Math.random() * 9000));
         set(KEY, JSON.stringify({ name: (p.get('first_name') || '').trim(), code: code }));
-        return json({ ok: true, redirect: p.get('lang') === 'fr' ? 'done.fr.html' : 'done.html' });
+        return json({ ok: true, code: code, redirect: p.get('lang') === 'fr' ? 'done.fr.html' : 'done.html' });
       }
       if (/\/play\/check$/.test(path)) {
         var b = JSON.parse(opts.body), me = reg();

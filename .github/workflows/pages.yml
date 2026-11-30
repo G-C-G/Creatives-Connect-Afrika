@@ -2,6 +2,7 @@
 # One-time setup in GitHub: Settings > Pages > Source: "GitHub Actions". Then every push to the branches below (or "Run workflow") updates the demo.
 # The demo INCLUDES the songs and voice clips (decided by the owner). They are other people's recordings and are served publicly with the demo:
 # clear the rights before wider sharing. To leave them out, add "--no-audio" to the build line below.
+# Optional: set a repository variable COLLECT_URL (a Google Sheet web app address, see docs/COLLECT_TO_GOOGLE_SHEET.md) and every finished onboarding is also sent there.
 name: Publish demo to GitHub Pages
 on:
   push:
@@ -23,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: node --disable-warning=ExperimentalWarning --test test/*.test.js
-      - run: node --disable-warning=ExperimentalWarning scripts/build-preview.js _site --site=https://g-c-g.github.io/Creatives-Connect-Afrika/
+      - run: node --disable-warning=ExperimentalWarning scripts/build-preview.js _site --site=https://g-c-g.github.io/Creatives-Connect-Afrika/ ${{ vars.COLLECT_URL && format('--collect={0}', vars.COLLECT_URL) || '' }}
       - run: touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

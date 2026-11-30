@@ -138,7 +138,7 @@ export const en = {
   'err.network': 'Could not send. Your answers are saved on this phone. Tap Submit again to retry.',
   'err.server': 'Something went wrong. Please try again.',
   'err.invalid': 'Please check this entry.',
-  'goal.write': 'Write it here', 'goal.other': 'Other',
+  'goal.write': 'Write it here', 'goal.other': 'Other', 'other.role': 'Tell us what describes you', 'other.act': 'Tell us what you do',
   'lang.q': 'Do you want to continue in French?', 'lang.q.fr': 'Voulez-vous continuer en fran\u00e7ais ?',
 };
 

@@ -138,7 +138,7 @@ function activitiesPicker(S, E, lang) {
     <div class="acts-body"><div class="acts-list" data-acts-list>${letters.map((L) => h`<p class="acts-h" data-letter="${L}">${L}</p>${list.filter((a) => first(a) === L).map((a) => h`<label class="act" data-label="${fold(a.lab).toLowerCase()}"><input type="checkbox" name="activity" value="${a.id}" ${picked.has(a.id) ? 'checked' : ''}><span>${a.lab}</span></label>`)}`)}
       <p class="acts-none" data-acts-none hidden>${t(lang, 'q.sector.none')}</p></div>
       <div class="acts-az" data-acts-az aria-hidden="true">${letters.map((L) => h`<button type="button" data-jump="${L}" tabindex="-1">${L}</button>`)}</div></div>
-    <div data-acts-custom></div>${fieldErr(E, 'activity', lang)}</div>`;
+    <div data-acts-custom></div><div class="other-box row" data-acts-other hidden><input type="text" maxlength="60" placeholder="${t(lang, 'other.act')}" aria-label="${t(lang, 'other.act')}" data-acts-other-in><button type="button" class="btn" data-acts-other-add>${t(lang, 'q.sector.add')}</button></div>${fieldErr(E, 'activity', lang)}</div>`;
 }
 
 export function preForm({ takes, facts = [], S = new URLSearchParams(), E = {}, short = false, lang = 'en' }) {
@@ -148,7 +148,7 @@ export function preForm({ takes, facts = [], S = new URLSearchParams(), E = {}, 
     ask({ k: t(lang, 'who.k'), title: t(lang, 'q.name.t'), hint: t(lang, 'q.name.h'),
       body: h`${bigInput('first_name', S, E, lang, { required: true, autocomplete: 'given-name', label: t(lang, 'about.first') })}
         ${bigInput('surname', S, E, lang, { required: true, autocomplete: 'family-name', label: t(lang, 'about.surname') })}` }, lang),
-    ask({ k: t(lang, 'q.role.k'), title: t(lang, 'q.role.t'), hint: t(lang, 'q.role.h'), auto: true, body: h`<div class="roles">${chipPick('role', ROLES, S, lang)}</div>${fieldErr(E, 'role', lang)}` }, lang),
+    ask({ k: t(lang, 'q.role.k'), title: t(lang, 'q.role.t'), hint: t(lang, 'q.role.h'), auto: true, body: h`<div class="roles">${chipPick('role', ROLES, S, lang)}</div><div class="other-box" data-role-other ${S.get('role') === 'other' ? '' : 'hidden'}><input type="text" name="role_other" maxlength="80" placeholder="${t(lang, 'other.role')}" value="${S.get('role_other') ?? ''}" aria-label="${t(lang, 'other.role')}"></div>${fieldErr(E, 'role', lang)}` }, lang),
     ask({ k: t(lang, 'q.sector.k'), title: t(lang, 'q.sector.t'), hint: t(lang, 'q.sector.h'), body: activitiesPicker(S, E, lang) }, lang),
     ask({ k: t(lang, 'q.goal.k'), title: t(lang, 'q.goal.t'), hint: t(lang, 'q.goal.h'), body: h`<div class="goals" data-atleast>${chipMulti('goal', GOALS, S, lang)}<div class="goal-other" data-goal-other ${(S.getAll ? S.getAll('goal') : []).includes('other') ? '' : 'hidden'}><input type="text" name="goal_other" maxlength="80" placeholder="${t(lang, 'goal.write')}" value="${S.get ? (S.get('goal_other') ?? '') : ''}" aria-label="${t(lang, 'goal.other')}"></div></div>` }, lang),
     ask({ k: t(lang, 'q.memory.k'), title: t(lang, 'q.memory.t'), hint: t(lang, 'q.memory.h'), optional: true, body: bigInput('memory', S, E, lang, { max: 140, label: t(lang, 'about.memory') }) }, lang),

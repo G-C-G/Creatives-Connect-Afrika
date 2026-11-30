@@ -19,7 +19,7 @@ export const fr = {
   'q.sector.k': 'Votre univers', 'q.sector.t': 'Où évoluez-vous ?', 'q.sector.h': 'Choisissez tout ce que vous faites. Tapez pour chercher, ou parcourez de A à Z.',
   'q.sector.ph': 'Ex. réseaux sociaux', 'q.sector.add': 'Ajouter', 'q.sector.none': 'Rien trouvé. Ajoutez-le comme vous le souhaitez.', 'q.sector.picked': 'Vous avez choisi',
   'q.goal.k': 'Vos objectifs', 'q.goal.t': 'Avec quoi voulez-vous repartir ?', 'q.goal.h': 'Choisissez-en autant que vous voulez.',
-  'goal.write': 'Écrivez-le ici', 'goal.other': 'Autre',
+  'goal.write': 'Écrivez-le ici', 'goal.other': 'Autre', 'other.role': 'Dites-nous ce qui vous décrit', 'other.act': 'Dites-nous ce que vous faites',
   'q.memory.k': 'Encore une chose', 'q.memory.t': 'Qu’est-ce qui, dans le passé créatif de votre pays, mérite d’être retenu ?', 'q.memory.h': 'Facultatif. Une chanson, un film, un artiste, un moment de mode, une émission, un festival, un lieu…',
   'q.email.k': 'E-mail, facultatif', 'q.email.t': 'Où envoyons-nous votre code ?', 'q.email.h': 'Votre code et votre lien du jour 3. Passez cette étape et faites une capture d’écran de votre code.',
   'opener.pre.1': 'D’accord. Lançons le débat.', 'opener.pre.2': 'Pas question de rester entre deux chaises.', 'opener.pre.3': 'Choisissez un camp.', 'opener.pre.4': 'Presque fini.', 'opener.pre.5': 'La dernière. Faites-la compter.',

@@ -47,9 +47,9 @@ function takeTable(d) {
 // The key reading: for each take, how each kind of delegate answered (government, tourism managers, experience makers, independent creatives, visitors).
 // Cells under MIN_CELL are suppressed, and these are people who chose to answer: directional only.
 function roleByTake(d) {
-  const roleOf = new Map(d.participants.map((p) => [p.id, p.role || '']));
+  const roleOf = new Map(d.participants.map((p) => [p.id, (p.role || '').startsWith('other:') ? 'other' : (p.role || '')]));
   const label = (id) => ROLES.find((r) => r.id === id)?.en ?? (id || 'Not asked');
-  const ids = [...new Set([...ROLES.map((r) => r.id), ...d.participants.map((p) => p.role || '')])];
+  const ids = [...new Set([...ROLES.map((r) => r.id), ...d.participants.map((p) => ((p.role || '').startsWith('other:') ? 'other' : (p.role || '')))])];
   return h`<h2>What each group thinks (before the event)</h2><p class="hint">Share choosing the first option, by who they are. Groups under ${M.MIN_CELL} people are hidden.</p>
   <table><tr><th>Take</th>${ids.map((id) => h`<th>${label(id)}</th>`)}</tr>
   ${d.takes.map((t) => { const sd = sidesOf(t.id); const rs = d.responses.filter((r) => r.phase === 'pre' && r.take_id === t.id);

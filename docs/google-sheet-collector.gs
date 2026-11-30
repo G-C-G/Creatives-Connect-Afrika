@@ -1,0 +1,22 @@
+// CCA 2026: receives each finished onboarding and adds ONE ROW to this Google Sheet. No server, no database.
+// Paste this whole file into Extensions > Apps Script (in the Sheet you want the results in), then Deploy > New deployment > Web app:
+//   Execute as: Me.   Who has access: Anyone.   Copy the Web app URL: that is the collector address. See docs/COLLECT_TO_GOOGLE_SHEET.md.
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var d = JSON.parse(e.postData.contents);
+    var sh = SpreadsheetApp.getActiveSheet();
+    var head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
+    if (head.indexOf('id') > -1 && d.id) {   // a retry of a row we already have is ignored
+      var ids = sh.getRange(2, head.indexOf('id') + 1, Math.max(sh.getLastRow() - 1, 1), 1).getValues();
+      for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(d.id)) return out({ ok: true, duplicate: true });
+    }
+    Object.keys(d).forEach(function (k) { if (head.indexOf(k) < 0) head.push(k); });   // new fields become new columns
+    sh.getRange(1, 1, 1, head.length).setValues([head]);
+    sh.appendRow(head.map(function (h) { return d[h] === undefined ? '' : d[h]; }));
+    return out({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+function doGet() { return out({ ok: true, hello: 'CCA collector is running' }); }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

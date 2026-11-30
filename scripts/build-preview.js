@@ -15,6 +15,7 @@ import { COUNTRIES, ROLES, SECTORS } from '../src/content.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2];
+const COLLECT = ((process.argv.find((a) => a.startsWith('--collect=')) || '').slice(10));   // --collect=<Google Sheet web app address>: finished onboardings are also sent there
 const SITE = ((process.argv.find((a) => a.startsWith('--site=')) || '').slice(7));   // --site=<public https address>: a normal website (full pages, link-preview tags, team page) instead of the Claude artifact fragment
 if (!out) { console.error('Usage: node scripts/build-preview.js <outDir>'); process.exit(1); }
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'static', 'fonts'), { recursive: true }); mkdirSync(join(out, 'static', 'logos'), { recursive: true });
@@ -46,7 +47,7 @@ const get = async (p) => (await fetch(base + p)).text();
 const rel = (html) => html
   .replaceAll('href="/static/', 'href="static/').replaceAll('src="/static/', 'src="static/').replaceAll('data-theme="/static/', 'data-theme="static/').replaceAll('data-next-theme="/static/', 'data-next-theme="static/').replaceAll('data-audio="/static/', 'data-audio="static/').replaceAll('data-fx="/static/', 'data-fx="static/')
   .replace('data-fr-url="/start?lang=fr"', 'data-fr-url="start.fr.html"').replace('href="/start"', 'href="start.html"').replace('data-deck="/play/deck.json"', 'data-deck="deck.json"').replace('data-join="/door"', 'data-join="start.html"')
-  .replace(/<script src="static\/sfx\.js" defer>/, '<script src="static/mock.js" defer></script><script src="static/sfx.js" defer>');
+  .replace(/<script src="static\/sfx\.js" defer>/, (COLLECT ? '<script src="static/collect.js" defer></script>' : '') + '<script src="static/mock.js" defer></script><script src="static/sfx.js" defer>');
 
 const page = async (path, name, patch = (x) => x) => writeFileSync(join(out, name), patch(rel(await get(path))));
 await page('/start', 'start.html'); await page('/start?lang=fr', 'start.fr.html'); await page('/play', 'play.html');
@@ -76,6 +77,7 @@ let css = readFileSync(join(ROOT, 'public/app.css'), 'utf8').replaceAll('url(/st
 writeFileSync(join(out, 'static/app.css'), '@charset "utf-8";\n' + css);
 // static hosts may serve scripts without a charset: escape every non-ASCII character so nothing can be mis-decoded
 const ascii = (t) => t.replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+if (COLLECT) writeFileSync(join(out, 'static', 'collect.js'), 'window.CCA_COLLECT_URL = ' + JSON.stringify(COLLECT) + ';\n');
 for (const f of ['app.js', 'play.js', 'sfx.js']) writeFileSync(join(out, 'static', f), ascii(readFileSync(join(ROOT, 'public', f), 'utf8')));
 for (const f of ['instrument-serif-400.woff2', 'instrument-serif-400-italic.woff2', 'barlow-cond-800.woff2', 'barlow-cond-ext-800.woff2']) copyFileSync(join(ROOT, 'public/fonts', f), join(out, 'static/fonts', f));
 mkdirSync(join(out, 'static/audio'), { recursive: true });
