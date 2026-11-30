@@ -107,9 +107,9 @@
     pluck: function () { pluck(196, 0, 0.45); pluck(247, 0.14, 0.4); pluck(294, 0.28, 0.4); }
   };
   // the welcome song: starts from the opening tap, fades in, loops softly under the questions. No file yet (or not cleared): a short original welcome motif instead.
-  var song = null, clip = null, fx = null, fxReady = {}, songVol = 0.8, lastErr = '';
+  var song = null, clip = null, fx = null, fxReady = {}, songVol = 0.48, lastErr = '', handedOver = false, handedAt = 0, themeEls = [];
   function welcomeMotif() { kalimba(392, 0, 0.1); kalimba(494, 0.22, 0.1); kalimba(587, 0.44, 0.1); kalimba(784, 0.7, 0.11); pluck(196, 0.9, 0.35); }
-  var songLevel = 0.8, LOW = 0.2, sGain = null;
+  var songLevel = 0.48, LOW = 0.2, sGain = null;   // the opening song at about half strength; the instrumental under the questions at 20%
   // sets the song's loudness. iPhones ignore audio.volume (it stays at 1), so there the song goes through a gain node instead.
   function setSongVol(v) {
     if (!song) return; songLevel = v;
@@ -120,17 +120,19 @@
   }
   // both songs are fetched the moment the page opens, so a tap (or the page opening) only has to press play: no download wait
   var ready = {};
-  function getEl(url) { var a = ready[url]; if (a) { delete ready[url]; return a; } a = new Audio(url); a.loop = true; return a; }
+  function getEl(url) { var a = ready[url]; if (a) { delete ready[url]; } else { a = new Audio(url); a.loop = true; } if (themeEls.indexOf(a) < 0) themeEls.push(a); return a; }
+  // only ONE song may ever play: once the questions begin, anything that is not the current song is stopped (a safety net on top of the handover)
+  setInterval(function () { if (handedOver && Date.now() - handedAt > 1500) themeEls.forEach(function (e) { if (e !== song && !e.paused) { try { e.pause(); } catch (x) {} } }); }, 500);
   function fadeTo(a, v) { var n = 0, id = setInterval(function () { n++; if (a === song) setSongVol(Math.min(v, v * n / 8)); if (n >= 8) clearInterval(id); }, 50); }
   var api = {
     isOn: function () { return on; },
     // soft = an attempt before any tap (the page was just opened): if the phone refuses, stay quiet and let the caller retry on the first touch
     theme: function (url, soft) {
-      if (!on || song || stage) return;
+      if (!on || song || stage || handedOver) return;   // handedOver: the questions have begun, the opening song never comes back
       if (!url || typeof Audio === 'undefined') { if (!soft) welcomeMotif(); return; }
-      var failed = false, el = null, fb = function (err) { lastErr = (err && err.name) || (el && el.error && ('media error ' + el.error.code)) || 'refused'; if (failed) return; failed = true; if (el) ready[url] = el; song = null; if (!soft) welcomeMotif(); };   // a refused element is kept (already downloading) for the next try
+      var failed = false, el = null, fb = function (err) { lastErr = (err && err.name) || (el && el.error && ('media error ' + el.error.code)) || 'refused'; if (failed) return; failed = true; if (el) ready[url] = el; if (song === el) song = null; if (!soft) welcomeMotif(); };   // a refused element is kept (already downloading) for the next try
       try { el = song = getEl(url); song.volume = 0; song.addEventListener('error', fb, { once: true });
-        var p = song.play(); if (p && p.then) p.then(function () { fadeTo(song, songVol); }, fb); } catch (e) { fb(); }
+        var p = el.play(); if (p && p.then) p.then(function () { if (el === song) fadeTo(el, songVol); }, fb); } catch (e) { fb(); }
     },
     // from "Let's go" the song carries on under the questions, but low enough not to distract
     themeLow: function () { if (!song) return; var a = song, from = songLevel, n = 0, id = setInterval(function () { n++; if (a !== song) { clearInterval(id); return; } setSongVol(from + (LOW - from) * Math.min(1, n / 12)); if (n >= 12) clearInterval(id); }, 80); songVol = LOW; },
@@ -138,6 +140,7 @@
     themeNext: function (url) {
       if (!on || stage) return;
       if (!url || typeof Audio === 'undefined') { this.themeLow(); return; }
+      handedOver = true; handedAt = Date.now();
       var old = song, og = sGain;
       if (old) { var n = 0, v = songLevel, id = setInterval(function () { n++; var x = Math.max(0, v * (1 - n / 10)); if (og) og.gain.value = x; else { try { old.volume = x; } catch (e) {} } if (n >= 10) { clearInterval(id); try { old.pause(); } catch (e) {} } }, 70); }
       song = null; sGain = null; songVol = LOW; songLevel = 0;
