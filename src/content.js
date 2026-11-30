@@ -23,7 +23,7 @@ export const SECTORS = [
 // Who is in the room. This is the most important cut of the data: what do government and tourism managers, experience makers, independent artists and visitors each think should be invested in?
 export const ROLES = [
   opt('government', 'Government or public body'), opt('tourism_biz', 'Tourism board, hotel or venue'), opt('experience_maker', 'I create or host experiences'),
-  opt('independent', 'Independent artist or creative'), opt('visitor', 'I am a visitor or tourist'),
+  opt('independent', 'Independent artist or creative'), opt('visitor', 'I am a visitor or tourist'), opt('other', 'Other'),
 ];
 
 
@@ -176,6 +176,7 @@ export const ACTIVITIES = [
 ];
 // the wider range of people (see activities-more.js); the whole list stays A to Z
 for (const a of MORE_ACTIVITIES) if (!ACTIVITIES.some((x) => x.id === a.id)) ACTIVITIES.push(a);
+ACTIVITIES.push({ id: 'other_activity', en: 'Other', sector: 'other', fr: 'Autre' });   // tapping it takes people to the box where they type their own
 ACTIVITIES.sort((a, b) => a.en.localeCompare(b.en, 'en', { sensitivity: 'base' }));
 export const activityById = new Map(ACTIVITIES.map((a) => [a.id, a]));
 
@@ -183,7 +184,7 @@ export const GOALS = [
   opt('pan_african', 'Meet Pan-African creatives'), opt('partners', 'Find partners'), opt('collaborators', 'Find people to create with'),
   opt('funding', 'Find funding or investors'), opt('audience', 'Reach a new audience'), opt('market', 'Open new markets'),
   opt('clients', 'Win clients or customers'), opt('insight', 'Learn what is happening right now'), opt('knowledge', 'Gain knowledge and skills'),
-  opt('ideas', 'Get ideas and inspiration'), opt('decision_makers', 'Meet decision-makers'), opt('visibility', 'Get my work seen'), opt('story', 'Share my story'), opt('other', 'Something else'),
+  opt('ideas', 'Get ideas and inspiration'), opt('decision_makers', 'Meet decision-makers'), opt('visibility', 'Get my work seen'), opt('story', 'Share my story'), opt('other', 'Other'),
 ];
 
 for (const r of ROLES) if (FR_ROLES[r.id]) r.fr = FR_ROLES[r.id];
@@ -240,24 +241,23 @@ export const TAKE_SIDES = {
   T1: { agree: 'A life of meaning', disagree: 'A life of wealth' },
   T2: { agree: 'Build Africa first', disagree: 'Go global now' },
   T3: { agree: 'Do it for free', disagree: 'Stand by your price' },
+  T4: { agree: 'Go global, foreign-owned', disagree: 'Stay African-owned, unseen' },
   T5: { agree: 'People and social experiences', disagree: 'Places and spaces' },
 };
 export const sidesOf = (id, lang = 'en') => (lang === 'fr' && FR_TAKES[id]?.sides) || TAKE_SIDES[id] || null;
 // What a phone shows for those takes: a short question, then the good and the bad of BOTH options on the two tiles.
 export const TAKE_DETAIL = {
-  T1: { setup: 'Looking back at the end of your life.', stem: 'Which life would you rather have lived?',
-    agree: { eg: 'You made meaningful work that touched many lives, and lived comfortably, but never became rich', good: 'Your work mattered, and reached people for generations', bad: 'You lived unappreciated and undervalued, and never reached the wealth you could have had' },
-    disagree: { eg: 'You built the business side, and made real money', good: ['You shared it: you looked after your family and the people you love at the highest level, and then some', 'A comfort and luxury most people never see'], bad: 'You never felt completely fulfilled: you gave up your inner calling for a business that paid well but did not feel meaningful to you, and your impact stayed small' } },
-  T2: { stem: 'One budget, one year. Where does it go?',
-    agree: { good: 'Build an audience that knows you, backs you and grows with you', bad: 'It may take longer to reach the money and scale you\u2019re looking for: the market that values creatives is less prioritised here than in other countries' },
-    disagree: { good: 'Go where creatives are valued and prioritised, and the audience, money and opportunity already are', bad: 'Without a home base, you are a guest everywhere' } },
-  T3: { stem: 'A big opportunity comes, but they cannot pay for your work. Do you do it for free, or stand by your price?',
-    agree: { good: 'You get in the rooms where you can be recognised globally', bad: 'You may not grow: clients start expecting it cheap, and it gets hard to charge more later' },
-    disagree: { good: 'People respect your work and your price', bad: 'Global recognition comes slower, because people are not willing to pay Africans for their work, and you may not grow: fewer referrals, a smaller network' } },
-  // Take 5 shows reasons only (no costs): both sides can be culturally relevant, and it is a matter of what each person values.
-  T5: { stem: 'Which is more valuable to tourism and cultural experiences?',
-    agree: { eg: 'Artists, storytellers, singers, dancers, guides, craftspeople, staff', good: ['People make a place unique: their stories, music and welcome are what visitors remember', 'Social experiences turn visitors into guests, and guests into people who return'] },
-    disagree: { eg: 'Nature, architecture, cultural spaces, venues, airports', good: ['Places carry culture too: heritage, architecture and living spaces tell a country\u2019s story', 'Great spaces draw visitors and let them enjoy it their own way, with or without the crowd'] } },
+  // The headline states the dilemma; each side gets ONE line that keeps the cost in it (the pressure).
+  T1: { stem: 'At the end of your life: a life of meaning, or a life of wealth?',
+    agree: { line: 'Your work mattered, but you stayed unrecognised and never rich.' }, disagree: { line: 'You made real money, but never felt fulfilled.' } },
+  T2: { stem: 'One budget, one year: build Africa first, or go global now?',
+    agree: { line: 'A loyal home audience, but slower money.' }, disagree: { line: 'Where creatives are valued, but a guest everywhere.' } },
+  T3: { stem: 'A big opportunity can\u2019t pay you: do it free, or stand by your price?',
+    agree: { line: 'Global rooms open up, but clients expect it cheap.' }, disagree: { line: 'Your work is respected, but recognition comes slower.' } },
+  T4: { stem: 'Go global under foreign ownership, or stay African-owned and unseen?',
+    agree: { line: 'Your work reaches the world, but you don\u2019t own it.' }, disagree: { line: 'You keep control, but few ever see it.' } },
+  T5: { stem: 'What matters more to tourism: the people or the places?',
+    agree: { line: 'Artists, guides and hosts are what visitors remember.' }, disagree: { line: 'Hotels, living and social spaces, nature and heritage tell a country\u2019s story.' } },
 };
 export const detailOf = (id, lang = 'en') => (lang === 'fr' && FR_TAKES[id]?.stem ? FR_TAKES[id] : TAKE_DETAIL[id]) || null;
 // The statement as shown to a delegate: the stored English text, or its French display version.

@@ -203,7 +203,7 @@ test('take 3 is a two-option choice: its own words on the phone buttons, the sta
   assert.match(t3, /Do it for free/); assert.match(t3, /Stand by your price/); assert.doesNotMatch(t3.replace(/<legend[^>]*>.*?<\/legend>/s, ''), />Agree</, 'no Agree / Disagree on this take');
   assert.match(t3, /value="agree"/); assert.match(t3, /value="disagree"/);
   const t1 = html.split('<section class="step"').slice(1).find((x) => /name="t_T4_stance"/.test(x));
-  assert.match(t1, />Agree</); assert.match(t1, />Disagree</);
+  assert.match(t1, /Go global, foreign-owned/); assert.match(t1, /Stay African-owned, unseen/);
   c.close();
 });
 

@@ -109,7 +109,7 @@
   // the welcome song: starts from the opening tap, fades in, loops softly under the questions. No file yet (or not cleared): a short original welcome motif instead.
   var song = null, clip = null, fx = null, fxReady = {}, songVol = 0.8, lastErr = '';
   function welcomeMotif() { kalimba(392, 0, 0.1); kalimba(494, 0.22, 0.1); kalimba(587, 0.44, 0.1); kalimba(784, 0.7, 0.11); pluck(196, 0.9, 0.35); }
-  var songLevel = 0.8, LOW = 0.4, sGain = null;
+  var songLevel = 0.8, LOW = 0.2, sGain = null;
   // sets the song's loudness. iPhones ignore audio.volume (it stays at 1), so there the song goes through a gain node instead.
   function setSongVol(v) {
     if (!song) return; songLevel = v;

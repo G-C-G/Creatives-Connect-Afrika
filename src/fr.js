@@ -19,7 +19,7 @@ export const fr = {
   'q.sector.k': 'Votre univers', 'q.sector.t': 'Où évoluez-vous ?', 'q.sector.h': 'Choisissez tout ce que vous faites. Tapez pour chercher, ou parcourez de A à Z.',
   'q.sector.ph': 'Ex. réseaux sociaux', 'q.sector.add': 'Ajouter', 'q.sector.none': 'Rien trouvé. Ajoutez-le comme vous le souhaitez.', 'q.sector.picked': 'Vous avez choisi',
   'q.goal.k': 'Vos objectifs', 'q.goal.t': 'Avec quoi voulez-vous repartir ?', 'q.goal.h': 'Choisissez-en autant que vous voulez.',
-  'goal.write': 'Écrivez-le ici', 'goal.other': 'Autre chose',
+  'goal.write': 'Écrivez-le ici', 'goal.other': 'Autre',
   'q.memory.k': 'Encore une chose', 'q.memory.t': 'Qu’est-ce qui, dans le passé créatif de votre pays, mérite d’être retenu ?', 'q.memory.h': 'Facultatif. Une chanson, un film, un artiste, un moment de mode, une émission, un festival, un lieu…',
   'q.email.k': 'E-mail, facultatif', 'q.email.t': 'Où envoyons-nous votre code ?', 'q.email.h': 'Votre code et votre lien du jour 3. Passez cette étape et faites une capture d’écran de votre code.',
   'opener.pre.1': 'D’accord. Lançons le débat.', 'opener.pre.2': 'Pas question de rester entre deux chaises.', 'opener.pre.3': 'Choisissez un camp.', 'opener.pre.4': 'Presque fini.', 'opener.pre.5': 'La dernière. Faites-la compter.',
@@ -52,14 +52,14 @@ export const fr = {
 
 export const FR_ROLES = {
   government: 'Gouvernement ou organisme public', tourism_biz: 'Office de tourisme, hôtel ou lieu', experience_maker: 'Je crée ou j’organise des expériences',
-  independent: 'Artiste ou créatif indépendant', visitor: 'Je suis visiteur ou touriste',
+  independent: 'Artiste ou créatif indépendant', visitor: 'Je suis visiteur ou touriste', other: 'Autre',
 };
 
 export const FR_GOALS = {
   pan_african: 'Rencontrer des créatifs panafricains', partners: 'Trouver des partenaires', collaborators: 'Trouver des personnes avec qui créer',
   funding: 'Trouver des financements ou des investisseurs', audience: 'Toucher un nouveau public', market: 'Ouvrir de nouveaux marchés',
   clients: 'Gagner des clients', insight: 'Comprendre ce qui se passe en ce moment', knowledge: 'Acquérir des connaissances et des compétences',
-  ideas: 'Trouver des idées et de l’inspiration', decision_makers: 'Rencontrer des décideurs', visibility: 'Faire connaître mon travail', story: 'Partager mon histoire', other: 'Autre chose',
+  ideas: 'Trouver des idées et de l’inspiration', decision_makers: 'Rencontrer des décideurs', visibility: 'Faire connaître mon travail', story: 'Partager mon histoire', other: 'Autre',
 };
 
 export const FR_ACTIVITIES = {
@@ -98,23 +98,21 @@ export const FR_ACTIVITIES = {
 
 // The five takes (the stored English text stays as it is). stem / setup / eg / good / bad mirror TAKE_DETAIL; sides mirror TAKE_SIDES.
 export const FR_TAKES = {
-  T1: { text: 'Quelle vie auriez-vous préféré avoir vécue ?', sides: { agree: 'Une vie pleine de sens', disagree: 'Une vie de richesse' },
-    setup: 'En repensant à la fin de votre vie.', stem: 'Quelle vie auriez-vous préféré avoir vécue ?',
-    agree: { eg: 'Un travail porteur de sens, qui a touché de nombreuses vies. Vous avez vécu confortablement, sans jamais devenir riche', good: 'Votre travail a compté et a touché des gens pendant des générations', bad: 'Vous avez vécu sans reconnaissance, et vous n’avez jamais atteint la richesse que vous auriez pu avoir' },
-    disagree: { eg: 'Vous avez bâti le côté business et gagné beaucoup d’argent', good: ['Vous avez partagé : vous avez pris soin de votre famille et de vos proches au plus haut niveau, et bien plus', 'Un confort et un luxe que la plupart ne verront jamais'], bad: 'Vous ne vous êtes jamais senti(e) pleinement épanoui(e) : vous avez renoncé à votre vocation pour une entreprise rentable mais sans sens pour vous, et votre impact est resté limité' } },
-  T2: { text: 'Un budget, un an. Où va-t-il ?', sides: { agree: 'Construire l’Afrique d’abord', disagree: 'Viser le monde maintenant' },
-    stem: 'Un budget, un an. Où va-t-il ?',
-    agree: { good: 'Bâtissez un public qui vous connaît, vous soutient et grandit avec vous', bad: 'Cela peut prendre plus de temps pour atteindre l’argent et l’échelle que vous recherchez : le marché qui valorise les créatifs est moins prioritaire ici que dans d’autres pays' },
-    disagree: { good: 'Allez là où les créatifs sont valorisés et prioritaires, et où se trouvent déjà le public, l’argent et les opportunités', bad: 'Sans port d’attache, vous êtes un invité partout' } },
-  T3: { text: 'Une grande opportunité se présente, mais ils ne peuvent pas payer votre travail. Le faites-vous gratuitement, ou tenez-vous à votre prix ?', sides: { agree: 'Le faire gratuitement', disagree: 'Tenir à votre prix' },
-    stem: 'Une grande opportunité se présente, mais ils ne peuvent pas payer votre travail. Le faites-vous gratuitement, ou tenez-vous à votre prix ?',
-    agree: { good: 'Vous entrez dans les salles où vous pouvez être reconnu(e) à l’échelle mondiale', bad: 'Vous risquez de ne pas progresser : les clients s’habituent à payer peu, et il devient difficile d’augmenter vos tarifs plus tard' },
-    disagree: { good: 'Les gens respectent votre travail et votre prix', bad: 'La reconnaissance mondiale vient plus lentement, car les gens ne sont pas prêts à payer les Africains pour leur travail, et vous risquez de ne pas progresser : moins de recommandations, un réseau plus petit' } },
-  T4: { text: 'Je préférerais voir le travail africain rayonner dans le monde sous propriété étrangère plutôt que de rester 100 % africain et invisible.' },
-  T5: { text: 'Qu’est-ce qui a le plus de valeur pour le tourisme et les expériences culturelles ?', sides: { agree: 'Les gens et les expériences sociales', disagree: 'Les lieux et les espaces' },
-    stem: 'Qu’est-ce qui a le plus de valeur pour le tourisme et les expériences culturelles ?',
-    agree: { eg: 'Artistes, conteurs, chanteurs, danseurs, guides, artisans, personnel', good: ['Ce sont les gens qui rendent un lieu unique : leurs histoires, leur musique et leur accueil sont ce que les visiteurs retiennent', 'Les expériences sociales transforment les visiteurs en invités, et les invités en personnes qui reviennent'] },
-    disagree: { eg: 'Nature, architecture, espaces culturels, salles, aéroports', good: ['Les lieux portent aussi la culture : le patrimoine, l’architecture et les espaces vivants racontent l’histoire d’un pays', 'De beaux espaces attirent les visiteurs et leur permettent d’en profiter à leur façon, avec ou sans la foule'] } },
+  T1: { text: 'À la fin de votre vie : une vie pleine de sens, ou une vie de richesse ?', sides: { agree: 'Une vie pleine de sens', disagree: 'Une vie de richesse' },
+    stem: 'À la fin de votre vie : une vie pleine de sens, ou une vie de richesse ?',
+    agree: { line: 'Votre travail a compté, mais vous êtes resté(e) sans reconnaissance, jamais riche.' }, disagree: { line: 'Vous avez gagné beaucoup d’argent, mais jamais senti(e) épanoui(e).' } },
+  T2: { text: 'Un budget, un an : construire l’Afrique d’abord, ou viser le monde maintenant ?', sides: { agree: 'Construire l’Afrique d’abord', disagree: 'Viser le monde maintenant' },
+    stem: 'Un budget, un an : construire l’Afrique d’abord, ou viser le monde maintenant ?',
+    agree: { line: 'Un public fidèle chez vous, mais un argent plus lent.' }, disagree: { line: 'Là où les créatifs sont valorisés, mais sans port d’attache.' } },
+  T3: { text: 'Une grande opportunité, mais sans paiement : gratuit, ou à votre prix ?', sides: { agree: 'Le faire gratuitement', disagree: 'Tenir à votre prix' },
+    stem: 'Une grande opportunité, mais sans paiement : gratuit, ou à votre prix ?',
+    agree: { line: 'Les portes du monde s’ouvrent, mais les clients attendront du pas cher.' }, disagree: { line: 'Votre travail est respecté, mais la reconnaissance vient plus lentement.' } },
+  T4: { text: 'Rayonner dans le monde sous propriété étrangère, ou rester africain et invisible ?', sides: { agree: 'Rayonner, sous propriété étrangère', disagree: 'Rester africain, invisible' },
+    stem: 'Rayonner dans le monde sous propriété étrangère, ou rester africain et invisible ?',
+    agree: { line: 'Votre travail touche le monde, mais il ne vous appartient plus.' }, disagree: { line: 'Vous gardez le contrôle, mais peu de gens le voient.' } },
+  T5: { text: 'Qu’est-ce qui compte le plus pour le tourisme : les gens ou les lieux ?', sides: { agree: 'Les gens et les expériences sociales', disagree: 'Les lieux et les espaces' },
+    stem: 'Qu’est-ce qui compte le plus pour le tourisme : les gens ou les lieux ?',
+    agree: { line: 'Artistes, guides et hôtes : c’est ce dont les visiteurs se souviennent.' }, disagree: { line: 'Hôtels, lieux de vie et de rencontre, nature et patrimoine : ils racontent l’histoire d’un pays.' } },
 };
 
 // Countries where the "continue in French?" question is offered (names exactly as in COUNTRIES). French is official in most of them; the Maghreb and Mauritius use it widely.

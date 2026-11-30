@@ -88,7 +88,7 @@ test('/me ("what did I say?") is closed until switched on, then shows only your 
   const tok = await c.csrf();
   await c.call('/admin/me/toggle', { auth: true, body: { csrf: tok, value: '1' } });
   let html = await (await c.call('/me?t=tok-a')).text();
-  assert.ok(html.includes('What you said') && html.includes('Agree') && html.includes('Give me the microphone'));
+  assert.ok(html.includes('What you said') && html.includes('Go global, foreign-owned') && html.includes('Give me the microphone'));
   assert.ok(!html.includes('Eli') && !html.includes('tok-e'), 'never anyone else');
   html = await (await c.call('/me?t=tok-d')).text();
   assert.ok(html.includes('A life of wealth') && html.includes('I feel strongly'), 'Di chose the second option, strength 3');

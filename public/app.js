@@ -224,7 +224,12 @@
       else addCustom(q.value);
     });
     addRow.addEventListener('click', function () { addCustom(q.value); q.focus(); });
-    list.addEventListener('change', function () { refresh(); });
+    list.addEventListener('change', function () {
+      // "Other" is a doorway, not a pick: it opens the box where they type their own
+      var oth = list.querySelector('input[value="other_activity"]');
+      if (oth && oth.checked) { oth.checked = false; q.value = ''; q.placeholder = IS_FR ? '\u00c9crivez-le ici, puis touchez Ajouter' : 'Type it here, then tap Add'; filter(); list.scrollTop = 0; q.focus(); }
+      refresh();
+    });
     az.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return; var h = list.querySelector('[data-letter="' + b.getAttribute('data-jump') + '"]'); if (h) list.scrollTop = h.offsetTop; });
     refresh(); filter();
   });

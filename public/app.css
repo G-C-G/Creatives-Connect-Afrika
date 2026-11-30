@@ -473,3 +473,10 @@ body.q .lang-btns .btn{padding:11px 16px;font-size:14px;min-height:0;flex:1 1 au
   html[lang=fr] body.q .choices.detail .choice span small{font-size:11.2px}
   html[lang=fr] body.q .choices.two.big.detail .choice span{font-size:17px;padding:5px 9px}
 }
+
+/* a chosen answer turns BLACK: red would read as "wrong" */
+.choice input:checked+span,.chip input:checked+span,.choice.locked span,.chip.locked span,body.q .choice.locked span,body.q .chip.locked span,.act input:checked+span,.opt.locked{background:#111;border-color:#111;color:#fff}
+.choices.detail small i.one{display:block;font-style:normal;font-size:14px;line-height:1.3;opacity:.85;margin:0}
+body.q .choices.detail small i.one{font-size:13.5px;line-height:1.25}
+html[lang=fr] body.q .choices.detail small i.one{font-size:12.5px;line-height:1.2}
+@media (max-height:620px){html[lang=fr] body.q .roles .chip span{min-height:36px;padding:6px 10px;font-size:13.5px;line-height:1.15}}
