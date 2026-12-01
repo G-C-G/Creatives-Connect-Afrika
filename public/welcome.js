@@ -310,7 +310,7 @@
   var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You matched four landmarks to their country and their crowd', tone: 'gap', ans: 'M', need: 3, needAll: 6, decoys: ['Morocco'],
     q: 'The hard one, part 1. Connect each landmark to its country.',
     match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'Egypt' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'Ghana' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'lalibela', name: 'Lalibela’s rock churches', country: 'Ethiopia' }],
-    then: { mood: 'The money', q: 'Part 2. Connect each landmark to how many visitors it gets a year.', need: 3, decoys: ['About 500,000'],
+    then: { mood: 'The visitors', q: 'Part 2. Connect each landmark to how many visitors it gets a year.', need: 3, decoys: ['About 500,000'],
       match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'About 2.5 million' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'About 120,000' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'About 78,000' }, { art: 'lalibela', name: 'Lalibela', country: 'About 40,000' }] },
     line: 'Giza is about 2.5 million visitors a year (in 2016 its tickets brought in about EGP 47 million on 1.57 million visits). Cape Coast Castle drew about 120,000 in 2024. Great Zimbabwe reported about 78,000. Lalibela about 40,000 a year before the conflict. In Accra, the Nkrumah park took about GH¢10 million from 266,000 visitors in 2025.',
     learn: 'A landmark earns from visitors, tickets and what they spend nearby. Ghana’s castles run on a fraction of Giza’s crowd, and their own agency has said it lacks the money to conserve them. Counting, caring for and marketing them is the investment.' };
@@ -427,8 +427,8 @@
           var pnl = h('div', { class: 'wg-reveal ok tone-' + R.tone }), miss = here.filter(function (x) { return !x.ok; });
           pnl.appendChild(h('p', { class: 'wg-verdict', text: 'Part 1 \u00b7 ' + right_n + ' of ' + pairs.length }));
           var pl = h('ul', { class: 'wg-pairs' }); if (!miss.length) pl.appendChild(h('li', { class: 'ok', text: '\u2713 Every one right.' })); miss.forEach(function (x) { pl.appendChild(h('li', { class: 'miss', text: '\u2717 ' + x.P.name + ': ' + x.P.country })); }); pnl.appendChild(pl);
-          pnl.appendChild(h('p', { class: 'wg-line', text: 'Now put a number on them. How many people visit each one in a year?' }));
-          var go2 = h('button', { type: 'button', class: 'wg-btn', text: 'Next: the money' });
+          pnl.appendChild(h('p', { class: 'wg-line', text: 'Now count the crowds. How many people visit each one in a year?' }));
+          var go2 = h('button', { type: 'button', class: 'wg-btn', text: 'Next: the visitors' });
           go2.addEventListener('click', function () { s('tick'); var q2 = root.querySelector('.wg-q'), m2 = root.querySelector('.wg-mood'); if (q2) { q2.textContent = R.then.q; q2.classList.remove('small'); } if (m2) m2.textContent = R.then.mood; area.innerHTML = ''; matchRound(area, R.then, i, { R: R, right: right_n, pairs: here }); });
           pnl.appendChild(go2); area.innerHTML = ''; area.appendChild(pnl);
         }, 1100);
