@@ -60,6 +60,17 @@ Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tuni
 
 Revenue per landmark is mostly NOT published. The game asks for visitors where revenue isn't known. To add the revenue guess you asked for, we need a source per site.
 
+## Round structure now
+Round 1 is always the easy connect-the-pictures game (African Renaissance Monument to Senegal, Arch 22 to The Gambia, Independence Arch to Ghana, Table Mountain to South Africa; needs 4 of 4). Round 4 is always the hard one (Great Mosque of Djenne to Mali, Lalibela rock churches to Ethiopia, Great Zimbabwe to Zimbabwe, Meroe pyramids to Sudan; needs 3 of 4, constant `need` in public/welcome.js). Rounds 2, 3 and 5 draw at random from the question bank (wonder and picture / cost / horizon and distance).
+
+| Item | Fact | Care needed (UNVERIFIED) |
+|---|---|---|
+| Djenne | Great Mosque of Djenne, Mali: largest mud-brick building in the world; Old Towns of Djenne are UNESCO-listed (1988). | Confirm "largest" claim wording. |
+| Lalibela | Rock-hewn churches, Ethiopia, 12th-13th century, UNESCO 1978. | Strong. |
+| Great Zimbabwe | Stone city, Zimbabwe, built roughly 11th-15th century, UNESCO 1986. | "About 800 years" is approximate. |
+| Meroe | Sudan has more pyramids than Egypt (over 200 across Nubian sites); war since April 2023 has stopped visits. | Counts vary (200 to 250+); confirm. Sensitive: war is ongoing. |
+| Drawings | All landmark pictures are my own simple silhouettes, not photographs. | Swap in licensed photos if wanted. |
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).

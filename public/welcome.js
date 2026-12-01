@@ -17,6 +17,10 @@
     arch22: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M56 112 L56 44 L76 44 L76 112Z"/><path d="M124 112 L124 44 L144 44 L144 112Z"/><rect x="48" y="30" width="104" height="16"/><path d="M84 30 L88 12 L112 12 L116 30Z"/><rect x="92" y="2" width="16" height="12"/><rect x="82" y="66" width="36" height="46" opacity=".25"/></svg>',
     accra: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M40 112 L40 60 Q40 22 100 22 Q160 22 160 60 L160 112 L138 112 L138 62 Q138 44 100 44 Q62 44 62 62 L62 112Z"/><polygon points="100,2 105,15 119,15 108,23 112,37 100,29 88,37 92,23 81,15 95,15"/></svg>',
     table: '<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 120 L0 92 L30 78 L44 40 L60 36 L150 34 L168 40 L186 72 L200 84 L200 120Z"/><path d="M60 36 L150 34" stroke="currentColor" stroke-width="2" fill="none"/><path d="M96 94 L120 38" stroke="#111" stroke-width="2" fill="none"/><rect x="104" y="64" width="10" height="7" fill="#111" transform="rotate(-24 109 67)"/></svg>',
+    djenne: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M20 112 L20 58 L180 58 L180 112Z" opacity=".8"/><path d="M26 58 L36 20 L42 12 L48 20 L58 58Z"/><path d="M84 58 L94 14 L100 4 L106 14 L116 58Z"/><path d="M142 58 L152 20 L158 12 L164 20 L174 58Z"/><g stroke="#111" stroke-width="2"><path d="M30 40 h10 M30 50 h10 M96 30 h8 M96 42 h8 M96 52 h8 M146 40 h10 M146 50 h10"/></g><rect x="88" y="84" width="24" height="28" fill="#111" opacity=".5"/></svg>',
+    lalibela: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="0" width="200" height="22" opacity=".45"/><path d="M10 22 L24 110 L176 110 L190 22Z" opacity=".25"/><path d="M84 110 L84 82 L62 82 L62 62 L84 62 L84 44 L116 44 L116 62 L138 62 L138 82 L116 82 L116 110Z"/><path d="M84 44 L100 32 L116 44Z"/><g fill="#111"><rect x="94" y="52" width="12" height="16" rx="6"/><rect x="68" y="68" width="8" height="10" rx="4"/><rect x="124" y="68" width="8" height="10" rx="4"/></g></svg>',
+    zimbabwe: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M8 112 L8 74 Q100 36 192 74 L192 112Z"/><path d="M118 62 L126 24 L146 24 L154 70Z" opacity=".95"/><path d="M122 44 h28 M120 54 h32" stroke="#111" stroke-width="2.5" fill="none"/><path d="M20 96 Q100 62 180 96" stroke="#111" stroke-width="2.5" fill="none"/></svg>',
+    meroe: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="108" width="200" height="12" opacity=".45"/><path d="M14 108 L34 40 L54 108Z"/><path d="M58 108 L84 22 L110 108Z"/><path d="M114 108 L132 52 L150 108Z" opacity=".85"/><path d="M154 108 L170 62 L186 108Z" opacity=".7"/><path d="M84 22 L110 108 L90 108Z" fill="#111" opacity=".25"/></svg>',
     pyramid: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="110" width="200" height="10" opacity=".45"/><path d="M20 110 L82 22 L144 110Z"/><path d="M82 22 L144 110 L102 110Z" opacity=".5"/><path d="M118 110 L152 62 L186 110Z" opacity=".8"/></svg>'
   };
 
@@ -204,6 +208,20 @@
     ]
   ];
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
+  // ---- connect-the-pictures rounds (the childhood game): drag a line from a picture to its country ----
+  var MATCH_EASY = { id: 'M-symbols', mood: 'The symbols', tag: '4 of 4', stop: 'You matched Africa’s great symbols to their countries', tone: 'wonder', ans: 'M', need: 4,
+    q: 'Connect each picture to its country. Drag a line, or tap a picture then a country.',
+    match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'table', name: 'Table Mountain, Cape Town', country: 'South Africa' }],
+    line: 'Three of these are national monuments built after independence. Only one is a natural wonder.',
+    learn: 'Every country has a symbol it wants the world to know. Few of them have been told to the world well.' };
+  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four of Africa’s world-heritage sites', tone: 'gap', ans: 'M', need: 3,
+    q: 'The hard one. Connect each World Heritage landmark to its country. Three of four wins it.',
+    match: [{ art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
+    line: 'Djenné: the largest mud-brick building in the world. Lalibela: churches carved down into the rock in the 1200s. Great Zimbabwe: a stone city built about 800 years ago. Meroë: Sudan has more pyramids than Egypt, over 200, and few people know it. War since 2023 has shut the door on visitors.',
+    learn: 'Africa’s most extraordinary places are famous to the few who have been. Most of the world, and many Africans, cannot place them. That gap is the market.' };
+
+  // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
+  SLOTS = [[MATCH_EASY], SLOTS[0].concat(SLOTS[1]), SLOTS[2], [MATCH_HARD], SLOTS[4].concat(SLOTS[3])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
     return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });
@@ -255,7 +273,59 @@
     var area = h('div', { class: 'wg-area' }); root.appendChild(area);
     options(area, R, i);
   }
+  // ---- the matching board ----
+  var NS = 'http://www.w3.org/2000/svg';
+  function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+  function matchRound(area, R, i) {
+    var pairs = R.match, order = shuffle(pairs.map(function (_, k) { return k; })), link = {}, pend = null, drag = null;
+    var wrap = h('div', { class: 'wg-match' }), svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wg-lines');
+    var left = h('div', { class: 'wg-mcol' }), right = h('div', { class: 'wg-mcol' }), lc = [], rc = [], locked = false;
+    pairs.forEach(function (P, k) { var c = h('button', { type: 'button', class: 'wg-mc', 'aria-label': 'Picture ' + (k + 1), html: '<span class="wg-art">' + ART[P.art] + '</span>' }); lc.push(c); left.appendChild(c); });
+    order.forEach(function (k, pos) { var c = h('button', { type: 'button', class: 'wg-mr', text: pairs[k].country }); rc.push(c); right.appendChild(c); });
+    wrap.appendChild(svg); wrap.appendChild(left); wrap.appendChild(right);
+    var go = h('button', { type: 'button', class: 'wg-btn', text: 'Lock it in', disabled: 'disabled' });
+    area.appendChild(wrap); area.appendChild(go);
+    function mid(el, side) { var r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(); return { x: (side === 'r' ? r.right : r.left) - w.left, y: r.top + r.height / 2 - w.top }; }
+    function line(a, b, cls) { var l = doc.createElementNS(NS, 'line'); l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y); l.setAttribute('class', cls || ''); svg.appendChild(l); }
+    function paint(extraTo) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      Object.keys(link).forEach(function (k) { var ok = locked ? (order[link[k]] === +k ? ' good' : ' bad') : ''; line(mid(lc[k], 'r'), mid(rc[link[k]], 'l'), 'set' + ok); });
+      if (extraTo && drag !== null) line(mid(lc[drag], 'r'), extraTo, 'live');
+      lc.forEach(function (c, k) { c.classList.toggle('sel', !locked && ((pend && pend.side === 'l' && pend.i === k) || drag === k)); c.classList.toggle('done', link[k] !== undefined); });
+      rc.forEach(function (c, pos) { var used = Object.keys(link).some(function (k) { return link[k] === pos; }); c.classList.toggle('sel', !locked && pend && pend.side === 'r' && pend.i === pos); c.classList.toggle('done', used); });
+      go.disabled = locked || Object.keys(link).length < pairs.length;
+    }
+    function connect(k, pos) { Object.keys(link).forEach(function (j) { if (+j === k || link[j] === pos) delete link[j]; }); link[k] = pos; pend = null; s('tick'); paint(); }
+    function pick(side, idx) {
+      if (locked) return;
+      if (pend && pend.side !== side) { connect(side === 'l' ? idx : pend.i, side === 'r' ? idx : pend.i); return; }
+      pend = (pend && pend.side === side && pend.i === idx) ? null : { side: side, i: idx }; paint();
+    }
+    lc.forEach(function (c, k) {
+      c.addEventListener('pointerdown', function (e) {
+        if (locked) return; drag = k; c.setPointerCapture && c.setPointerCapture(e.pointerId); e.preventDefault(); var moved = false;
+        var w = wrap.getBoundingClientRect();
+        function move(ev) { moved = true; paint({ x: ev.clientX - w.left, y: ev.clientY - w.top }); }
+        function up(ev) {
+          c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
+          var el = doc.elementFromPoint(ev.clientX, ev.clientY), pos = rc.indexOf(el && el.closest ? el.closest('.wg-mr') : null); drag = null;
+          if (moved && pos >= 0) connect(k, pos); else if (!moved) pick('l', k); else paint();
+        }
+        c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+      });
+    });
+    rc.forEach(function (c, pos) { c.addEventListener('click', function () { pick('r', pos); }); });
+    go.addEventListener('click', function () {
+      locked = true; var right_n = 0; pairs.forEach(function (P, k) { if (order[link[k]] === k) right_n++; });
+      lc.concat(rc).forEach(function (c) { c.disabled = true; }); go.remove(); paint(); s('lock');
+      settle(area, R, i, right_n >= R.need, { guess: right_n, pairs: pairs.map(function (P, k) { return { P: P, got: rc[link[k]].textContent, ok: order[link[k]] === k }; }) });
+    });
+    window.addEventListener('resize', function () { paint(); });
+    setTimeout(paint, 30);
+  }
+
   function options(area, R, i) {
+    if (R.match) return matchRound(area, R, i);
     var box = h('div', { class: 'wg-opts' });
     R.opts.forEach(function (o, k) {
       var b = h('button', { type: 'button', class: 'wg-opt' }, [h('span', { text: o })]);
@@ -275,8 +345,9 @@
   function reveal(area, R, i, ok, extra) {
     s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
     var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
-    p.appendChild(h('p', { class: 'wg-verdict', text: ok ? 'Correct' : 'Not quite' }));
-    if (!ok) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
+    p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + R.match.length : (ok ? 'Correct' : 'Not quite') }));
+    if (R.match) { var ul = h('ul', { class: 'wg-pairs' }); extra.pairs.forEach(function (x) { ul.appendChild(h('li', { class: x.ok ? 'ok' : 'miss', text: (x.ok ? '\u2713 ' : '\u2717 ') + x.P.name + ': ' + x.P.country })); }); p.appendChild(ul); }
+    else if (!ok) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
     p.appendChild(h('p', { class: 'wg-line', text: R.line }));

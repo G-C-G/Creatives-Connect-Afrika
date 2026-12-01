@@ -593,3 +593,20 @@ body.wg{margin:0;min-height:100vh;min-height:100dvh;background:#E2AC4A;color:#11
 .wg-art{margin:2px auto 6px;width:min(100%,200px);aspect-ratio:200/120;background:#111;border-radius:6px;color:#E2AC4A;padding:4px;box-sizing:border-box}
 .wg-art svg{display:block;width:100%;height:100%;fill:currentColor}
 @media (max-height:640px){.wg-art{width:150px;margin:0 auto 4px}}
+
+/* connect-the-pictures board */
+.wg-match{position:relative;display:grid;grid-template-columns:96px 1fr;column-gap:56px;margin:2px 0 8px}
+.wg-mcol{display:flex;flex-direction:column;gap:8px}
+.wg-mc{display:block;padding:0;border:3px solid transparent;border-radius:8px;background:#111;touch-action:none;cursor:grab;box-sizing:border-box}
+.wg-mc .wg-art{display:block;margin:0;width:100%;padding:2px;aspect-ratio:200/120}
+.wg-mc.sel,.wg-mr.sel{border-color:#fff;box-shadow:0 0 0 2px #111}
+.wg-mc.done{opacity:.85}
+.wg-mr{display:flex;align-items:center;min-height:56px;padding:0 12px;border:3px solid transparent;border-radius:8px;background:#fff;color:#111;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;box-sizing:border-box}
+.wg-mr.done{background:#f3e4bf}
+.wg-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wg-lines line{stroke:#111;stroke-width:4;stroke-linecap:round}
+.wg-lines line.live{stroke-dasharray:2 7}
+.wg-lines line.good{stroke:#1a7f37}.wg-lines line.bad{stroke:#c0392b}
+.wg-pairs{list-style:none;margin:2px 0 6px;padding:0;font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wg-pairs li.miss{opacity:.75}
+@media (max-height:640px){.wg-mc{border-width:2px}.wg-mr{min-height:48px;font-size:15px}.wg-mcol{gap:6px}.wg-match{margin-bottom:6px}}
