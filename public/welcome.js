@@ -208,6 +208,45 @@
     ]
   ];
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
+  // shocking money, cultures and underrated places (round 2 draws from these too)
+  var EXTRA = [
+    { id: 'X-nolly', mood: 'The money', tag: '2,500', stop: 'Nollywood makes about 2,500 films a year', tone: 'wonder',
+      q: 'Which country makes about 2,500 films a year, second in the world by number of films, behind only India?',
+      opts: ['Nigeria', 'The United States', 'Egypt', 'China'], ans: 0, big: '≈2,500 films a year',
+      line: 'Nigeria: Nollywood. Estimates of its value run from about US$600 million to US$6 billion depending on who counts, and piracy hides much of the real figure.',
+      learn: 'It is one of the busiest film industries on Earth, built on tiny budgets, and nobody agrees what it earns. Measuring it is the first step to funding it.' },
+    { id: 'X-burna', mood: 'The money', tag: '80,000', stop: 'Burna Boy sells out London Stadium', tone: 'wonder',
+      q: 'In 2023 which African artist became the first to sell out London’s 80,000-seat stadium on his own? He did it again in 2024.',
+      opts: ['Burna Boy', 'Wizkid', 'Davido', 'Tems'], ans: 0, big: '80,000 seats',
+      line: 'Burna Boy, Nigeria, June 2023, and again in 2024. Tickets in 2024 ran from about £60 to £90, so a night like that is worth millions. Some reports put attendance nearer 60,000.',
+      learn: 'One artist can fill a stadium in London. The tickets, the merchandise and the travel money mostly stay there.' },
+    { id: 'X-cal', mood: 'The culture', tag: '13', stop: 'Ethiopia keeps its own calendar: 13 months', tone: 'wonder',
+      q: 'Ethiopia has a calendar of 13 months. How far behind the Gregorian calendar the rest of the world uses is it?',
+      opts: ['7 to 8 years', '2 years', '15 years', 'It is ahead'], ans: 0, big: '13 months',
+      line: 'Seven years behind from September to December and eight years behind the rest of the year, because it dates the birth of Jesus differently. Ethiopians use it every day.',
+      learn: 'Ethiopia was never colonised in the usual sense and kept its own calendar, its own script and its own coffee ceremony. Culture is the product.' },
+    { id: 'X-coffin', mood: 'The culture', tag: 'Teshie', stop: 'Ghana’s fantasy coffins end up in museums', tone: 'wonder',
+      q: 'Carpenters in Teshie, Accra, build funeral coffins shaped like fish, sneakers and lions. Museums in Paris and Brooklyn show them. Which people made them famous?',
+      opts: ['The Ga', 'The Ashanti', 'The Ewe', 'The Dagomba'], ans: 0,
+      line: 'The Ga of Accra. They call them proverbial coffins. One Teshie workshop ships up to 100 a year to Ghanaians abroad and collectors.',
+      learn: 'A funeral tradition from your own city can end up on a museum wall abroad. The artists did not choose the price.' },
+    { id: 'X-cabo', mood: 'The money', tag: '≈24%', stop: 'Cabo Verde: about a quarter of the economy is visitors', tone: 'gap',
+      q: 'About a quarter of one island nation’s economy is what visitors spend. It sits in the Atlantic off West Africa. Which?',
+      opts: ['Cabo Verde', 'Madagascar', 'Comoros', 'Guinea-Bissau'], ans: 0, big: '≈24% of GDP',
+      line: 'Cabo Verde, about 24% of GDP in 2024. Seychelles is higher on some measures. A country of about 600,000 people runs largely on visitors.',
+      learn: 'Tourism is not a side business in Africa. For some countries it is the economy.' },
+    { id: 'X-danakil', mood: 'The beauty', tag: '34°C', stop: 'Dallol: neon sulphur pools in the Danakil Depression', tone: 'wonder',
+      q: 'Neon yellow and green sulphur pools, salt plains, and one of the hottest places on Earth by average temperature (about 34°C all year). Where is this?',
+      opts: ['Ethiopia', 'Namibia', 'Libya', 'Niger'], ans: 0, big: '≈34°C average',
+      line: 'Dallol, in the Danakil Depression, Ethiopia, about 125 metres below sea level. Only small numbers come on guided trips, often with armed escorts.',
+      learn: 'One of the most extraordinary landscapes on Earth is almost unvisited. The place exists. The product, the access and the safety have not been built.' },
+    { id: 'X-timbuktu', mood: 'The culture', tag: '350k', stop: 'Librarians smuggled 350,000 Timbuktu manuscripts to safety', tone: 'cost',
+      q: 'Timbuktu holds hundreds of thousands of centuries-old manuscripts. In 2012–13, as extremists took the city, librarians smuggled about how many to safety?',
+      opts: ['About 350,000', 'About 3,500', 'About 35,000', 'About 3.5 million'], ans: 0, big: '≈350,000',
+      line: 'About 350,000, by boat and car to Bamako, according to the accounts. About 4,000 were burned or stolen. The first have only recently started going home.',
+      learn: 'Africa’s written history is bigger than most of the world knows, and it was saved by a few people with no budget.' }
+  ];
+
   // ---- connect-the-pictures rounds (the childhood game): drag a line from a picture to its country ----
   var MATCH_EASY = { id: 'M-symbols', mood: 'The symbols', tag: '4 of 4', stop: 'You matched Africa’s great symbols to their countries', tone: 'wonder', ans: 'M', need: 4,
     q: 'Connect each picture to its country. Drag a line, or tap a picture then a country.',
@@ -221,7 +260,7 @@
     learn: 'Africa’s most extraordinary places are famous to the few who have been. Most of the world, and many Africans, cannot place them. That gap is the market.' };
 
   // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
-  SLOTS = [[MATCH_EASY], SLOTS[0].concat(SLOTS[1]), SLOTS[2], [MATCH_HARD], SLOTS[4].concat(SLOTS[3])];
+  SLOTS = [[MATCH_EASY], SLOTS[0].concat(SLOTS[1], EXTRA), SLOTS[2], [MATCH_HARD], SLOTS[4].concat(SLOTS[3])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
     return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });

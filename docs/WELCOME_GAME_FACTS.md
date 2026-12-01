@@ -71,6 +71,17 @@ Round 1 is always the easy connect-the-pictures game (African Renaissance Monume
 | Meroe | Sudan has more pyramids than Egypt (over 200 across Nubian sites); war since April 2023 has stopped visits. | Counts vary (200 to 250+); confirm. Sensitive: war is ongoing. |
 | Drawings | All landmark pictures are my own simple silhouettes, not photographs. | Swap in licensed photos if wanted. |
 
+## Shocking money, culture and place questions (round 2 draws from these; all UNVERIFIED search summaries)
+| Id | Fact | Source(s) | Care needed |
+|---|---|---|---|
+| X-nolly | Nollywood: about 2,500 films a year, second by volume after India. Value estimates range from about US$590m (PwC 2018 via BusinessDay; Britannica about US$600m) to US$6.4bn (2022 ThisDay, citing 2021). | trade.gov Nigeria guide; Britannica; BusinessDay; ThisDay | Value estimates are wildly different and not comparable. The game says so. |
+| X-burna | Burna Boy: first African artist to sell out London Stadium (80,000), June 2023, and again 2024. 2024 tickets about GBP 60 to 90. | Guardian Nigeria; OkayAfrica; Graphic; Vanguard | One 2024 report says about 60,000 attended. "Worth millions" is my inference from price x capacity. |
+| X-cal | Ethiopian calendar: 13 months; 7 years behind from 11 Sept to 31 Dec, 8 years behind the rest of the year. | Culture Trip; Dubawa; Wikipedia | Strong. |
+| X-coffin | Ga "proverbial coffins" from Teshie, Accra: shown in Paris (1989), Honolulu, Brooklyn; one workshop exports up to 100 a year. | Wikipedia; Atlas Obscura; National Geographic | Who "invented" them is disputed (Kane Kwei, Ataa Oko, chiefs' palanquins). The question says "made famous", not "invented". |
+| X-cabo | Cabo Verde tourism about 23.9% of GDP in 2024; Seychelles higher on some measures (21% to 46% depending on the measure). | geofactbook (Our World in Data data); BusinessDay; World Bank/IMF | Secondary source for Cabo Verde. Seychelles may be higher. |
+| X-danakil | Dallol, Danakil Depression, Ethiopia: annual mean about 34.6C (1960-66 record for an inhabited place), about 125 m below sea level. Visitors: hundreds to a few thousand a year on guided tours, with armed escorts. | Wikipedia; Geology.com; CNBC; Rove | No official visitor count. Security incidents have occurred, so do not promote casually. |
+| X-timbuktu | Timbuktu libraries: up to 700,000 manuscripts (estimate); about 350,000 moved to safety in 2012-13; 4,203 burned or stolen; returns began Aug 2025. | Wikipedia; Atlas Obscura; AP via PBS | The 350,000 is from a secondary source. Check Google Arts or Smithsonian. |
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).
