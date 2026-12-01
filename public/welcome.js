@@ -312,22 +312,14 @@
     match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
     line: 'Egypt was the decoy: Sudan has over 200 pyramids, more than Egypt. Ghana’s own Black Star Square was reported crumbling in 2023, and Djenné’s mosque is re-plastered by hand every year to survive.',
     learn: 'Monuments and symbols are Africa’s oldest creative industry. Building them, and keeping them standing, is a tourism investment. Without it they crumble, and the story goes with them.' };
-  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You matched four landmarks to their country and their crowd', tone: 'gap', ans: 'M', need: 3, needAll: 6, decoys: ['Morocco'],
-    q: 'The hard one, part 1. Connect each landmark to its country.',
-    match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'Egypt' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'Ghana' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'lalibela', name: 'Lalibela’s rock churches', country: 'Ethiopia' }],
-    then: { mood: 'The visitors', q: 'Part 2. Connect each landmark to how many visitors it gets a year.', need: 3, decoys: ['About 500,000'],
-      match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'About 2.5 million' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'About 120,000' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'About 78,000' }, { art: 'lalibela', name: 'Lalibela', country: 'About 40,000' }] },
-    line: 'Giza is about 2.5 million visitors a year (in 2016 its tickets brought in about EGP 47 million on 1.57 million visits). Cape Coast Castle drew about 120,000 in 2024. Great Zimbabwe reported about 78,000. Lalibela about 40,000 a year before the conflict. In Accra, the Nkrumah park took about GH¢10 million from 266,000 visitors in 2025.',
-    learn: 'A landmark earns from visitors, tickets and what they spend nearby. Ghana’s castles run on a fraction of Giza’s crowd, and their own agency has said it lacks the money to conserve them. Counting, caring for and marketing them is the investment.' };
-
-  // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
+  // the childhood game opens (round 1) and the song-earnings question is round 4; the fact questions rotate in the other rounds
   var ALLQ = SLOTS[0].concat(SLOTS[1], SLOTS[2], SLOTS[3], SLOTS[4], EXTRA);
   function pool(ids) { return ids.map(function (id) { return ALLQ.filter(function (q) { return q.id === id; })[0]; }).filter(Boolean); }
   // round 2: creativity brings visitors; round 3: who earns what in the creative economy; round 5: the horizon
   SLOTS = [[MATCH_EASY],
     pool(['T-return', 'T-december', 'T-mawazine', 'T-jazz', 'T-rwanda', 'W-travel', 'G-travel', 'G-money', 'G-sa', 'G-kenya', 'L-accra', 'L-table', 'L-renaissance', 'L-arch22', 'X-cabo', 'X-danakil', 'X-coffin', 'X-cal', 'X-timbuktu', 'W-pyramid', 'W-kili', 'W-congo', 'W-fest', 'D-gorilla', 'D-ghana']),
-    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'X-song', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-afro', 'G-young', 'G-size']),
-    [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos', 'H-scale'])];
+    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-afro', 'G-young', 'G-size']),
+    pool(['X-song']), pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos', 'H-scale'])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
     return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });

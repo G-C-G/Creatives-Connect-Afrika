@@ -121,7 +121,7 @@ Round 4 (4 pictures, 5 countries, Algeria is a decoy; 3 of 4 wins): Abu Simbel (
 | El Jem | Roman amphitheatre in Tunisia, c. AD 238, capacity about 35,000; UNESCO 1979. | Capacity estimates vary (30,000 to 35,000). |
 Removed: Kairouan and Stone Town (not iconic enough). Photos for Robben Island were found but not used (prison yards only). New credits: Cape Coast (Rjruiziii, CC BY-SA 3.0), El Jem (Diego Delso, CC BY-SA 4.0), Abu Simbel (Diego Delso, CC BY-SA 4.0), Hassan II (Nabil Elminaoui, CC BY-SA 3.0).
 
-## Round 4 now has two parts (same four landmarks)
+## (REMOVED, kept for reference) Round 4 was two parts (same four landmarks)
 Part 1: Giza (Egypt), Cape Coast Castle (Ghana), Great Zimbabwe (Zimbabwe), Lalibela (Ethiopia), decoy Morocco. Part 2 (its own slide): connect each landmark to yearly visitors: Giza about 2.5 million, Cape Coast Castle about 120,000, Great Zimbabwe about 78,000, Lalibela about 40,000; decoy About 500,000. Counts as a win with 6 of 8 (`needAll`). Visitors are used because revenue per landmark is mostly not published.
 | Item | Fact | Source(s) | Care needed (UNVERIFIED) |
 |---|---|---|---|
@@ -134,6 +134,8 @@ Landmarks with no usable visitor data: Arch 22, Djenne, Meroe, Abu Simbel (one u
 
 ## X-song: what a hit song pays (UNVERIFIED)
 No source ranks African songs by total earnings, so the game does NOT claim a "highest earning African song". Sourced: Calm Down (Rema, with Selena Gomez) was the first African-led song to reach 1 billion Spotify streams (September 2023; TechCabal, Standard Media, Spotify Newsroom). Industry rates quoted at about US$3,000 to 5,000 per million streams (TechCabal), so one billion is about US$3 to 5 million in total. This is my arithmetic from a rate, not a reported payout, and it is split between label, publisher and artist. "Hotel in a good week" in the learn line is a rhetorical comparison, not sourced: replace it if challenged. Net worth lists (not per-song): Forbes 2024 named Davido first at about US$100m (Don Jazzy 50, Burna Boy 30, Wizkid 25, Rema 15); earlier lists put Akon first. Wizkid was reported as Africa's top Spotify earner (about US$1m a month, Guardian Nigeria). Ckay: over N2.6bn in streaming royalties from Love Nwantiti (BusinessDay).
+
+CURRENT STRUCTURE: round 1 = 7-picture landmark board; round 2 = tourism pool; round 3 = creative-economy pool; round 4 = fixed X-song question (what a billion streams pays); round 5 = horizon pool. The two-part landmark/visitors board was taken out at the user's request to make room for X-song.
 
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
