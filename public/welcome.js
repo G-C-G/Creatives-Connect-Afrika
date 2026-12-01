@@ -8,35 +8,147 @@
   if (!root) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Five rounds, one arc: wonder, the gap, the cost, the distance, the horizon. Each reveal gives the fact, then ONE line that teaches something new.
-  var ROUNDS = [
-    { mood: 'Wonder', tag: '1968', stop: 'Africa has topped the US chart before', tone: 'wonder',
-      q: 'Which of these African hits reached No. 1 on the US Billboard Hot 100?',
-      opts: ['Pata Pata \u00b7 Miriam Makeba, 1967', 'Grazing in the Grass \u00b7 Hugh Masekela, 1968', 'Essence \u00b7 Wizkid ft. Tems, 2021', 'Calm Down \u00b7 Rema, 2023'], ans: 1,
-      bars: [['Pata Pata, 1967', 12], ['Grazing in the Grass, 1968', 1], ['Essence, 2021', 9], ['Calm Down, 2023', 3]],
-      line: 'A South African instrumental from 1968 climbed higher than Essence (No. 9) and Calm Down (No. 3).',
-      learn: 'Africa has been reaching the world\u2019s biggest music market for almost sixty years.' },
-    { mood: 'The gap', tag: '0.4%', stop: 'Sub-Saharan Africa earns about 0.4% of the world\u2019s recorded-music money', tone: 'gap',
-      q: 'What share of the world\u2019s recorded-music revenue does sub-Saharan Africa earn?',
-      opts: ['About 8%', 'About 4%', 'About 1.5%', 'Under 0.5%'], ans: 3, big: '0.4%',
-      line: 'US$120 million of US$31.7 billion in 2025 (IFPI), about 0.4%.',
-      learn: 'IFPI counts the money paid through to labels, distributors and artists, so it shows who gets paid, not who is listening.' },
-    { mood: 'The cost', tag: '1939', stop: 'Solomon Linda sold the rights to a song worth millions', tone: 'cost',
-      q: 'Solomon Linda recorded \u201cMbube\u201d in 1939. It became \u201cThe Lion Sleeps Tonight\u201d. When he died in 1962, how much was in his bank account?',
-      opts: ['About $25 to $40', 'About $2,500', 'About $25,000', 'About $250,000'], ans: 0, big: 'Under R150',
-      line: 'He had sold the rights. The song is estimated to have earned $15 million or more for others. In 2006 his heirs won 25% of future royalties.',
-      learn: 'Whoever owns a song\u2019s rights owns its future, so ownership matters as much as the hit.' },
-    { mood: 'The distance', tag: '787k', stop: 'One cinema screen for about 787,000 people (France: 11,000)', tone: 'gap',
-      q: 'Africa makes thousands of films a year. About how many people share each cinema screen on the continent (UNESCO, 2019)?',
-      opts: ['About 8,000', 'About 80,000', 'About 790,000', 'About 7.9 million'], ans: 2, big: '1 per 787,000',
-      line: 'About 1,650 screens in Africa. France has one for about 11,000 people. Piracy is estimated to take 50 to 75% of film revenue.',
-      learn: 'Nigeria alone makes about 2,500 films a year, but Africa has fewer cinema screens per person than any other continent.' },
-    { mood: 'The horizon', tag: '20M', stop: 'UNESCO: film alone could create over 20 million jobs', tone: 'hope',
-      q: 'Africa\u2019s film industry employs about 5 million people today. UNESCO says it could create how many jobs?',
-      opts: ['About 8 million', 'About 12 million', 'Over 20 million', 'About 50 million'], ans: 2, big: '20 million+',
-      line: 'Over 20 million jobs and $20 billion added to the continent\u2019s GDP.',
-      learn: 'That is four times today\u2019s size. The horizon is real. The question is who builds it.' }
+  // Five slots, one arc: wonder, the gap, the cost, the distance, the horizon. Each slot has several questions from different forms of entertainment and tourism;
+  // every player gets a random one per slot, so each game covers a different mix. Each reveal gives the fact, then ONE line that teaches something new.
+  var SLOTS = [
+    [ // 1. WONDER
+      { id: 'W-music', mood: 'Wonder', tag: '1968', stop: 'Africa has topped the US chart before', tone: 'wonder',
+        q: 'Which of these African hits reached No. 1 on the US Billboard Hot 100?',
+        opts: ['Pata Pata · Miriam Makeba, 1967', 'Grazing in the Grass · Hugh Masekela, 1968', 'Essence · Wizkid ft. Tems, 2021', 'Calm Down · Rema, 2023'], ans: 1,
+        bars: [['Pata Pata, 1967', 12], ['Grazing in the Grass, 1968', 1], ['Essence, 2021', 9], ['Calm Down, 2023', 3]],
+        line: 'A South African instrumental from 1968 climbed higher than Essence (No. 9) and Calm Down (No. 3).',
+        learn: 'Africa has been reaching the world’s biggest music market for almost sixty years.' },
+      { id: 'W-books', mood: 'Wonder', tag: '1986', stop: 'Wole Soyinka wins the Nobel Prize in Literature', tone: 'wonder',
+        q: 'Who was the first Black African to win the Nobel Prize in Literature, in 1986?',
+        opts: ['Wole Soyinka · Nigeria', 'Chinua Achebe · Nigeria', 'Ngũgĩ wa Thiong’o · Kenya', 'Chimamanda Ngozi Adichie · Nigeria'], ans: 0,
+        line: 'Wole Soyinka, 1986. Naguib Mahfouz of Egypt followed in 1988, and Abdulrazak Gurnah of Tanzania won in 2021.',
+        learn: 'African writers have been winning the world’s top literary prize for four decades.' },
+      { id: 'W-film', mood: 'Wonder', tag: '2006', stop: 'Tsotsi wins South Africa’s first Oscar', tone: 'wonder',
+        q: 'Which South African film won the Oscar for Best Foreign Language Film in 2006?',
+        opts: ['Tsotsi', 'Yesterday', 'District 9', 'Invictus'], ans: 0,
+        line: 'Gavin Hood’s Tsotsi was the first South African film to win an Oscar. The country’s one earlier nomination was Yesterday.',
+        learn: 'It took until 2006 for South Africa to win the foreign-film Oscar, from a story set in Johannesburg.' },
+      { id: 'W-travel', mood: 'Wonder', tag: '17.4M', stop: 'Morocco overtakes Egypt as Africa’s most-visited country', tone: 'wonder',
+        q: 'Which country overtook Egypt to become Africa’s most-visited in 2024?',
+        opts: ['Morocco', 'South Africa', 'Tunisia', 'Kenya'], ans: 0, big: '17.4 million',
+        line: 'Morocco: a record 17.4 million international arrivals. Egypt also set a record that year, with 15.7 million.',
+        learn: 'Two African countries broke tourism records in the same year, so these destinations are growing, not fading.' }
+      ,{ id: 'W-congo', mood: 'Wonder', tag: '2021', stop: 'Congolese rumba joins UNESCO’s world heritage list', tone: 'wonder',
+        q: 'In 2021 UNESCO added which music and dance to its intangible cultural heritage list, on a joint bid from two countries?',
+        opts: ['Congolese rumba', 'Highlife', 'Mbalax', 'Amapiano'], ans: 0,
+        line: 'Congolese rumba, inscribed in December 2021 on a joint bid from the Democratic Republic of the Congo and the Republic of the Congo.',
+        learn: 'Music can be official world heritage, and it can bring two countries together.' },
+      { id: 'W-grammy', mood: 'Wonder', tag: '2024', stop: 'The Grammys create a prize for African music, and Tyla wins it', tone: 'wonder',
+        q: 'Who won the first-ever Grammy for Best African Music Performance, in 2024?',
+        opts: ['Tyla · South Africa', 'Burna Boy · Nigeria', 'Davido · Nigeria', 'Asake · Nigeria'], ans: 0,
+        line: 'Tyla, for “Water”, ahead of Burna Boy, Davido, Asake, Olamide and Ayra Starr.',
+        learn: 'The Grammys created the category in 2024 specifically to honour music from the continent.' },
+      { id: 'W-fest', mood: 'Wonder', tag: '1966', stop: 'Tunisia’s Carthage Film Festival begins', tone: 'wonder',
+        q: 'Africa’s oldest film festival still running began in 1966. In which country?',
+        opts: ['Tunisia', 'Burkina Faso', 'Egypt', 'Senegal'], ans: 0,
+        line: 'The Carthage Film Festival in Tunis, 1966. FESPACO in Burkina Faso followed in 1969.',
+        learn: 'It was created to show African and Arab cinema to African and Arab audiences.' }
+    ],
+    [ // 2. THE GAP
+      { id: 'G-music', mood: 'The gap', tag: '0.4%', stop: 'Sub-Saharan Africa earns about 0.4% of the world’s recorded-music money', tone: 'gap',
+        q: 'What share of the world’s recorded-music revenue does sub-Saharan Africa earn?',
+        opts: ['About 8%', 'About 4%', 'About 1.5%', 'Under 0.5%'], ans: 3, big: '0.4%',
+        line: 'US$120 million of US$31.7 billion in 2025 (IFPI), about 0.4%.',
+        learn: 'IFPI counts the money paid through to labels, distributors and artists, so it shows who gets paid, not who is listening.' },
+      { id: 'G-fashion', mood: 'The gap', tag: '1.2%', stop: 'African fashion is about 1.2% of the global market', tone: 'gap',
+        q: 'About what share of the global fashion market does Africa’s fashion industry hold (UNESCO, 2023)?',
+        opts: ['About 12%', 'About 6%', 'About 3%', 'About 1.2%'], ans: 3, big: '1.2%',
+        line: 'About US$31 billion, around 1.2% of the global market. UNESCO says stronger intellectual-property rules could lift it by a quarter.',
+        learn: 'A design that is not protected can be copied, so the creator loses the value the world sees.' },
+      { id: 'G-travel', mood: 'The gap', tag: '5%', stop: 'Africa receives about 5% of the world’s tourists', tone: 'gap',
+        q: 'Roughly what share of the world’s international tourist arrivals did Africa receive in 2025?',
+        opts: ['About 25%', 'About 15%', 'About 5%', 'About 1%'], ans: 2, big: 'About 5%',
+        line: 'About 81 million of 1.52 billion arrivals (UN Tourism). Europe received almost 800 million.',
+        learn: 'Europe receives about ten times as many visitors as the whole of Africa.' }
+      ,{ id: 'G-money', mood: 'The picture', tag: '$15bn', stop: 'Egypt earns more from tourism than Morocco, despite fewer visitors', tone: 'gap',
+        q: 'Morocco had Africa’s most visitors in 2024. Which country earned more from tourism that year?',
+        opts: ['Egypt', 'Morocco', 'South Africa', 'Kenya'], ans: 0, big: 'Egypt, about $15bn',
+        line: 'Egypt reported about US$15.3 billion; Morocco’s receipts were roughly US$11 billion.',
+        learn: 'The country with the most visitors is not always the one that earns the most from them.' },
+      { id: 'G-sa', mood: 'The picture', tag: '76%', stop: 'Most visitors to South Africa come from other African countries', tone: 'gap',
+        q: 'Where do most of South Africa’s international visitors come from?',
+        opts: ['Europe', 'North America', 'Other African countries', 'Asia'], ans: 2, big: 'About 76%',
+        line: 'About 76% of its roughly 8.9 million tourists in 2024 came from other African countries, mostly its neighbours.',
+        learn: 'Africa’s own travellers are the biggest tourism market for South Africa.' },
+      { id: 'G-kenya', mood: 'The picture', tag: '2.4M', stop: 'Kenya: record 2.4 million visitors, led by the US', tone: 'gap',
+        q: 'Kenya welcomed a record 2.4 million visitors in 2024. Which country sent the most?',
+        opts: ['United States', 'United Kingdom', 'Uganda', 'China'], ans: 0, big: '2.4 million',
+        line: 'The United States, about 12.8% of arrivals. Uganda (9.4%) and Tanzania (8.4%) followed. Kenya earned about KSh 452 billion.',
+        learn: 'Neighbours matter: two of Kenya’s top three source markets are in East Africa.' }
+    ],
+    [ // 3. THE COST
+      { id: 'C-rights', mood: 'The cost', tag: '1939', stop: 'Solomon Linda sold the rights to a song worth millions', tone: 'cost',
+        q: 'Solomon Linda recorded “Mbube” in 1939. It became “The Lion Sleeps Tonight”. When he died in 1962, how much was in his bank account?',
+        opts: ['About $25 to $40', 'About $2,500', 'About $25,000', 'About $250,000'], ans: 0, big: 'Under R150',
+        line: 'He had sold the rights. The song is estimated to have earned $15 million or more for others. In 2006 his heirs won 25% of future royalties.',
+        learn: 'Whoever owns a song’s rights owns its future, so ownership matters as much as the hit.' },
+      { id: 'C-piracy', mood: 'The cost', tag: '50%+', stop: 'Piracy takes half or more of African film revenue', tone: 'cost',
+        q: 'What share of film revenue does UNESCO estimate African films lose to piracy?',
+        opts: ['About 5%', 'About 15%', 'About a quarter', 'Half or more'], ans: 3, big: '50% to 75%+',
+        line: 'UNESCO estimates 50% to over 75%, though precise data does not exist.',
+        learn: 'Money lost to copying cannot pay for the next film.' },
+      { id: 'C-heritage', mood: 'The cost', tag: '90%', stop: 'About 90% of sub-Saharan heritage is held in the West', tone: 'cost',
+        q: 'A 2018 report to France’s president estimated how much of sub-Saharan Africa’s cultural heritage is held in Western collections?',
+        opts: ['About 10%', 'About 30%', 'About 60%', 'About 90%'], ans: 3, big: 'About 90%',
+        line: 'About 90%, said the Sarr–Savoy report. France alone holds an estimated 80,000 or more African objects.',
+        learn: 'Heritage that earns its keep in museums abroad earns nothing at home. The authors later said the figure was oversimplified in the press.' }
+    ],
+    [ // 4. THE DISTANCE
+      { id: 'D-screens', mood: 'The distance', tag: '787k', stop: 'One cinema screen for about 787,000 people (France: 11,000)', tone: 'gap',
+        q: 'Africa makes thousands of films a year. About how many people share each cinema screen on the continent (UNESCO, 2019)?',
+        opts: ['About 8,000', 'About 80,000', 'About 790,000', 'About 7.9 million'], ans: 2, big: '1 per 787,000',
+        line: 'About 1,650 screens in Africa. France has one for about 11,000 people.',
+        learn: 'Nigeria alone makes about 2,500 films a year, but Africa has fewer cinema screens per person than any other continent.' }
+      ,{ id: 'D-gorilla', mood: 'The price', tag: '$1,500', stop: 'Rwanda: one gorilla permit, $1,500 for visitors from abroad', tone: 'gap',
+        q: 'About how much does a permit to trek to see mountain gorillas in Rwanda cost a foreign visitor?',
+        opts: ['About $150', 'About $500', 'About $1,500', 'About $15,000'], ans: 2, big: '$1,500',
+        line: '$1,500 per person for one hour with a gorilla family. East African citizens pay $200.',
+        learn: 'The same experience is priced for different markets, which is a choice about value.' },
+      { id: 'D-ghana', mood: 'Why they come', tag: 'Business', stop: 'In Ghana, business travel leads, even in December', tone: 'gap',
+        q: 'What is the biggest reason international visitors come to Ghana?',
+        opts: ['Business travel', 'Beach holidays', 'Festivals like Detty December', 'Visiting family'], ans: 0,
+        line: 'Business travel leads, even in December, according to a Ghana Tourism Authority 2025 report.',
+        learn: 'Culture draws the crowds you see. Business visitors are many, and they are part of the picture too.' }
+    ],
+    [ // 5. THE HORIZON
+      { id: 'H-jobs', mood: 'The horizon', tag: '20M', stop: 'UNESCO: film alone could create over 20 million jobs', tone: 'hope',
+        q: 'Africa’s film industry employs about 5 million people today. UNESCO says it could create how many jobs?',
+        opts: ['About 8 million', 'About 12 million', 'Over 20 million', 'About 50 million'], ans: 2, big: '20 million+',
+        line: 'Over 20 million jobs and $20 billion added to the continent’s GDP.',
+        learn: 'That is four times today’s size. The horizon is real. The question is who builds it.' },
+      { id: 'H-games', mood: 'The horizon', tag: '12%', stop: 'Africa’s games industry grows about 12% a year', tone: 'hope',
+        q: 'Africa’s games industry is growing at about what rate a year, against about 7.5% worldwide (2025 report)?',
+        opts: ['About 2%', 'About 5%', 'About 12%', 'About 40%'], ans: 2, big: 'About 12% a year',
+        line: 'About 12.3% a year, in a market of roughly US$2.3 billion, against about 7.5% for the world.',
+        learn: 'Fast growth from a small base: the room to grow is the opportunity.' },
+      { id: 'H-streams', mood: 'The horizon', tag: '+34%', stop: 'Global Afrobeats streams grew 34% in a year', tone: 'hope',
+        q: 'Spotify says global streams of Afrobeats rose by how much in 2024?',
+        opts: ['About 4%', 'About 14%', 'About 34%', 'About 134%'], ans: 2, big: '+34%',
+        line: 'Up 34% in 2024 (Spotify). In Nigeria alone, Afrobeats streams grew 5,022% between 2021 and 2025.',
+        learn: 'Audiences are moving faster than the industry around them.' }
+      ,{ id: 'H-mice', mood: 'The horizon', tag: '$95M', stop: 'Rwanda earns about $95 million a year from meetings and events', tone: 'hope',
+        q: 'Rwanda’s business-events sector (conferences and meetings) earned about how much in 2023?',
+        opts: ['About $9.5 million', 'About $95 million', 'About $950 million', 'About $9.5 billion'], ans: 1, big: '$95 million',
+        line: 'About US$95 million in 2023, up 48% on 2022, with a target of US$224 million by 2028.',
+        learn: 'Hosting meetings is tourism too: events like this one are part of the economy.' },
+      { id: 'H-gem', mood: 'The horizon', tag: '5M', stop: 'Egypt’s Grand Egyptian Museum opens, aiming for about 5 million visitors a year', tone: 'hope',
+        q: 'Egypt’s Grand Egyptian Museum opened in November 2025. About how many visitors a year does the tourism minister expect?',
+        opts: ['About 50,000', 'About 500,000', 'About 5 million', 'About 50 million'], ans: 2, big: 'About 5 million',
+        line: 'About 15,000 a day, roughly 5 million a year. The ministry reported about 19,000 a day in its first week.',
+        learn: 'A museum can be a tourism engine: heritage turned into living income.' }
+    ]
   ];
+  // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
+  function drawRounds() {
+    var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
+    return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });
+  }
+  var ROUNDS = drawRounds(); window.__wgRounds = ROUNDS;   // exposed for the checks only
   var TOTAL = ROUNDS.length, state = { i: 0, answers: [], right: [], name: '', code: '' };
 
   function h(tag, attrs, kids) { var e = doc.createElement(tag); if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); }); (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
@@ -53,7 +165,7 @@
     clear(); doc.body.className = 'wg intro';
     root.appendChild(h('p', { class: 'wg-kicker', text: 'CCA 2026 · Welcome game' }));
     root.appendChild(h('h1', { class: 'wg-title', html: 'Then <em>to</em> now' }));
-    root.appendChild(h('p', { class: 'wg-lead', text: 'Five rounds. Africa’s culture, from the charts of the 1960s to today.' }));
+    root.appendChild(h('p', { class: 'wg-lead', text: 'Five rounds across music, books, film, fashion, games and travel. From wonder to work.' }));
     root.appendChild(h('p', { class: 'wg-prize', html: '<b>5 for 5 enters the prize draw.</b> Drawn live on the main stage.' }));
     var f = h('div', { class: 'wg-form' }, [
       h('label', { for: 'wg-name', text: 'Your first name' }), h('input', { id: 'wg-name', type: 'text', maxlength: '40', autocomplete: 'given-name', value: first }),
@@ -136,7 +248,7 @@
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: rec.id + '-p', update: rec.id, game: 'welcome', pledge: text }), keepalive: true }).catch(function () {});
   }
   function send(score, st, perfect) {
-    var rec = { id: 'g' + Date.now() + Math.random().toString(36).slice(2, 6), game: 'welcome', time: new Date().toISOString(), name: state.name, code: state.code, score: score, answers: state.right.map(function (r) { return r ? '1' : '0'; }).join('') };
+    var rec = { id: 'g' + Date.now() + Math.random().toString(36).slice(2, 6), game: 'welcome', time: new Date().toISOString(), name: state.name, code: state.code, score: score, answers: state.right.map(function (r) { return r ? '1' : '0'; }).join(''), questions: ROUNDS.map(function (R) { return R.id; }).join(',') };
     store('cca-game-last', JSON.stringify(rec));
     var url = window.CCA_COLLECT_URL; if (!url) { st.textContent += '  ·  Screenshot this to show your score.'; return rec; }
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec), keepalive: true }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { if (!j || j.ok !== true) throw new Error('x'); st.textContent += '  ·  Your score has been sent.'; })

@@ -1,4 +1,4 @@
-# Welcome game: "From wonder to work" (facts and sources)
+# Welcome game: "From wonder to work" (facts and sources, 24 questions)
 
 **Status: UNVERIFIED.** Every fact below comes from web search summaries and the pages named. The pages were NOT opened by the build assistant. Confirm each one before the game is used for a prize. A wrong fact costs someone the draw.
 
@@ -11,6 +11,36 @@ The arc: **wonder, the gap, the cost, the distance, the horizon.** Each reveal g
 | 3 | The cost | Solomon Linda recorded "Mbube" in 1939 and sold the rights. At his death in 1962 he had **under R150** (about $25 to $40). "The Lion Sleeps Tonight" is estimated to have earned **$15 million or more**. In 2006 his heirs won **25% of future royalties** and he was credited as co-composer. | Mail & Guardian; NPR; CBC; WIPO Magazine; Black Past; Wikipedia | The $15m is an expert estimate of total royalties, not what the family received. The settlement amount was never disclosed. Sources give the bank balance as R150 or $25 to $40: use "under R150". |
 | 4 | The distance | UNESCO 2021: about **1,650 cinema screens** in Africa (2019), **1 per 787,402 people**; France **1 per 10,958**. Piracy is estimated to take **50 to 75%+** of film revenue. Nigeria makes about **2,500 films a year**. | UNESCO report (via Africanews, TRT, UN News) | Piracy figure is an estimate (precise data does not exist). The screen counts are from 2019. |
 | 5 | The horizon | UNESCO 2021: African film employs about **5 million** people and could create **over 20 million jobs** and add **US$20 billion** to GDP. | UN News, 5 Oct 2021; Africa Renewal; UNESCO report page | Secondary source (UN News citing UNESCO). The UNESCO page itself was not opened. |
+
+## How the bank works
+Five slots (wonder, the gap/picture, the cost, the distance/price, the horizon). Each slot holds several questions; every player gets a RANDOM one per slot, so each game covers a different mix and answers are harder to copy. 24 questions in total: 7 wonder, 6 picture, 3 cost, 3 distance, 5 horizon. Difficulty varies between questions, so a 5-for-5 is not exactly equal for everyone: decide if that is acceptable for the prize.
+
+Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tunisia, Kenya, Tanzania, Rwanda, DR Congo, Republic of the Congo, Burkina Faso, Uganda, Senegal (as a distractor), France, the USA.
+
+## The additional questions (all UNVERIFIED: search summaries only, pages not opened)
+| Id | Fact | Source(s) | Care needed |
+|---|---|---|---|
+| W-books | Wole Soyinka (Nigeria) was the first Black African to win the Nobel Prize in Literature (1986). Mahfouz (Egypt) 1988, Gurnah (Tanzania) 2021. | Wikipedia "List of African Nobel laureates"; AU library; Al Jazeera | Say "first BLACK African" (Camus, born in Algeria, won in 1957). The count of African laureates depends on who you include. |
+| W-film | Tsotsi won the 2006 Oscar for Best Foreign Language Film: South Africa's first Oscar. Its one earlier nomination was Yesterday. | gov.za statement; Mail & Guardian; Wikipedia (78th Academy Awards) | Do NOT say "first African film to win". |
+| W-travel | Morocco was Africa's most-visited country in 2024: a record 17.4 million arrivals (tourism ministry), overtaking Egypt (15.7 million). | Africanews; IOL; Ghanaweb; Zawya | One earlier report said 15.9 million (before year end). Egypt's own count varies by source. |
+| W-congo | Congolese rumba was inscribed on UNESCO's Intangible Cultural Heritage list in December 2021, on a joint bid from DR Congo and the Republic of the Congo. | UNESCO ich.unesco.org (decision 16.COM 8.B.8); Al Jazeera | Strong. |
+| W-grammy | Tyla (South Africa) won the first Best African Music Performance Grammy for "Water" at the 2024 Grammys, ahead of Burna Boy, Davido, Asake, Olamide, Ayra Starr. | grammy.com; CBS News | Strong. |
+| W-fest | The Carthage Film Festival (Tunis, 1966) is widely described as Africa's oldest film festival; FESPACO (Burkina Faso) followed in 1969. | Wikipedia; FIPRESCI; acc.film | Sources differ slightly on "oldest in Africa" versus "oldest in the Arab world". |
+| G-fashion | African fashion about US$31 billion, about 1.2% of the global market (UNESCO, 2023); stronger IP rules could lift it by a quarter. | Rio Times (citing UNESCO); AfDB | One outlet says the $31bn is sub-Saharan apparel and footwear only (Euromonitor). Weakest of the gap questions. |
+| G-travel | Africa received about 81 million of 1.52 billion international arrivals in 2025: about 5% (my arithmetic). Europe about 800 million. | UN Tourism Barometer (Jan 2026); BusinessDay | The 5% is calculated, not quoted. "About ten times" is also my arithmetic. |
+| G-money | Egypt's 2024 tourism revenue about US$15.3 billion (also quoted $14bn); Morocco's about US$11.3 billion (Dh112.5bn). | Egypt Today; Business Today Egypt; Bladi.net; Africanews | Figures vary by agency and year. The direction (Egypt higher) holds in all sources found. |
+| G-sa | About 76% of South Africa's 8.92 million tourists in 2024 came from other African countries (6.8 million). | gov.za statement; Stats SA | The 76% is from a secondary article and a government rounding; Stats SA monthly SADC shares ranged 69% to 79%. |
+| G-kenya | Kenya: a record 2.4 million visitors in 2024; the US the top market (12.8%), then Uganda (9.4%) and Tanzania (8.4%); earnings about KSh 452 billion. | The Star; AllAfrica; Citizen Digital | Strong. |
+| C-piracy | UNESCO estimates African films lose 50% to over 75% of revenue to piracy, though precise data does not exist. | UNESCO report via Africanews/TRT | Estimate, not measured. |
+| C-heritage | The 2018 Sarr-Savoy report to France's president: about 90% of sub-Saharan cultural heritage is held in Western collections. France holds an estimated 80,000+ African objects. | Atlanta Black Star; Hyperallergic; Artnet; Wikipedia | CONTESTED: the authors later said the press oversimplified. The game says so in the reveal. |
+| D-gorilla | A Rwanda gorilla trekking permit costs foreign visitors US$1,500; East African citizens US$200. | New Times; KT Press; Visit Rwanda Gorilla | Promotional rates have been running; check the current Rwanda Development Board price. |
+| D-ghana | Business travel is the biggest reason international visitors come to Ghana, even in December (Ghana Tourism Authority 2025 report). | Graphic Online (press summary) | The primary GTA report was not opened. Weakest fact in the bank. |
+| H-mice | Rwanda's meetings and events sector earned about US$95 million in 2023 (+48% on 2022), with a target of US$224 million by 2028. | New Times; Capital FM; Independent.co.ug | The target year is quoted as 2028 or 2029. |
+| H-gem | Egypt's Grand Egyptian Museum opened in November 2025; the tourism minister projected about 15,000 visitors a day, roughly 5 million a year; the ministry reported about 19,000 a day in its first week. | Xinhua/People's Daily; Ahram Online; Al-Monitor | Projections and early counts, not an annual total. |
+| H-games | Africa's games industry is growing about 12.3% a year against about 7.5% globally, in a market of about US$2.29 billion (2025). | PocketGamer.biz (citing SpielFabrique/Xsolla) | Market-size estimates range from US$1bn to US$2.3bn depending on the source. |
+| H-streams | Spotify says global Afrobeats streams rose 34% in 2024; Afrobeats streams in Nigeria grew 5,022% from 2021 to 2025. | Guardian Nigeria; BusinessDay; Music In Africa | Spotify's own figures. |
+
+Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).
 
