@@ -186,7 +186,8 @@ export function donePage({ participant, existing = false, emailQueued = false, n
     ${existing ? h`<p class="cl hint c0 exist">${t(lang, 'cliff.existing')}</p>` : ''}
     <div class="end-top"><img class="end-mark" src="/static/logos/${CCA_HERO.file}" alt="${CCA_HERO.alt}">
       <p class="cl c1 display">${t(lang, 'cliff.1a')} <em>${t(lang, 'cliff.1b')}</em></p>
-      <p class="cl c4 ask-line">${t(lang, 'cliff.4')}</p></div>
+      <p class="cl c4 ask-line">${t(lang, 'cliff.4q')}</p>
+      <div class="cl c4 yn" data-yn role="radiogroup" aria-label="${t(lang, 'cliff.4q')}"><label class="yn-opt"><input type="radio" name="wants_results" value="yes"><span>${t(lang, 'yn.yes')}</span></label><label class="yn-opt"><input type="radio" name="wants_results" value="no"><span>${t(lang, 'yn.no')}</span></label><p class="yn-thanks" data-yn-thanks hidden>${t(lang, 'yn.thanks')}</p></div></div>
     <div class="cl c6 codecard"><p class="kicker">${t(lang, 'cliff.code')}</p><p class="bignum" aria-label="${t(lang, 'cliff.code')}">${participant.number}</p><p class="keep">${t(lang, 'cliff.keep')}</p></div>
     <div class="cl c5 end-band">
       <div class="save" data-save data-email="${RESULTS_EMAIL}" hidden><p class="save-state" data-save-state hidden></p><p class="save-lead">${t(lang, 'save.lead')} <b>${RESULTS_EMAIL}</b></p>

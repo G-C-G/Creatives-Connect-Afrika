@@ -80,7 +80,7 @@
     })();
   }
   function initEnding() {
-    if (doc.querySelector('main.cliff')) { try { setupSave(); } catch (x) {} }
+    if (doc.querySelector('main.cliff')) { try { setupSave(); setupYesNo(); } catch (x) {} }
     if (!doc.querySelector('main.cliff') || calm) return;
     if (SFX) { setTimeout(function () { SFX.cliff(); }, 250); setTimeout(function () { SFX.boom(); }, 2800); }
     setTimeout(confetti, 2800);
@@ -119,8 +119,8 @@
   flush();
 
   // ---- the ending: the person can email their results to Gold Coast Games or download them as a PDF (no server involved) ----
-  var TXT = { en: { title: 'My CCA 2026 results', code: 'Code', name: 'Name', email: 'Email', country: 'Country', role: 'I am', work: 'I work in', goals: 'I want to leave with', memory: 'From my country\u2019s creative past', side: 'My side', strong: 'How strongly', out: 'Out loud', subject: 'My CCA 2026 results', note: 'Sent from my CCA 2026 onboarding.', sent: 'Your results have been sent to Gold Coast Games.', sending: 'Sending your results\u2026' },
-              fr: { title: 'Mes r\u00e9sultats CCA 2026', code: 'Code', name: 'Nom', email: 'E-mail', country: 'Pays', role: 'Je suis', work: 'Je travaille dans', goals: 'Je veux repartir avec', memory: 'Du pass\u00e9 cr\u00e9atif de mon pays', side: 'Mon camp', strong: '\u00c0 quel point', out: '\u00c0 voix haute', subject: 'Mes r\u00e9sultats CCA 2026', note: 'Envoy\u00e9 depuis mon onboarding CCA 2026.', sent: 'Vos r\u00e9sultats ont \u00e9t\u00e9 envoy\u00e9s \u00e0 Gold Coast Games.', sending: 'Envoi de vos r\u00e9sultats\u2026' } };
+  var TXT = { en: { title: 'My CCA 2026 results', code: 'Code', name: 'Name', email: 'Email', country: 'Country', role: 'I am', work: 'I work in', goals: 'I want to leave with', memory: 'From my country\u2019s creative past', wants: 'Wants to know what everyone else thinks', yes: 'Yes', no: 'No', side: 'My side', strong: 'How strongly', out: 'Out loud', subject: 'My CCA 2026 results', note: 'Sent from my CCA 2026 onboarding.', sent: 'Your results have been sent to Gold Coast Games.', sending: 'Sending your results\u2026' },
+              fr: { title: 'Mes r\u00e9sultats CCA 2026', code: 'Code', name: 'Nom', email: 'E-mail', country: 'Pays', role: 'Je suis', work: 'Je travaille dans', goals: 'Je veux repartir avec', memory: 'Du pass\u00e9 cr\u00e9atif de mon pays', wants: 'Veut savoir ce que pensent les autres', yes: 'Oui', no: 'Non', side: 'Mon camp', strong: '\u00c0 quel point', out: '\u00c0 voix haute', subject: 'Mes r\u00e9sultats CCA 2026', note: 'Envoy\u00e9 depuis mon onboarding CCA 2026.', sent: 'Vos r\u00e9sultats ont \u00e9t\u00e9 envoy\u00e9s \u00e0 Gold Coast Games.', sending: 'Envoi de vos r\u00e9sultats\u2026' } };
   function keepResults(form, code, rec) {
     var dil = {}, raw = function (n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }, take = {};
     [].slice.call(form.querySelectorAll('input[name$="_stance"]')).forEach(function (i) {
@@ -133,7 +133,7 @@
   }
   function resultsLines(L) {
     var X = TXT[L.rec.language === 'fr' ? 'fr' : 'en'], r = L.rec, out = [{ t: X.title, s: 20, b: 1 }, { t: ' ' }];
-    [[X.code, r.code], [X.name, (r.first_name + ' ' + r.surname).trim()], [X.email, r.email], [X.country, r.country], [X.role, r.role], [X.work, r.activities], [X.goals, r.goals], [X.memory, r.memory]].forEach(function (p) { if (p[1]) out.push({ t: p[0] + ': ' + p[1], s: 11 }); });
+    [[X.code, r.code], [X.name, (r.first_name + ' ' + r.surname).trim()], [X.email, r.email], [X.country, r.country], [X.role, r.role], [X.work, r.activities], [X.goals, r.goals], [X.memory, r.memory], [X.wants, r.wants_results === 'yes' ? X.yes : r.wants_results === 'no' ? X.no : '']].forEach(function (p) { if (p[1]) out.push({ t: p[0] + ': ' + p[1], s: 11 }); });
     out.push({ t: ' ' });
     Object.keys(L.dil).forEach(function (id, i) {
       out.push({ t: (i + 1) + '. ' + L.dil[id], s: 11, b: 1 });
@@ -163,12 +163,15 @@
   }
   function setupSave() {
     var box = doc.querySelector('[data-save]'); if (!box) return;
+    if (box.getAttribute('data-ready')) { refreshSave(box); return; }
     var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {} if (!L || !L.rec) return;
+    box.setAttribute('data-ready', '1');
     var R = resultsLines(L), to = box.getAttribute('data-email'), body = R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note;
     var mail = box.querySelector('[data-save-mail]'), pdfBtn = box.querySelector('[data-save-pdf]');
     mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(R.X.subject + (L.rec.code ? ' (' + L.rec.code + ')' : '')) + '&body=' + encodeURIComponent(body);
     pdfBtn.addEventListener('click', function () {
-      var blob = makePdf(R.lines, R.data), name = 'CCA-2026-results' + (L.rec.code ? '-' + L.rec.code : '') + '.pdf';
+      var L2 = null; try { L2 = JSON.parse(load('cca-last') || 'null'); } catch (e) {} var R2 = L2 ? resultsLines(L2) : R;
+      var blob = makePdf(R2.lines, R2.data), name = 'CCA-2026-results' + (L.rec.code ? '-' + L.rec.code : '') + '.pdf';
       try { var file = new File([blob], name, { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: R.X.subject, text: to }).catch(function () {}); return; } } catch (e) {}
       var u = URL.createObjectURL(blob), l = doc.createElement('a'); l.href = u; l.download = name; doc.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 1500);
     });
@@ -178,6 +181,24 @@
       if (stEl) { stEl.hidden = false; var tick = function () { stEl.textContent = outbox().length ? R.X.sending : R.X.sent; return !outbox().length; }; if (!tick()) { var iv = setInterval(function () { if (tick()) clearInterval(iv); }, 700); } }
     }
     box.hidden = false;
+  }
+  // keep the email link in step with what is in this phone's copy (e.g. after they answer the yes/no)
+  function refreshSave(box) {
+    var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {} if (!L || !L.rec) return;
+    var R = resultsLines(L), mail = box.querySelector('[data-save-mail]'), to = box.getAttribute('data-email');
+    if (mail) mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(R.X.subject + (L.rec.code ? ' (' + L.rec.code + ')' : '')) + '&body=' + encodeURIComponent(R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note);
+  }
+  // the ending's question: "Do you want to know what everyone else thinks?" Yes / No. Saved with their results, and sent on if a collector is connected.
+  function setupYesNo() {
+    var yn = doc.querySelector('[data-yn]'); if (!yn || yn.getAttribute('data-ready')) return; yn.setAttribute('data-ready', '1');
+    var thanks = yn.querySelector('[data-yn-thanks]');
+    [].slice.call(yn.querySelectorAll('input[name=wants_results]')).forEach(function (r) { r.addEventListener('change', function () {
+      var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {}
+      if (L && L.rec) { L.rec.wants_results = r.value; L.data.wants = r.value; store('cca-last', JSON.stringify(L));
+        if (window.CCA_COLLECT_URL) { var q = outbox(); q.push({ id: L.rec.id + '-u' + Date.now(), update: L.rec.id, wants_results: r.value }); store('cca-outbox', JSON.stringify(q)); flush(); }
+        var box = doc.querySelector('[data-save]'); if (box && box.getAttribute('data-ready')) refreshSave(box); }
+      if (thanks) thanks.hidden = false;
+    }); });
   }
   function goDone(url) {
     fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (t) {

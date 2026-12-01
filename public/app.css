@@ -510,3 +510,17 @@ body.end:has(.save:not([hidden])) .save-btns .btn{padding:8px 10px;font-size:12p
 
 body.end .save-state{margin:0 0 8px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
 body.end .end-band .save:first-child{margin-top:0;padding-top:0;border-top:0}
+
+/* ending: Do you want to know what everyone else thinks?  Yes / No as black-filled boxes */
+body.end .yn{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+body.end .yn-opt{display:block;cursor:pointer}
+body.end .yn-opt input{position:absolute;opacity:0;pointer-events:none}
+body.end .yn-opt span{display:flex;align-items:center;gap:8px;min-width:96px;justify-content:center;padding:9px 16px;background:#fff;color:#111;border:2.5px solid #111;font:800 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+body.end .yn-opt span::before{content:"";width:16px;height:16px;border:2.5px solid #111;background:#fff;flex:none}
+body.end .yn-opt input:checked+span{background:#111;color:#fff}
+body.end .yn-opt input:checked+span::before{background:#fff;border-color:#fff;content:"\2713";color:#111;font-size:13px;line-height:12px;text-align:center}
+body.end .yn-thanks{flex-basis:100%;text-align:center;margin:2px 0 0;font:italic 400 18px/1.1 var(--display);color:#111}
+body.end:has(.save:not([hidden])) .yn{margin-top:4px}
+body.end:has(.save:not([hidden])) .yn-opt span{padding:6px 14px;font-size:13px;min-width:84px}
+body.end:has(.save:not([hidden])) .yn-thanks{font-size:15px}
+@media (max-height:600px){body.end:has(.save:not([hidden])) .end-mark{width:min(18vw,70px)}body.end:has(.save:not([hidden])) .display{font-size:24px}body.end:has(.save:not([hidden])) .ask-line{font-size:16px}}

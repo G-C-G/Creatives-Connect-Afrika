@@ -10,6 +10,12 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     var sh = SpreadsheetApp.getActiveSheet();
     var head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
+    if (d.update) {   // a later answer for a row we already have (e.g. the yes/no at the end): fill that row's cell
+      var col = head.indexOf('wants_results'); if (col < 0) { head.push('wants_results'); col = head.length - 1; sh.getRange(1, col + 1).setValue('wants_results'); }
+      var idc = head.indexOf('id') + 1, rows = sh.getRange(2, idc, Math.max(sh.getLastRow() - 1, 1), 1).getValues();
+      for (var r = 0; r < rows.length; r++) if (String(rows[r][0]) === String(d.update)) { sh.getRange(r + 2, col + 1).setValue(d.wants_results); break; }
+      return out({ ok: true, updated: true });
+    }
     if (head.indexOf('id') > -1 && d.id) {   // a retry of a row we already have is ignored
       var ids = sh.getRange(2, head.indexOf('id') + 1, Math.max(sh.getLastRow() - 1, 1), 1).getValues();
       for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(d.id)) return out({ ok: true, duplicate: true });
