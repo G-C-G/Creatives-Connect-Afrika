@@ -24,6 +24,9 @@
     pyramid: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="110" width="200" height="10" opacity=".45"/><path d="M20 110 L82 22 L144 110Z"/><path d="M82 22 L144 110 L102 110Z" opacity=".5"/><path d="M118 110 L152 62 L186 110Z" opacity=".8"/></svg>'
   };
 
+  // real photographs (Wikimedia Commons, open licences; credits on credits.html). Falls back to the drawing if a photo is missing.
+  var PHOTOS = { renaissance: 1, arch22: 1, accra: 1, djenne: 1, lalibela: 1, zimbabwe: 1, meroe: 1, pyramid: 1 };
+  function pic(key) { return PHOTOS[key] ? '<img src="static/photos/' + key + '.jpg" alt="" decoding="async">' : (ART[key] || ''); }
   var SLOTS = [
     [ // 1. WONDER
       { id: 'W-music', mood: 'Wonder', tag: '1968', stop: 'Africa has topped the US chart before', tone: 'wonder',
@@ -139,7 +142,7 @@
         opts: ['About 266,000', 'About 26,000', 'About 2.6 million', 'About 800,000'], ans: 0, big: '266,000',
         line: 'About 266,000 visitors and about GH¢10 million in income, according to the park’s executive director. Roughly 75% of visitors were Ghanaians, 25% foreigners.',
         learn: 'Ghana’s national symbols are mostly visited by Ghanaians. The foreign visitor is still the unclaimed audience.' }
-      ,{ id: 'L-table', art: 'table', mood: 'The symbols', tag: '1M', stop: 'Table Mountain’s cableway: about a million rides a year', tone: 'gap',
+      ,{ id: 'L-table', mood: 'The money', tag: '1M', stop: 'Table Mountain’s cableway: about a million rides a year', tone: 'gap',
         q: 'About how many people ride the cable car up Table Mountain, Cape Town, in a year?',
         opts: ['About 1 million', 'About 100,000', 'About 5 million', 'About 10 million'], ans: 0, big: '≈1 million',
         line: 'About one million a year, with 567,000 in the first half of 2024. It is one of South Africa’s best-known attractions, and it is run like a business.',
@@ -210,6 +213,21 @@
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
   // shocking money, cultures and underrated places (round 2 draws from these too)
   var EXTRA = [
+    { id: 'X-music', mood: 'The money', tag: '78%', stop: 'South Africa earns about 78% of sub-Saharan recorded-music money', tone: 'gap',
+      q: 'Which country earns the most from recorded music in sub-Saharan Africa, with roughly three-quarters of the region’s total?',
+      opts: ['South Africa', 'Nigeria', 'Ghana', 'Kenya'], ans: 0, big: '≈78% of US$120m',
+      line: 'South Africa: about 78% of the region’s US$120 million in 2025 (IFPI). Nigeria’s sound is everywhere, but its recorded-music revenue is a fraction. The whole region is around 0.4% of the world’s US$31.7 billion.',
+      learn: 'The sound that goes furthest is not the one that earns the most at home. Fame and revenue are different things.' },
+    { id: 'X-games', mood: 'The money', tag: '$368M', stop: 'Egypt leads African gaming revenue, ahead of Nigeria and South Africa', tone: 'gap',
+      q: 'Which country had the biggest video-game market in Africa in 2024, ahead of Nigeria and South Africa?',
+      opts: ['Egypt', 'Kenya', 'Morocco', 'Ghana'], ans: 0, big: 'about US$368 million',
+      line: 'Egypt, about US$368 million in 2024, then Nigeria (US$300 million) and South Africa (US$278 million), according to Newzoo and Carry1st. Nigeria led in 2022. About 90% of the money is mobile.',
+      learn: 'In games the leader changes year to year, and the money is on phones, not consoles. That is where a new Ghanaian studio can compete.' },
+    { id: 'X-boxng', mood: 'The money', tag: '50%', stop: 'Nollywood earns only about half of Nigeria’s own box office', tone: 'gap',
+      q: 'In the first half of 2024, about what share of Nigeria’s cinema box office went to Nollywood films?',
+      opts: ['About 50%', 'About 10%', 'About 90%', 'About 25%'], ans: 0, big: '≈50%',
+      line: 'About half. Hollywood films took the rest, and only four Nigerian films made the national top ten. Lagos alone made about 54% of the national box office.',
+      learn: 'Even in the home of Nollywood, foreign films take half the cinema money. Ownership of the screen is as important as the story.' },
     { id: 'X-nolly', mood: 'The money', tag: '2,500', stop: 'Nollywood makes about 2,500 films a year', tone: 'wonder',
       q: 'Which country makes about 2,500 films a year, second in the world by number of films, behind only India?',
       opts: ['Nigeria', 'The United States', 'Egypt', 'China'], ans: 0, big: '≈2,500 films a year',
@@ -250,8 +268,8 @@
   // ---- connect-the-pictures rounds (the childhood game): drag a line from a picture to its country ----
   var MATCH_EASY = { id: 'M-symbols', mood: 'The symbols', tag: '4 of 4', stop: 'You matched Africa’s great symbols to their countries', tone: 'wonder', ans: 'M', need: 4,
     q: 'Connect each picture to its country. Drag a line, or tap a picture then a country.',
-    match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'table', name: 'Table Mountain, Cape Town', country: 'South Africa' }],
-    line: 'Three of these are national monuments built after independence. Only one is a natural wonder.',
+    match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'Egypt' }],
+    line: 'The Renaissance Monument, Arch 22 and the Independence Arch were all built to mark a new Africa. The Great Pyramid was built about 4,500 years ago.',
     learn: 'Every country has a symbol it wants the world to know. Few of them have been told to the world well.' };
   var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four of Africa’s world-heritage sites', tone: 'gap', ans: 'M', need: 3,
     q: 'The hard one. Connect each World Heritage landmark to its country. Three of four wins it.',
@@ -296,6 +314,7 @@
       state.name = n; state.code = doc.getElementById('wg-code').value.trim(); s('tick'); round(0);
     });
     root.appendChild(go);
+    root.appendChild(h('a', { class: 'wg-credit-link', href: 'credits.html', text: 'Photo credits' }));
   }
 
   // ---- a round ----
@@ -308,7 +327,7 @@
     root.appendChild(meta(i));
     root.appendChild(h('p', { class: 'wg-mood', text: R.mood }));
     root.appendChild(h('h2', { class: 'wg-q', text: R.q }));
-    if (R.art && ART[R.art]) root.appendChild(h('div', { class: 'wg-art', html: ART[R.art] }));
+    if (R.art && pic(R.art)) root.appendChild(h('div', { class: 'wg-art', html: pic(R.art) }));
     var area = h('div', { class: 'wg-area' }); root.appendChild(area);
     options(area, R, i);
   }
@@ -319,7 +338,7 @@
     var pairs = R.match, order = shuffle(pairs.map(function (_, k) { return k; })), link = {}, pend = null, drag = null;
     var wrap = h('div', { class: 'wg-match' }), svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wg-lines');
     var left = h('div', { class: 'wg-mcol' }), right = h('div', { class: 'wg-mcol' }), lc = [], rc = [], locked = false;
-    pairs.forEach(function (P, k) { var c = h('button', { type: 'button', class: 'wg-mc', 'aria-label': 'Picture ' + (k + 1), html: '<span class="wg-art">' + ART[P.art] + '</span>' }); lc.push(c); left.appendChild(c); });
+    pairs.forEach(function (P, k) { var c = h('button', { type: 'button', class: 'wg-mc', 'aria-label': 'Picture ' + (k + 1), html: '<span class="wg-art">' + pic(P.art) + '</span>' }); lc.push(c); left.appendChild(c); });
     order.forEach(function (k, pos) { var c = h('button', { type: 'button', class: 'wg-mr', text: pairs[k].country }); rc.push(c); right.appendChild(c); });
     wrap.appendChild(svg); wrap.appendChild(left); wrap.appendChild(right);
     var go = h('button', { type: 'button', class: 'wg-btn', text: 'Lock it in', disabled: 'disabled' });

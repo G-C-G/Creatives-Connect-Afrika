@@ -82,6 +82,17 @@ Round 1 is always the easy connect-the-pictures game (African Renaissance Monume
 | X-danakil | Dallol, Danakil Depression, Ethiopia: annual mean about 34.6C (1960-66 record for an inhabited place), about 125 m below sea level. Visitors: hundreds to a few thousand a year on guided tours, with armed escorts. | Wikipedia; Geology.com; CNBC; Rove | No official visitor count. Security incidents have occurred, so do not promote casually. |
 | X-timbuktu | Timbuktu libraries: up to 700,000 manuscripts (estimate); about 350,000 moved to safety in 2012-13; 4,203 burned or stolen; returns began Aug 2025. | Wikipedia; Atlas Obscura; AP via PBS | The 350,000 is from a secondary source. Check Google Arts or Smithsonian. |
 
+## Which country leads each industry (all UNVERIFIED search summaries)
+| Id | Fact | Source(s) | Care needed |
+|---|---|---|---|
+| X-music | South Africa = 78.1% of sub-Saharan recorded-music revenue in 2025 (IFPI Global Music Report 2026); region US$120m (+15.2%); global US$31.7bn. | IFPI; Music In Africa; Bizcommunity | Sub-Saharan only: excludes North Africa. Nigeria has no separate IFPI figure; Spotify paid Nigerian artists over N60bn in 2025 (a different measure). |
+| X-games | 2024 African games revenue: Egypt about US$368m, Nigeria US$300m, South Africa US$278m (Newzoo and Carry1st); Nigeria led in 2022 (US$249m vs South Africa US$236m). Total US$1.8bn; about 90% mobile. | Techpoint; Outlook Respawn; PocketGamer.biz; Semafor | Secondary reports. Earlier PocketGamer figure said US$2.29bn (H-games): totals differ by report. |
+| X-boxng | Nollywood took about 50% of Nigeria's box office in H1 2024; only four Nigerian films in the top ten; Lagos about 53.6% of national box office. | Intelpoint (Nile Entertainment data); BusinessDay; Nairametrics | One 2023 source says 39%. Partial-year figure. |
+| Not found | Film (country by money), dance, fashion, art: no reliable country comparison found. One undated comparison (South Africa cinema US$29.9m vs Nigeria US$7.5m) is unsourced, so not used. | | Needs a primary source before any such question. |
+
+## Photos (Wikimedia Commons; open licences; credits on credits.html)
+Renaissance Monument: Jeff Attaway, CC BY 2.0 (cropped). Arch 22: Travel Local, CC BY 2.0. Independence Arch: Guido Sohne, CC BY-SA 2.5. Great Mosque of Djenne: Ruud Zwart, CC BY-SA 3.0. Bet Giyorgis, Lalibela: A. Davey, CC BY 2.0. Great Zimbabwe: Simonchihanga, CC BY-SA 4.0. Meroe: Ahmed Amir, CC BY-SA 4.0. Great Pyramid: Nina, CC BY 2.5. Full details in public/photos/credits.json. Share-alike (SA) licences apply to the photo itself, not the game. Only human-made landmarks are used (the pictures round was changed after the brief).
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).

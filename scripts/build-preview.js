@@ -11,7 +11,7 @@ import { freezeDeck } from '../src/play.js';
 import { suggestIcebreaker } from '../src/metrics.js';
 import { loadData } from '../src/db.js';
 import { teamPage, ogTags } from './team-page.js';
-import { welcomePage } from './welcome-game.js';
+import { welcomePage, creditsPage } from './welcome-game.js';
 import { COUNTRIES, ROLES, SECTORS } from '../src/content.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,6 +75,10 @@ if (SITE) {
 }
 writeFileSync(join(out, 'deck.json'), await get('/play/deck.json'));
 writeFileSync(join(out, 'welcome.html'), welcomePage({ collect: !!COLLECT }));
+// landmark photos (Wikimedia Commons, open licences) and the credits page they require
+mkdirSync(join(out, 'static/photos'), { recursive: true });
+for (const f of readdirSync(join(ROOT, 'public/photos'))) if (f.endsWith('.jpg')) copyFileSync(join(ROOT, 'public/photos', f), join(out, 'static/photos', f));
+writeFileSync(join(out, 'credits.html'), creditsPage(JSON.parse(readFileSync(join(ROOT, 'public/photos/credits.json'), 'utf8'))));
 srv.close();
 
 // ---- static assets ----

@@ -610,3 +610,12 @@ body.wg{margin:0;min-height:100vh;min-height:100dvh;background:#E2AC4A;color:#11
 .wg-pairs{list-style:none;margin:2px 0 6px;padding:0;font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wg-pairs li.miss{opacity:.75}
 @media (max-height:640px){.wg-mc{border-width:2px}.wg-mr{min-height:48px;font-size:15px}.wg-mcol{gap:6px}.wg-match{margin-bottom:6px}}
+
+/* real photos in the picture slots */
+.wg-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.wg-art:has(img){padding:0;background:#111}
+.wg-mc .wg-art:has(img){padding:0}
+.wg-credits{list-style:none;margin:0 0 16px;padding:0;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wg-credits li{margin:0 0 10px}
+.wg-credits a{color:inherit}
+.wg-credit-link{display:block;margin:10px auto 0;text-align:center;font:600 12px/1.3 system-ui,sans-serif;color:inherit;opacity:.75}
