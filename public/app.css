@@ -583,3 +583,8 @@ body.wg{margin:0;min-height:100vh;min-height:100dvh;background:#E2AC4A;color:#11
 .wg-btn.small{margin-top:8px;padding:11px 12px}
 @media (max-height:640px){.wg-learn{margin-top:6px;padding-top:6px;font-size:12.5px}.wg-big{font-size:38px}.wg-pledge{margin:4px 0}.wg-note{font-size:13px}}
 @media (max-height:600px){.wg-main{padding:10px 12px 10px}.wg-tl li{padding:5px 8px;margin-bottom:3px;grid-template-columns:58px 1fr}.wg-tl b{font-size:16px}.wg-tl span{font-size:12.5px;line-height:1.2}.wg-final{font-size:26px;margin:0 0 6px}.wg-note{margin:6px 0 4px;font-size:12.5px;line-height:1.25}.wg-pledge{margin:2px 0}.wg-pledge label{font-size:12px;margin-bottom:2px}.wg-pledge input{padding:8px 10px}.wg-btn.small{padding:9px 10px;margin-top:5px}.wg-line{font-size:17px}.wg-learn{font-size:12px}.wg-reveal{padding:9px 11px 11px}.wg-bar{margin:3px 0}.wg-verdict{font-size:17px;margin-bottom:5px}.wg-q.small{font-size:17px;margin-bottom:8px}}
+
+/* small homepage mark that opens the welcome game */
+.wg-mark{display:block;margin:2px auto 0;padding:6px 10px;font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#E2AC4A;text-decoration:none;text-align:center}
+.wg-mark:hover,.wg-mark:focus-visible{text-decoration:underline;color:#fff}
+@media (max-height:600px){main.landing .band-bottom .wg-mark{padding:3px 10px}}

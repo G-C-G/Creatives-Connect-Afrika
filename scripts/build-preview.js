@@ -56,16 +56,19 @@ const codeSwap = (x) => x.replace(/(<div class="cl c6 codecard">[\s\S]*?<p class
 await page(`/done?t=${dummy.magic_token}`, 'done.html', codeSwap);
 await page(`/done?t=${dummy.magic_token}&lang=fr`, 'done.fr.html', codeSwap);
 
+// a small 'Welcome game' mark on the homepage so the game is reachable from the same site
+const markWelcome = (h) => h.replace('</a>\n  </section>', '</a>\n  <a class="wg-mark" href="welcome.html">Welcome game &rarr;</a>\n  </section>');
+
 // landing = the artifact's main page: a fragment (the host adds the document skeleton)
 if (SITE) {
   // a real website: the full opening page, with the link-preview tags, plus the team page the shared link can open on
-  let html = rel(await get('/'));
+  let html = markWelcome(rel(await get('/')));
   html = html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n' + ogTags(SITE, 'index.html') + '\n<link rel="icon" href="static/logos/africa-accent.png">').replace(/<title>[^<]*<\/title>/, '<title>Creatives Connect Afrika 2026: try the welcome game</title>');
   writeFileSync(join(out, 'index.html'), html);
   writeFileSync(join(out, 'team.html'), teamPage(SITE));
   copyFileSync(join(ROOT, 'public/og-card-v2.jpg'), join(out, 'static/og-card-v2.jpg'));
 } else {
-  const html = rel(await get('/'));
+  const html = markWelcome(rel(await get('/')));
   const head = html.match(/<head>([\s\S]*?)<\/head>/)[1], body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];
   const links = [...head.matchAll(/<link[^>]*>|<script[^>]*><\/script>/g)].map((m) => m[0]).join('\n');
   writeFileSync(join(out, 'index.html'), `<title>CCA Game Preview</title>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n${links}\n${body}\n`);
