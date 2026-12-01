@@ -48,6 +48,26 @@
         opts: ['Tunisia', 'Burkina Faso', 'Egypt', 'Senegal'], ans: 0,
         line: 'The Carthage Film Festival in Tunis, 1966. FESPACO in Burkina Faso followed in 1969.',
         learn: 'It was created to show African and Arab cinema to African and Arab audiences.' }
+      ,{ id: 'W-pyramid', mood: 'Wonder', tag: '2,500 BC', stop: 'The Great Pyramid still stands', tone: 'wonder',
+        q: 'Only one of the Seven Wonders of the Ancient World is still standing. Which?',
+        opts: ['The Great Pyramid of Giza', 'The Hanging Gardens of Babylon', 'The Colossus of Rhodes', 'The Lighthouse of Alexandria'], ans: 0,
+        line: 'The Great Pyramid of Giza, Egypt, built about 4,500 years ago. The Lighthouse of Alexandria was also in Egypt, and is gone.',
+        learn: 'Africa gave the world its first mass-visited attraction, and it is still drawing crowds.' }
+      ,{ id: 'W-panther', mood: 'Wonder', tag: '2019', stop: 'Black Panther is nominated for Best Picture', tone: 'wonder',
+        q: 'In 2019, which superhero film became the first of its kind nominated for the Oscar for Best Picture?',
+        opts: ['Black Panther', 'The Dark Knight', 'Wonder Woman', 'Avengers: Endgame'], ans: 0,
+        line: 'Black Panther, set in the made-up African nation of Wakanda, earned seven nominations and won three Oscars, including for its costumes and score.',
+        learn: 'An imagined African country moved a global audience. Real ones can too.' }
+      ,{ id: 'W-afro', mood: 'Wonder', tag: 'Afrobeats', stop: 'Afrobeats fills stadiums across the world', tone: 'wonder',
+        q: 'Burna Boy, Wizkid, Davido and Tems have made which sound global? Which country does it come from?',
+        opts: ['Afrobeats · Nigeria', 'Afrobeats · Ghana', 'Amapiano · South Africa', 'Soukous · DR Congo'], ans: 0,
+        line: 'Afrobeats, from Nigeria, with deep roots in Ghanaian highlife. Amapiano is a different sound, from South Africa.',
+        learn: 'One country’s sound now fills stages from London to Los Angeles.' }
+      ,{ id: 'W-kili', mood: 'Wonder', tag: '5,895 m', stop: 'Kilimanjaro: Africa’s highest mountain', tone: 'wonder',
+        q: 'Africa’s highest mountain, Kilimanjaro, stands in which country?',
+        opts: ['Tanzania', 'Kenya', 'Uganda', 'Ethiopia'], ans: 0, big: '5,895 m',
+        line: 'Tanzania. It can be seen from Kenya, which is why many people guess wrong.',
+        learn: 'Some of the world’s best-known places are African, and many visitors still cannot place them.' }
     ],
     [ // 2. THE GAP
       { id: 'G-music', mood: 'The gap', tag: '0.4%', stop: 'Sub-Saharan Africa earns about 0.4% of the world’s recorded-music money', tone: 'gap',
@@ -80,6 +100,16 @@
         opts: ['United States', 'United Kingdom', 'Uganda', 'China'], ans: 0, big: '2.4 million',
         line: 'The United States, about 12.8% of arrivals. Uganda (9.4%) and Tanzania (8.4%) followed. Kenya earned about KSh 452 billion.',
         learn: 'Neighbours matter: two of Kenya’s top three source markets are in East Africa.' }
+      ,{ id: 'G-young', mood: 'The picture', tag: '19', stop: 'Africa is the youngest continent: median age about 19', tone: 'gap',
+        q: 'The typical African is about 19 years old. What is the typical age in Europe?',
+        opts: ['About 42', 'About 30', 'About 25', 'About 19'], ans: 0, big: '19 vs 42',
+        line: 'About 42 in Europe and about 19 in Africa. The world median is around 30.',
+        learn: 'The biggest young audience on Earth is African, and the rest of the world’s companies know it.' }
+      ,{ id: 'G-size', mood: 'The picture', tag: '54', stop: 'Africa has 54 countries and about 1.5 billion people', tone: 'gap',
+        q: 'How many countries are in Africa, as recognised by the United Nations?',
+        opts: ['54', '44', '64', '34'], ans: 0, big: '54',
+        line: '54 countries and about 1.5 billion people. The African Union counts 55 members, because it includes Western Sahara. More than 2,000 languages are spoken.',
+        learn: 'Africa is not one country. Most visitors plan a trip as if it were.' }
     ],
     [ // 3. THE COST
       { id: 'C-rights', mood: 'The cost', tag: '1939', stop: 'Solomon Linda sold the rights to a song worth millions', tone: 'cost',

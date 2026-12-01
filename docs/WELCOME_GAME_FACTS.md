@@ -13,7 +13,7 @@ The arc: **wonder, the gap, the cost, the distance, the horizon.** Each reveal g
 | 5 | The horizon | UNESCO 2021: African film employs about **5 million** people and could create **over 20 million jobs** and add **US$20 billion** to GDP. | UN News, 5 Oct 2021; Africa Renewal; UNESCO report page | Secondary source (UN News citing UNESCO). The UNESCO page itself was not opened. |
 
 ## How the bank works
-Five slots (wonder, the gap/picture, the cost, the distance/price, the horizon). Each slot holds several questions; every player gets a RANDOM one per slot, so each game covers a different mix and answers are harder to copy. 24 questions in total: 7 wonder, 6 picture, 3 cost, 3 distance, 5 horizon. Difficulty varies between questions, so a 5-for-5 is not exactly equal for everyone: decide if that is acceptable for the prize.
+Five slots (wonder, the gap/picture, the cost, the distance/price, the horizon). Each slot holds several questions; every player gets a RANDOM one per slot, so each game covers a different mix and answers are harder to copy. 30 questions in total: 11 wonder, 8 picture, 3 cost, 3 distance, 5 horizon. Six are deliberately WELL-KNOWN questions most people in the room can answer (pyramid, Black Panther, Afrobeats, Kilimanjaro, median age, 54 countries) so everyone gets a few wins. Difficulty varies between questions, so a 5-for-5 is not exactly equal for everyone: decide if that is acceptable for the prize.
 
 Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tunisia, Kenya, Tanzania, Rwanda, DR Congo, Republic of the Congo, Burkina Faso, Uganda, Senegal (as a distractor), France, the USA.
 
@@ -39,6 +39,16 @@ Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tuni
 | H-gem | Egypt's Grand Egyptian Museum opened in November 2025; the tourism minister projected about 15,000 visitors a day, roughly 5 million a year; the ministry reported about 19,000 a day in its first week. | Xinhua/People's Daily; Ahram Online; Al-Monitor | Projections and early counts, not an annual total. |
 | H-games | Africa's games industry is growing about 12.3% a year against about 7.5% globally, in a market of about US$2.29 billion (2025). | PocketGamer.biz (citing SpielFabrique/Xsolla) | Market-size estimates range from US$1bn to US$2.3bn depending on the source. |
 | H-streams | Spotify says global Afrobeats streams rose 34% in 2024; Afrobeats streams in Nigeria grew 5,022% from 2021 to 2025. | Guardian Nigeria; BusinessDay; Music In Africa | Spotify's own figures. |
+
+## The well-known questions (from general knowledge, UNVERIFIED: check before use)
+| Id | Fact | Care needed |
+|---|---|---|
+| W-pyramid | The Great Pyramid of Giza is the only Ancient Wonder still standing. | Strong. |
+| W-panther | Black Panther (2018) was the first superhero film nominated for Best Picture (2019); 7 nominations, 3 wins. | Confirm counts on oscars.org. |
+| W-afro | Afrobeats comes from Nigeria; roots in Ghanaian highlife. | "Afrobeats" (with s) is distinct from Fela's Afrobeat. |
+| W-kili | Kilimanjaro, Tanzania, 5,895 m. | Strong. |
+| G-young | Africa median age about 19; Europe about 42; world about 30 (UN World Population Prospects). | Confirm current year's figure. |
+| G-size | 54 UN-recognised countries; AU has 55 members (includes Western Sahara); 2,000+ languages is a commonly quoted estimate. | Count depends on who is counted: the reveal says so. |
 
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
