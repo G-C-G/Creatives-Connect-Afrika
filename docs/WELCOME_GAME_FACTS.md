@@ -121,6 +121,17 @@ Round 4 (4 pictures, 5 countries, Algeria is a decoy; 3 of 4 wins): Abu Simbel (
 | El Jem | Roman amphitheatre in Tunisia, c. AD 238, capacity about 35,000; UNESCO 1979. | Capacity estimates vary (30,000 to 35,000). |
 Removed: Kairouan and Stone Town (not iconic enough). Photos for Robben Island were found but not used (prison yards only). New credits: Cape Coast (Rjruiziii, CC BY-SA 3.0), El Jem (Diego Delso, CC BY-SA 4.0), Abu Simbel (Diego Delso, CC BY-SA 4.0), Hassan II (Nabil Elminaoui, CC BY-SA 3.0).
 
+## Round 4 now has two parts (same four landmarks)
+Part 1: Giza (Egypt), Cape Coast Castle (Ghana), Great Zimbabwe (Zimbabwe), Lalibela (Ethiopia), decoy Morocco. Part 2 (its own slide): connect each landmark to yearly visitors: Giza about 2.5 million, Cape Coast Castle about 120,000, Great Zimbabwe about 78,000, Lalibela about 40,000; decoy About 500,000. Counts as a win with 6 of 8 (`needAll`). Visitors are used because revenue per landmark is mostly not published.
+| Item | Fact | Source(s) | Care needed (UNVERIFIED) |
+|---|---|---|---|
+| Giza | About 2.5 million visitors a year (Orascom aims to double it to 5 million); 2016 ticket revenue EGP 47m on 1.572m visits. | Ahram Online; Enterprise (via Al Mal) | 2016 figure is old; the 2.5m is a developer's statement. A Gitnux page claims 14.7m and EGP 2.5bn, which looks wrong and is NOT used. |
+| Cape Coast Castle | 120,242 visitors in 2024 (Ghana Tourism Authority report; 5th most visited site); about 144,495 in 2025 (GMMB official, press report); Elmina 87,691 (2024). GMMB said in May 2024 that inadequate funding undermines conservation. No reliable annual revenue found. | Graphic Online; MyJoyOnline; GhanaWeb | 2025 figures are a press report. Revenue figures found were undated. |
+| Great Zimbabwe | 78,000 visitors in a year with 27.9% growth (Herald), older estimates 40,000 to 60,000, a 2024 feature says up to 200,000 at peak. | Herald (Zimbabwe); Chronicle; Pressreader | Year is unclear and the sources conflict. The weakest number in the round. |
+| Lalibela | About 40,000 visitors a year and about 40 million birr of ticket revenue (2014-era report); foreigner price about US$50; visitors fell sharply in the conflict. | 2Merkato; Al Jazeera; Addis Fortune | DATED. Treat as "before the conflict". |
+| Nkrumah park (reveal only) | About 266,000 visitors and GH¢10m in 2025. | Graphic Online; MyJoyOnline | Park-wide, not the Independence Arch alone. |
+Landmarks with no usable visitor data: Arch 22, Djenne, Meroe, Abu Simbel (one unreliable aggregator: 1.1m), Hassan II (tour price only: 130 MAD), El Jem (150,000 to 1 million: sources conflict). Photos for Abu Simbel, Hassan II and El Jem are in the repo but unused.
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).

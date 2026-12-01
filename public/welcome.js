@@ -307,11 +307,13 @@
     match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
     line: 'Egypt was the decoy: Sudan has over 200 pyramids, more than Egypt. Ghana’s own Black Star Square was reported crumbling in 2023, and Djenné’s mosque is re-plastered by hand every year to survive.',
     learn: 'Monuments and symbols are Africa’s oldest creative industry. Building them, and keeping them standing, is a tourism investment. Without it they crumble, and the story goes with them.' };
-  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four more of Africa’s great monuments', tone: 'gap', ans: 'M', need: 3, decoys: ['Algeria'],
-    q: 'The hard one. Connect each landmark to its country. Three of four wins it.',
-    match: [{ art: 'abusimbel', name: 'Abu Simbel temples', country: 'Egypt' }, { art: 'hassan', name: 'Hassan II Mosque, Casablanca', country: 'Morocco' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'Ghana' }, { art: 'eljem', name: 'Amphitheatre of El Jem', country: 'Tunisia' }],
-    line: 'Abu Simbel was cut into blocks and lifted in the 1960s so a dam would not drown it. The Hassan II minaret is the tallest in the world. Cape Coast Castle is at the heart of Ghana’s diaspora story. El Jem is a Roman arena that held about 35,000.',
-    learn: 'Each of these is a country’s calling card, and each was saved, built or restored by someone who invested in it. A monument nobody looks after becomes a ruin, and the visitors go elsewhere.' };
+  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You matched four landmarks to their country and their crowd', tone: 'gap', ans: 'M', need: 3, needAll: 6, decoys: ['Morocco'],
+    q: 'The hard one, part 1. Connect each landmark to its country.',
+    match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'Egypt' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'Ghana' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'lalibela', name: 'Lalibela’s rock churches', country: 'Ethiopia' }],
+    then: { mood: 'The money', q: 'Part 2. Connect each landmark to how many visitors it gets a year.', need: 3, decoys: ['About 500,000'],
+      match: [{ art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'About 2.5 million' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'About 120,000' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'About 78,000' }, { art: 'lalibela', name: 'Lalibela', country: 'About 40,000' }] },
+    line: 'Giza is about 2.5 million visitors a year (in 2016 its tickets brought in about EGP 47 million on 1.57 million visits). Cape Coast Castle drew about 120,000 in 2024. Great Zimbabwe reported about 78,000. Lalibela about 40,000 a year before the conflict. In Accra, the Nkrumah park took about GH¢10 million from 266,000 visitors in 2025.',
+    learn: 'A landmark earns from visitors, tickets and what they spend nearby. Ghana’s castles run on a fraction of Giza’s crowd, and their own agency has said it lacks the money to conserve them. Counting, caring for and marketing them is the investment.' };
 
   // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
   var ALLQ = SLOTS[0].concat(SLOTS[1], SLOTS[2], SLOTS[3], SLOTS[4], EXTRA);
@@ -376,7 +378,7 @@
   // ---- the matching board ----
   var NS = 'http://www.w3.org/2000/svg';
   function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
-  function matchRound(area, R, i) {
+  function matchRound(area, R, i, carry) {
     var pairs = R.match, decoys = R.decoys || [], order = shuffle(pairs.concat(decoys).map(function (_, k) { return k; })), link = {}, pend = null, drag = null;
     var wrap = h('div', { class: 'wg-match' }), svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wg-lines');
     var left = h('div', { class: 'wg-mcol' }), right = h('div', { class: 'wg-mcol' }), lc = [], rc = [], locked = false;
@@ -418,7 +420,22 @@
     go.addEventListener('click', function () {
       locked = true; var right_n = 0; pairs.forEach(function (P, k) { if (order[link[k]] === k) right_n++; });
       lc.concat(rc).forEach(function (c) { c.disabled = true; }); go.remove(); paint(); s('lock');
-      settle(area, R, i, right_n >= R.need, { guess: right_n, pairs: pairs.map(function (P, k) { return { P: P, got: rc[link[k]].textContent, ok: order[link[k]] === k }; }) });
+      var here = pairs.map(function (P, k) { return { P: P, got: rc[link[k]].textContent, ok: order[link[k]] === k }; });
+      if (R.then && !carry) {   // part 1 done: a short result slide, then the second board for the same landmarks
+        setTimeout(function () {
+          var q = root.querySelector('.wg-q'); if (q) q.classList.add('small');
+          var pnl = h('div', { class: 'wg-reveal ok tone-' + R.tone }), miss = here.filter(function (x) { return !x.ok; });
+          pnl.appendChild(h('p', { class: 'wg-verdict', text: 'Part 1 \u00b7 ' + right_n + ' of ' + pairs.length }));
+          var pl = h('ul', { class: 'wg-pairs' }); if (!miss.length) pl.appendChild(h('li', { class: 'ok', text: '\u2713 Every one right.' })); miss.forEach(function (x) { pl.appendChild(h('li', { class: 'miss', text: '\u2717 ' + x.P.name + ': ' + x.P.country })); }); pnl.appendChild(pl);
+          pnl.appendChild(h('p', { class: 'wg-line', text: 'Now put a number on them. How many people visit each one in a year?' }));
+          var go2 = h('button', { type: 'button', class: 'wg-btn', text: 'Next: the money' });
+          go2.addEventListener('click', function () { s('tick'); var q2 = root.querySelector('.wg-q'), m2 = root.querySelector('.wg-mood'); if (q2) { q2.textContent = R.then.q; q2.classList.remove('small'); } if (m2) m2.textContent = R.then.mood; area.innerHTML = ''; matchRound(area, R.then, i, { R: R, right: right_n, pairs: here }); });
+          pnl.appendChild(go2); area.innerHTML = ''; area.appendChild(pnl);
+        }, 1100);
+        return;
+      }
+      if (carry) { var tot = carry.right + right_n; settle(area, carry.R, i, tot >= carry.R.needAll, { guess: tot, pairs: carry.pairs.concat(here) }); return; }
+      settle(area, R, i, right_n >= R.need, { guess: right_n, pairs: here });
     });
     function fit() {   // size the rows so the whole board plus the button fits the screen
       var top = wrap.getBoundingClientRect().top, nl = pairs.length, nr = order.length;
@@ -452,7 +469,7 @@
   function reveal(area, R, i, ok, extra) {
     s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
     var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
-    p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + R.match.length : (ok ? 'Correct' : 'Not quite') }));
+    p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + (R.match.length + (R.then ? R.then.match.length : 0)) : (ok ? 'Correct' : 'Not quite') }));
     if (R.match) { var ul = h('ul', { class: 'wg-pairs' }), bad = extra.pairs.filter(function (x) { return !x.ok; }); if (!bad.length) ul.appendChild(h('li', { class: 'ok', text: '\u2713 Every one right.' })); bad.slice(0, 3).forEach(function (x) { ul.appendChild(h('li', { class: 'miss', text: '\u2717 ' + x.P.name + ': ' + x.P.country })); }); if (bad.length > 3) ul.appendChild(h('li', { class: 'miss', text: '+ ' + (bad.length - 3) + ' more' })); p.appendChild(ul); }
     else if (!ok && !R.list) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
