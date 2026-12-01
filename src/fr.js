@@ -21,7 +21,7 @@ export const fr = {
   'q.goal.k': 'Vos objectifs', 'q.goal.t': 'Avec quoi voulez-vous repartir ?', 'q.goal.h': 'Choisissez-en autant que vous voulez.',
   'goal.write': 'Écrivez-le ici', 'goal.other': 'Autre', 'other.role': 'Dites-nous ce qui vous décrit', 'other.act': 'Dites-nous ce que vous faites',
   'q.memory.k': 'Encore une chose', 'q.memory.t': 'Qu’est-ce qui, dans le passé créatif de votre pays, mérite d’être retenu ?', 'q.memory.h': 'Facultatif. Une chanson, un film, un artiste, un moment de mode, une émission, un festival, un lieu…',
-  'q.email.k': 'E-mail, facultatif', 'q.email.t': 'Où envoyons-nous votre code ?', 'q.email.h': 'Votre code et votre lien du jour 3. Passez cette étape et faites une capture d’écran de votre code.',
+  'q.email.k': 'E-mail, facultatif', 'q.email.t': 'Quel est votre e-mail ?', 'q.email.h': 'Ajoutez votre e-mail pour en faire partie.',
   'opener.pre.1': 'D’accord. Lançons le débat.', 'opener.pre.2': 'Pas question de rester entre deux chaises.', 'opener.pre.3': 'Choisissez un camp.', 'opener.pre.4': 'Presque fini.', 'opener.pre.5': 'La dernière. Faites-la compter.',
   'ack.stance': 'Noté.', 'ack.strength': 'Intéressant.', 'ack.level': 'On passe à la suite.', 'ack.level.last': 'Cinq réponses. Une seule version de vous.',
   'ack.str.1': 'Noté. Avec douceur.', 'ack.str.2': 'Pas trop concerné(e). C’est noté.', 'ack.str.3': 'Fortement. Noté.', 'ack.str.4': 'Très fortement. Noté.', 'ack.str.5': 'Oh. Vous le pensez vraiment.',

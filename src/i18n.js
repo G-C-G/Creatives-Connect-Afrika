@@ -91,7 +91,7 @@ export const en = {
   'q.country.k': 'First, where are you from?', 'q.country.t': 'Pick your country.', 'q.country.h': 'Pick the country you call home.',
   'q.surname.k': 'Surname', 'q.surname.t': 'And the rest of it?', 'q.surname.h': 'So we can find your code if you lose it.',
   'q.memory.k': 'One more thing', 'q.memory.t': 'What from your country\u2019s creative past deserves to be remembered?', 'q.memory.h': 'Optional. A song, film, artist, fashion moment, TV show, festival, place\u2026', 'about.memory': 'Your answer',
-  'q.email.k': 'Email, optional', 'q.email.t': 'Where do we send your code?', 'q.email.h': 'Your code and your Day 3 link. Skip it and screenshot your code instead.',
+  'q.email.k': 'Email, optional', 'q.email.t': 'What is your email?', 'q.email.h': 'Add your email to be part of it.',
   'q.country.k': 'Country', 'q.country.t': 'Where are you from?',
   'q.role.k': 'You, at CCA', 'q.role.t': 'Which best describes you here?', 'q.role.h': 'Pick the closest. It helps us read the room.',
   'q.sector.k': 'Your space', 'q.sector.t': 'Where do you play?', 'q.sector.h': 'Pick everything you do. Type to search, or scroll A to Z.', 'q.sector.ph': 'Type what you do, e.g. social media', 'q.sector.add': 'Add', 'q.sector.none': 'Nothing found. Add it as your own.', 'q.sector.picked': 'You picked',
