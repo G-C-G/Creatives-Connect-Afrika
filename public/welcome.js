@@ -213,6 +213,36 @@
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
   // shocking money, cultures and underrated places (round 2 draws from these too)
   var EXTRA = [
+    { id: 'H-lagos', mood: 'The horizon', tag: '1M', stop: 'Lagos Life and Lagos Run: a city as a game, 1 million players in days', tone: 'hope',
+      q: 'Lagos Run and Lagos Life are free browser games set in Lagos, made by Nigerian developers. Each passed about how many players within days of launch?',
+      opts: ['About 1 million', 'About 10,000', 'About 100,000', 'About 50 million'], ans: 0, big: '≈1 million in days',
+      line: 'About a million each, reportedly within three to four days (Lagos Life launched in October 2026). No download, no console, paid for by billboard ads sold to Nigerian brands, about ₦62 million in the first four days. These are secondary reports, not platform data.',
+      learn: 'A city became a game world, and brands paid to be inside it. Nobody knows yet how many of those players would visit the real Lagos, because nobody has asked them.' },
+    { id: 'T-return', mood: 'Creativity brings visitors', tag: '$1.9B', stop: 'Ghana’s Year of Return: a cultural invitation, an estimated $1.9 billion', tone: 'wonder',
+      q: 'In 2019 Ghana invited the African diaspora home for the 400th anniversary of the first enslaved Africans reaching Virginia. The official estimate of what it brought in was about:',
+      opts: ['US$1.9 billion', 'US$190 million', 'US$19 billion', 'US$19 million'], ans: 0, big: 'US$1.9 billion',
+      line: 'About US$1.9 billion, the Ghana Tourism Authority’s estimate (arrivals times average spend). Critics say far less was caused by the campaign itself, but arrivals did rise: about 237,000 extra visitors in nine months.',
+      learn: 'There was no new building. A story, a date and an invitation moved a continent’s worth of travel plans. That is entertainment-led tourism.' },
+    { id: 'T-december', mood: 'Creativity brings visitors', tag: '116k', stop: 'December 2019: Ghana’s busiest December on record', tone: 'wonder',
+      q: 'The Year of Return and December in GH turned music, parties and homecoming into a season. About how many international arrivals did Ghana record in December 2019?',
+      opts: ['About 116,000', 'About 11,600', 'About 1.2 million', 'About 360,000'], ans: 0, big: '≈116,000',
+      line: 'About 116,438, the highest December in recent history by the tourism authority’s count. Nigeria’s version, Detty December, was reported to bring in over US$220 million in 2023 (one report, not verified).',
+      learn: 'A month of concerts, fashion and food became an economic season. The challenge now is to keep the visitors, not just the weeks.' },
+    { id: 'T-mawazine', mood: 'Creativity brings visitors', tag: '3.75M', stop: 'Morocco’s Mawazine draws millions to a music festival', tone: 'wonder',
+      q: 'Morocco’s Mawazine festival fills Rabat for nine days with over 100 artists. About how many people attended in 2025?',
+      opts: ['About 3.75 million', 'About 375,000', 'About 37,500', 'About 37 million'], ans: 0, big: '≈3.75 million',
+      line: 'About 3.75 million, the organisers’ figure for 2025. The organisers also claim a 22% rise in Rabat’s tourism revenue. Those are their own numbers, not an independent audit.',
+      learn: 'One music festival can out-draw most museums and fill every hotel. Proof of impact is the missing piece.' },
+    { id: 'T-jazz', mood: 'Creativity brings visitors', tag: 'R158M', stop: 'Cape Town Jazz Festival: R158 million spent, 1,059 jobs', tone: 'wonder',
+      q: 'A peer-reviewed study of the 2009 Cape Town International Jazz Festival measured visitor and organiser spending of about:',
+      opts: ['R158 million', 'R15.8 million', 'R1.58 billion', 'R158,000'], ans: 0, big: 'R158 million',
+      line: 'About R158 million and about 1,059 jobs (Saayman and Rossouw, 2010). Government releases cite higher figures, including R522 million for 2013. It draws roughly 35,000 to 37,000 people a year.',
+      learn: 'A two-day jazz festival can be a real industry. It is also one of the few African festivals anyone has measured properly.' },
+    { id: 'T-rwanda', mood: 'Creativity brings visitors', tag: '10%', stop: 'Rwanda names baby gorillas at a ceremony, and shares tourism money', tone: 'hope',
+      q: 'Since 2005 Rwanda has held Kwita Izina, a ceremony where baby mountain gorillas are named, like a naming day for a child. What share of tourism revenue goes to the communities beside the parks?',
+      opts: ['10%', '1%', '30%', '50%'], ans: 0, big: '10%',
+      line: '10%. Tourism brought in a record US$1.5 billion in 2024, about 9.8% of Rwanda’s economy. The ceremony itself is a performance, a festival and a reason to come.',
+      learn: 'Rwanda turned a ritual into a global event, and it shares the income with the people who live next to the visitors.' },
     { id: 'X-music', mood: 'The money', tag: '78%', stop: 'South Africa earns about 78% of sub-Saharan recorded-music money', tone: 'gap',
       q: 'Which country earns the most from recorded music in sub-Saharan Africa, with roughly three-quarters of the region’s total?',
       opts: ['South Africa', 'Nigeria', 'Ghana', 'Kenya'], ans: 0, big: '≈78% of US$120m',
@@ -278,7 +308,13 @@
     learn: 'Africa’s most extraordinary places are famous to the few who have been. Most of the world, and many Africans, cannot place them. That gap is the market.' };
 
   // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
-  SLOTS = [[MATCH_EASY], SLOTS[0].concat(SLOTS[1], EXTRA), SLOTS[2], [MATCH_HARD], SLOTS[4].concat(SLOTS[3])];
+  var ALLQ = SLOTS[0].concat(SLOTS[1], SLOTS[2], SLOTS[3], SLOTS[4], EXTRA);
+  function pool(ids) { return ids.map(function (id) { return ALLQ.filter(function (q) { return q.id === id; })[0]; }).filter(Boolean); }
+  // round 2: creativity brings visitors; round 3: who earns what in the creative economy; round 5: the horizon
+  SLOTS = [[MATCH_EASY],
+    pool(['T-return', 'T-december', 'T-mawazine', 'T-jazz', 'T-rwanda', 'W-travel', 'G-travel', 'G-money', 'G-sa', 'G-kenya', 'L-accra', 'L-table', 'L-renaissance', 'L-arch22', 'X-cabo', 'X-danakil', 'X-coffin', 'X-cal', 'X-timbuktu', 'W-pyramid', 'W-kili', 'W-congo', 'W-fest', 'D-gorilla', 'D-ghana']),
+    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-panther', 'W-afro', 'G-young', 'G-size']),
+    [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos'])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
     return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });
@@ -300,7 +336,7 @@
     clear(); doc.body.className = 'wg intro';
     root.appendChild(h('p', { class: 'wg-kicker', text: 'CCA 2026 · Welcome game' }));
     root.appendChild(h('h1', { class: 'wg-title', html: 'CCA <em>Tourist Trap</em>' }));
-    root.appendChild(h('p', { class: 'wg-lead', text: 'Five rounds across music, books, film, fashion, games and travel. From wonder to work.' }));
+    root.appendChild(h('p', { class: 'wg-lead', text: 'How Africa’s creativity brings the world to Africa, and who gets paid. Five rounds, from wonder to work.' }));
     root.appendChild(h('p', { class: 'wg-prize', html: '<b>5 for 5 enters the prize draw.</b> Drawn live on the main stage.' }));
     var f = h('div', { class: 'wg-form' }, [
       h('label', { for: 'wg-name', text: 'Your first name' }), h('input', { id: 'wg-name', type: 'text', maxlength: '40', autocomplete: 'given-name', value: first }),
@@ -425,7 +461,7 @@
     var tl = h('ol', { class: 'wg-tl' });
     ROUNDS.forEach(function (R, k) { tl.appendChild(h('li', { class: state.right[k] ? 'lit' : 'dim' }, [h('b', { text: R.tag }), h('span', { text: R.stop })])); });
     root.appendChild(tl);
-    root.appendChild(h('p', { class: 'wg-note', text: 'Africa\u2019s creativity already reaches the world. The money and the ownership do not yet. That is the work.' }));
+    root.appendChild(h('p', { class: 'wg-note', text: 'Africa\u2019s creativity already brings the world to Africa. The counting, the money and the ownership have not caught up. That is the work.' }));
     var pl = h('div', { class: 'wg-pledge' }, [h('label', { for: 'wg-pl', text: 'One thing I will do about it' }), h('input', { id: 'wg-pl', type: 'text', maxlength: '140', placeholder: 'Optional' })]);
     var pb = h('button', { type: 'button', class: 'wg-btn small', text: 'Add my pledge' }); pl.appendChild(pb); root.appendChild(pl);
     var st = h('p', { class: 'wg-sent', text: state.name + (state.code ? ' \u00b7 ' + state.code : '') }); root.appendChild(st);

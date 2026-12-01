@@ -93,6 +93,21 @@ Round 1 is always the easy connect-the-pictures game (African Renaissance Monume
 ## Photos (Wikimedia Commons; open licences; credits on credits.html)
 Renaissance Monument: Jeff Attaway, CC BY 2.0 (cropped). Arch 22: Travel Local, CC BY 2.0. Independence Arch: Guido Sohne, CC BY-SA 2.5. Great Mosque of Djenne: Ruud Zwart, CC BY-SA 3.0. Bet Giyorgis, Lalibela: A. Davey, CC BY 2.0. Great Zimbabwe: Simonchihanga, CC BY-SA 4.0. Meroe: Ahmed Amir, CC BY-SA 4.0. Great Pyramid: Nina, CC BY 2.5. Full details in public/photos/credits.json. Share-alike (SA) licences apply to the photo itself, not the game. Only human-made landmarks are used (the pictures round was changed after the brief).
 
+## Round structure (final shape)
+1. Easy connect-the-pictures (human-made landmarks). 2. "Creativity brings visitors": random from the tourism pool (25). 3. "Who earns what": random from the creative-economy pool (19). 4. Hard connect-the-pictures. 5. The horizon: random from 6. The whole game is framed as creativity and tourism: the theme "Entertainment-Led Tourism".
+
+## Creativity-brings-visitors questions (all UNVERIFIED search summaries)
+| Id | Fact | Source(s) | Care needed |
+|---|---|---|---|
+| T-return | Ghana Year of Return 2019: official estimate US$1.9bn (GTA: arrivals x average spend of US$2,590); about 237,000 extra visitors Jan to Sep 2019; arrivals 750,000 to 1.13m depending on date. | BBC (via search), Graphic, MyJoyOnline, Citi, Wikipedia | DISPUTED: critics put the campaign-caused spend near US$30m. The game says so. Check GTA's own report. |
+| T-december | Ghana December 2019 arrivals: 116,438, highest December in recent history (GTA). Nigeria Detty December: over US$220m in 2023 (one report, untraced). | Graphic; Africanews; Okay Africa | The 400,000 holiday-season figure is a secondary source and not used. |
+| T-mawazine | Mawazine 2025: about 3.75m attendance; organisers claim 22% rise in Rabat tourism revenue and 3,000 to 5,000 jobs. | Morocco World News; APA; Maroc.ma | Organiser figures, no independent audit. Most attendees are likely domestic. |
+| T-jazz | Cape Town International Jazz Festival 2009: about R158m spent, 1,059 jobs (Saayman and Rossouw 2010, peer-reviewed); government cites R522m for 2013; attendance about 35,000 to 37,000. | Development Southern Africa (2010); Western Cape Government; IOL | Direct spend vs total impact differ. A 2025 statement cited R29.7m direct spend. |
+| T-rwanda | Kwita Izina gorilla naming ceremony since 2005; communities get 10% of park tourism revenue; tourism US$1.5bn, 9.8% of GDP in 2024. | Travel Weekly; trade.gov; New Times | Confirm the 10% share and the US$1.5bn at the Rwanda Development Board. |
+| H-lagos | Lagos Run and Lagos Life browser games: about 1m players in 3 to 4 days each; Lagos Life launched Oct 2026; about N62m (US$46,900) in 4 days from billboard ads. | WeAreTech Africa; WeeTracker; Beninwebtv | Secondary reports. A claim of "more users in a week than any game in the world" was NOT found and is NOT used. |
+
+Note: one source puts the 2025 African games market at US$2.29bn (H-games) and another at US$229m; the first is likelier. Confirm.
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).
