@@ -302,11 +302,11 @@
   ];
 
   // ---- connect-the-pictures rounds (the childhood game): drag a line from a picture to its country ----
-  var MATCH_EASY = { id: 'M-symbols', mood: 'The symbols', tag: '4 of 4', stop: 'You matched Africa’s great symbols to their countries', tone: 'wonder', ans: 'M', need: 4,
-    q: 'Connect each picture to its country. Drag a line, or tap a picture then a country.',
-    match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'pyramid', name: 'The Great Pyramid, Giza', country: 'Egypt' }],
-    line: 'The Renaissance Monument, Arch 22 and the Independence Arch were all built to mark a new Africa. The Great Pyramid was built about 4,500 years ago.',
-    learn: 'Every country has a symbol it wants the world to know. Few of them have been told to the world well.' };
+  var MATCH_EASY = { id: 'M-symbols', mood: 'The symbols', tag: '7', stop: 'You matched Africa’s landmarks to their countries', tone: 'wonder', ans: 'M', need: 5, decoys: ['Egypt'],
+    q: 'Connect each picture to its country.',
+    match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
+    line: 'Egypt was the decoy: Sudan has over 200 pyramids, more than Egypt. Ghana’s own Black Star Square was reported crumbling in 2023, and Djenné’s mosque is re-plastered by hand every year to survive.',
+    learn: 'Monuments and symbols are Africa’s oldest creative industry. Building them, and keeping them standing, is a tourism investment. Without it they crumble, and the story goes with them.' };
   var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four of Africa’s world-heritage sites', tone: 'gap', ans: 'M', need: 3,
     q: 'The hard one. Connect each World Heritage landmark to its country. Three of four wins it.',
     match: [{ art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
@@ -319,7 +319,7 @@
   // round 2: creativity brings visitors; round 3: who earns what in the creative economy; round 5: the horizon
   SLOTS = [[MATCH_EASY],
     pool(['T-return', 'T-december', 'T-mawazine', 'T-jazz', 'T-rwanda', 'W-travel', 'G-travel', 'G-money', 'G-sa', 'G-kenya', 'L-accra', 'L-table', 'L-renaissance', 'L-arch22', 'X-cabo', 'X-danakil', 'X-coffin', 'X-cal', 'X-timbuktu', 'W-pyramid', 'W-kili', 'W-congo', 'W-fest', 'D-gorilla', 'D-ghana']),
-    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-panther', 'W-afro', 'G-young', 'G-size']),
+    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-afro', 'G-young', 'G-size']),
     [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos', 'H-scale'])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
@@ -377,13 +377,13 @@
   var NS = 'http://www.w3.org/2000/svg';
   function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function matchRound(area, R, i) {
-    var pairs = R.match, order = shuffle(pairs.map(function (_, k) { return k; })), link = {}, pend = null, drag = null;
+    var pairs = R.match, decoys = R.decoys || [], order = shuffle(pairs.concat(decoys).map(function (_, k) { return k; })), link = {}, pend = null, drag = null;
     var wrap = h('div', { class: 'wg-match' }), svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wg-lines');
     var left = h('div', { class: 'wg-mcol' }), right = h('div', { class: 'wg-mcol' }), lc = [], rc = [], locked = false;
     pairs.forEach(function (P, k) { var c = h('button', { type: 'button', class: 'wg-mc', 'aria-label': 'Picture ' + (k + 1), html: '<span class="wg-art">' + pic(P.art) + '</span>' }); lc.push(c); left.appendChild(c); });
-    order.forEach(function (k, pos) { var c = h('button', { type: 'button', class: 'wg-mr', text: pairs[k].country }); rc.push(c); right.appendChild(c); });
+    order.forEach(function (k, pos) { var c = h('button', { type: 'button', class: 'wg-mr', text: k < pairs.length ? pairs[k].country : decoys[k - pairs.length] }); rc.push(c); right.appendChild(c); });
     wrap.appendChild(svg); wrap.appendChild(left); wrap.appendChild(right);
-    var go = h('button', { type: 'button', class: 'wg-btn', text: 'Lock it in', disabled: 'disabled' });
+    var go = h('button', { type: 'button', class: 'wg-btn', text: 'Drag a line, or tap both', disabled: 'disabled' });
     area.appendChild(wrap); area.appendChild(go);
     function mid(el, side) { var r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect(); return { x: (side === 'r' ? r.right : r.left) - w.left, y: r.top + r.height / 2 - w.top }; }
     function line(a, b, cls) { var l = doc.createElementNS(NS, 'line'); l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y); l.setAttribute('class', cls || ''); svg.appendChild(l); }
@@ -393,7 +393,7 @@
       if (extraTo && drag !== null) line(mid(lc[drag], 'r'), extraTo, 'live');
       lc.forEach(function (c, k) { c.classList.toggle('sel', !locked && ((pend && pend.side === 'l' && pend.i === k) || drag === k)); c.classList.toggle('done', link[k] !== undefined); });
       rc.forEach(function (c, pos) { var used = Object.keys(link).some(function (k) { return link[k] === pos; }); c.classList.toggle('sel', !locked && pend && pend.side === 'r' && pend.i === pos); c.classList.toggle('done', used); });
-      go.disabled = locked || Object.keys(link).length < pairs.length;
+      go.disabled = locked || Object.keys(link).length < pairs.length; go.textContent = go.disabled && !locked ? 'Drag a line, or tap both' : 'Lock it in';
     }
     function connect(k, pos) { Object.keys(link).forEach(function (j) { if (+j === k || link[j] === pos) delete link[j]; }); link[k] = pos; pend = null; s('tick'); paint(); }
     function pick(side, idx) {
@@ -420,8 +420,15 @@
       lc.concat(rc).forEach(function (c) { c.disabled = true; }); go.remove(); paint(); s('lock');
       settle(area, R, i, right_n >= R.need, { guess: right_n, pairs: pairs.map(function (P, k) { return { P: P, got: rc[link[k]].textContent, ok: order[link[k]] === k }; }) });
     });
-    window.addEventListener('resize', function () { paint(); });
-    setTimeout(paint, 30);
+    function fit() {   // size the rows so the whole board plus the button fits the screen
+      var top = wrap.getBoundingClientRect().top, nl = pairs.length, nr = order.length;
+      var gap = nr > 5 ? 6 : 8, H = Math.max(190, Math.min(nl * 66 + gap * (nl - 1), (window.innerHeight || 600) - top - go.offsetHeight - 40));
+      var rowL = (H - gap * (nl - 1)) / nl, wl = Math.max(60, Math.min(96, Math.round(rowL * 1.9)));
+      wrap.style.setProperty('--mh', Math.round(H) + 'px'); wrap.style.setProperty('--mg', gap + 'px'); wrap.style.gridTemplateColumns = wl + 'px 1fr';
+    }
+    window.addEventListener('resize', function () { fit(); paint(); });
+    setTimeout(function () { fit(); paint(); }, 30); setTimeout(function () { fit(); paint(); }, 400);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { fit(); paint(); });
   }
 
   function options(area, R, i) {
@@ -446,7 +453,7 @@
     s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
     var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
     p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + R.match.length : (ok ? 'Correct' : 'Not quite') }));
-    if (R.match) { var ul = h('ul', { class: 'wg-pairs' }); extra.pairs.forEach(function (x) { ul.appendChild(h('li', { class: x.ok ? 'ok' : 'miss', text: (x.ok ? '\u2713 ' : '\u2717 ') + x.P.name + ': ' + x.P.country })); }); p.appendChild(ul); }
+    if (R.match) { var ul = h('ul', { class: 'wg-pairs' }), bad = extra.pairs.filter(function (x) { return !x.ok; }); if (!bad.length) ul.appendChild(h('li', { class: 'ok', text: '\u2713 Every one right.' })); bad.slice(0, 3).forEach(function (x) { ul.appendChild(h('li', { class: 'miss', text: '\u2717 ' + x.P.name + ': ' + x.P.country })); }); if (bad.length > 3) ul.appendChild(h('li', { class: 'miss', text: '+ ' + (bad.length - 3) + ' more' })); p.appendChild(ul); }
     else if (!ok && !R.list) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
