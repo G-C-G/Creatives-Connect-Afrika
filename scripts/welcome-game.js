@@ -14,7 +14,7 @@ ${collect ? '<script src="static/collect.js" defer></script>' : ''}<script src="
 
 // The photo credits the open licences ask for
 const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NAMES = { renaissance: 'African Renaissance Monument, Dakar', arch22: 'Arch 22, Banjul', accra: 'Independence Arch, Accra', djenne: 'Great Mosque of Djenné', lalibela: 'Bet Giyorgis, Lalibela', zimbabwe: 'Great Zimbabwe', meroe: 'Pyramids of Meroë', pyramid: 'Great Pyramid of Giza' };
+const NAMES = { renaissance: 'African Renaissance Monument, Dakar', arch22: 'Arch 22, Banjul', accra: 'Independence Arch, Accra', djenne: 'Great Mosque of Djenné', lalibela: 'Bet Giyorgis, Lalibela', zimbabwe: 'Great Zimbabwe', meroe: 'Pyramids of Meroë', pyramid: 'Great Pyramid of Giza', abusimbel: 'Abu Simbel temples', capecoast: 'Cape Coast Castle', eljem: 'Amphitheatre of El Jem', hassan: 'Hassan II Mosque, Casablanca' };
 export function creditsPage(list) {
   const rows = list.map((c) => `<li><b>${esc(NAMES[c.key] || c.key)}</b><br>Photo: ${esc(c.artist)}, <a href="${esc(c.page)}">${esc(c.license)}</a> via Wikimedia Commons. Cropped and resized.</li>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Photo credits</title><link rel="stylesheet" href="static/app.css"></head><body class="wg"><main class="wg-main"><h1 class="wg-title" style="font-size:36px">Photo credits</h1><ul class="wg-credits">${rows}</ul><p><a class="wg-btn" style="display:block;text-align:center;text-decoration:none" href="welcome.html">Back to the game</a></p></main></body></html>

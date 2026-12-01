@@ -110,6 +110,17 @@ Comparison used in the H-lagos reveal: ChatGPT reportedly reached 1m users in ab
 
 Note: one source puts the 2025 African games market at US$2.29bn (H-games) and another at US$229m; the first is likelier. Confirm.
 
+## Round 1 and round 4 boards (current)
+Round 1 (7 pictures, 8 countries, Egypt is a decoy with no picture; 5 of 7 wins): Renaissance Monument (Senegal), Arch 22 (The Gambia), Independence Arch (Ghana), Great Mosque of Djenne (Mali), Lalibela (Ethiopia), Great Zimbabwe (Zimbabwe), Meroe pyramids (Sudan). Its reveal carries the message that creating and preserving monuments is a tourism investment, with two examples: Black Star Square reported crumbling (GNA, 2023) and Djenne's mosque re-plastered by hand every year (annual festival; photo title on Commons).
+Round 4 (4 pictures, 5 countries, Algeria is a decoy; 3 of 4 wins): Abu Simbel (Egypt), Hassan II Mosque (Morocco), Cape Coast Castle (Ghana), Amphitheatre of El Jem (Tunisia).
+| Item | Fact | Care needed (UNVERIFIED, from general knowledge) |
+|---|---|---|
+| Abu Simbel | Ramesses II temples moved block by block in the 1960s to avoid flooding by the Aswan High Dam Lake; international UNESCO campaign with dozens of countries funding it. | Confirm funding count and dates. |
+| Hassan II Mosque | Casablanca, opened 1993, minaret about 210 m, widely cited as the world's tallest. | Strong. |
+| Cape Coast Castle | Ghana; a key site of the transatlantic slave trade; UNESCO World Heritage (1979). | Sensitive: handle the wording with care. |
+| El Jem | Roman amphitheatre in Tunisia, c. AD 238, capacity about 35,000; UNESCO 1979. | Capacity estimates vary (30,000 to 35,000). |
+Removed: Kairouan and Stone Town (not iconic enough). Photos for Robben Island were found but not used (prison yards only). New credits: Cape Coast (Rjruiziii, CC BY-SA 3.0), El Jem (Diego Delso, CC BY-SA 4.0), Abu Simbel (Diego Delso, CC BY-SA 4.0), Hassan II (Nabil Elminaoui, CC BY-SA 3.0).
+
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
 Left out on purpose: Ghana Year of Return money figures (disputed), Nollywood GDP shares (sources disagree on scope), Burna Boy crowd sizes (80,000 to 100,000), Detty December visitor counts (conflict), Ghana's business-travel finding (press summary only), Black Panther box office, Soul Makossa / Michael Jackson (credit and lawsuit conflict).

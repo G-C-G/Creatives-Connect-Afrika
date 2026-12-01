@@ -25,7 +25,7 @@
   };
 
   // real photographs (Wikimedia Commons, open licences; credits on credits.html). Falls back to the drawing if a photo is missing.
-  var PHOTOS = { renaissance: 1, arch22: 1, accra: 1, djenne: 1, lalibela: 1, zimbabwe: 1, meroe: 1, pyramid: 1 };
+  var PHOTOS = { abusimbel: 1, hassan: 1, capecoast: 1, eljem: 1, renaissance: 1, arch22: 1, accra: 1, djenne: 1, lalibela: 1, zimbabwe: 1, meroe: 1, pyramid: 1 };
   function pic(key) { return PHOTOS[key] ? '<img src="static/photos/' + key + '.jpg" alt="" decoding="async">' : (ART[key] || ''); }
   var SLOTS = [
     [ // 1. WONDER
@@ -307,11 +307,11 @@
     match: [{ art: 'renaissance', name: 'African Renaissance Monument, Dakar', country: 'Senegal' }, { art: 'arch22', name: 'Arch 22, Banjul', country: 'The Gambia' }, { art: 'accra', name: 'Independence Arch, Accra', country: 'Ghana' }, { art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
     line: 'Egypt was the decoy: Sudan has over 200 pyramids, more than Egypt. Ghana’s own Black Star Square was reported crumbling in 2023, and Djenné’s mosque is re-plastered by hand every year to survive.',
     learn: 'Monuments and symbols are Africa’s oldest creative industry. Building them, and keeping them standing, is a tourism investment. Without it they crumble, and the story goes with them.' };
-  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four of Africa’s world-heritage sites', tone: 'gap', ans: 'M', need: 3,
-    q: 'The hard one. Connect each World Heritage landmark to its country. Three of four wins it.',
-    match: [{ art: 'djenne', name: 'Great Mosque of Djenné', country: 'Mali' }, { art: 'lalibela', name: 'Rock-hewn churches of Lalibela', country: 'Ethiopia' }, { art: 'zimbabwe', name: 'Great Zimbabwe', country: 'Zimbabwe' }, { art: 'meroe', name: 'The pyramids of Meroë', country: 'Sudan' }],
-    line: 'Djenné: the largest mud-brick building in the world. Lalibela: churches carved down into the rock in the 1200s. Great Zimbabwe: a stone city built about 800 years ago. Meroë: Sudan has more pyramids than Egypt, over 200, and few people know it. War since 2023 has shut the door on visitors.',
-    learn: 'Africa’s most extraordinary places are famous to the few who have been. Most of the world, and many Africans, cannot place them. That gap is the market.' };
+  var MATCH_HARD = { id: 'M-hard', mood: 'The test', tag: 'Hard', stop: 'You named four more of Africa’s great monuments', tone: 'gap', ans: 'M', need: 3, decoys: ['Algeria'],
+    q: 'The hard one. Connect each landmark to its country. Three of four wins it.',
+    match: [{ art: 'abusimbel', name: 'Abu Simbel temples', country: 'Egypt' }, { art: 'hassan', name: 'Hassan II Mosque, Casablanca', country: 'Morocco' }, { art: 'capecoast', name: 'Cape Coast Castle', country: 'Ghana' }, { art: 'eljem', name: 'Amphitheatre of El Jem', country: 'Tunisia' }],
+    line: 'Abu Simbel was cut into blocks and lifted in the 1960s so a dam would not drown it. The Hassan II minaret is the tallest in the world. Cape Coast Castle is at the heart of Ghana’s diaspora story. El Jem is a Roman arena that held about 35,000.',
+    learn: 'Each of these is a country’s calling card, and each was saved, built or restored by someone who invested in it. A monument nobody looks after becomes a ruin, and the visitors go elsewhere.' };
 
   // the childhood game opens (round 1) and the hard one is round 4; the fact questions rotate in the other rounds
   var ALLQ = SLOTS[0].concat(SLOTS[1], SLOTS[2], SLOTS[3], SLOTS[4], EXTRA);
