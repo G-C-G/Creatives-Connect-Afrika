@@ -9,7 +9,7 @@
   var ctx = null, stage = !!window.CCA_SFX_STAGE, on = stage, noiseBuf = null, cueState = {};
   if (!stage) {
     var pref = null; try { pref = localStorage.getItem('cca-sound'); } catch (e) {}
-    var onboarding = !!(document.querySelector && document.querySelector('main.wizard, main.landing, main.cliff'));
+    var onboarding = !!(document.querySelector && document.querySelector('main.wizard, main.landing, main.cliff, main.wg-main'));
     on = pref === '1' || (pref === null && onboarding);
   }
   var master = null, unlocked = false;

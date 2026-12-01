@@ -8,7 +8,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
-    var sh = SpreadsheetApp.getActiveSheet();
+    var ss = SpreadsheetApp.getActive(), sh = d.game ? (ss.getSheetByName('Welcome game') || ss.insertSheet('Welcome game')) : ss.getSheets()[0];   // welcome-game scores get their own tab
     var head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
     if (d.update) {   // a later answer for a row we already have (e.g. the yes/no at the end): fill that row's cell
       var col = head.indexOf('wants_results'); if (col < 0) { head.push('wants_results'); col = head.length - 1; sh.getRange(1, col + 1).setValue('wants_results'); }
@@ -23,7 +23,7 @@ function doPost(e) {
     Object.keys(d).forEach(function (k) { if (head.indexOf(k) < 0) head.push(k); });   // new fields become new columns
     sh.getRange(1, 1, 1, head.length).setValues([head]);
     sh.appendRow(head.map(function (h) { return d[h] === undefined ? '' : d[h]; }));
-    try {   // an email to the inbox, so results arrive there as well as in the Sheet (a mail problem never blocks the row)
+    if (!d.game) try {   // an email to the inbox, so results arrive there as well as in the Sheet (a mail problem never blocks the row)
       var lines = Object.keys(d).map(function (k) { return k + ': ' + d[k]; }).join('\n');
       MailApp.sendEmail(NOTIFY, 'CCA 2026 results (' + (d.code || '') + ') ' + (d.first_name || '') + ' ' + (d.surname || ''), lines + '\n\nDATA: ' + JSON.stringify(d));
     } catch (err) {}

@@ -11,6 +11,7 @@ import { freezeDeck } from '../src/play.js';
 import { suggestIcebreaker } from '../src/metrics.js';
 import { loadData } from '../src/db.js';
 import { teamPage, ogTags } from './team-page.js';
+import { welcomePage } from './welcome-game.js';
 import { COUNTRIES, ROLES, SECTORS } from '../src/content.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,7 @@ if (SITE) {
   writeFileSync(join(out, 'index.html'), `<title>CCA Game Preview</title>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n${links}\n${body}\n`);
 }
 writeFileSync(join(out, 'deck.json'), await get('/play/deck.json'));
+writeFileSync(join(out, 'welcome.html'), welcomePage({ collect: !!COLLECT }));
 srv.close();
 
 // ---- static assets ----
@@ -78,7 +80,7 @@ writeFileSync(join(out, 'static/app.css'), '@charset "utf-8";\n' + css);
 // static hosts may serve scripts without a charset: escape every non-ASCII character so nothing can be mis-decoded
 const ascii = (t) => t.replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 if (COLLECT) writeFileSync(join(out, 'static', 'collect.js'), 'window.CCA_COLLECT_URL = ' + JSON.stringify(COLLECT) + ';\n');
-for (const f of ['app.js', 'play.js', 'sfx.js']) writeFileSync(join(out, 'static', f), ascii(readFileSync(join(ROOT, 'public', f), 'utf8')));
+for (const f of ['app.js', 'play.js', 'sfx.js', 'welcome.js']) writeFileSync(join(out, 'static', f), ascii(readFileSync(join(ROOT, 'public', f), 'utf8')));
 for (const f of ['instrument-serif-400.woff2', 'instrument-serif-400-italic.woff2', 'barlow-cond-800.woff2', 'barlow-cond-ext-800.woff2']) copyFileSync(join(ROOT, 'public/fonts', f), join(out, 'static/fonts', f));
 mkdirSync(join(out, 'static/audio'), { recursive: true });
 const NO_AUDIO = process.argv.includes('--no-audio');
