@@ -216,7 +216,7 @@
     { id: 'H-lagos', mood: 'The horizon', tag: '1M', stop: 'Lagos Life and Lagos Run: a city as a game, 1 million players in days', tone: 'hope',
       q: 'Lagos Run and Lagos Life are free browser games set in Lagos, made by Nigerian developers. Each passed about how many players within days of launch?',
       opts: ['About 1 million', 'About 10,000', 'About 100,000', 'About 50 million'], ans: 0, big: '≈1 million in days',
-      line: 'About a million each, reportedly within three to four days (Lagos Life launched in October 2026). No download, no console, paid for by billboard ads sold to Nigerian brands, about ₦62 million in the first four days. These are secondary reports, not platform data.',
+      line: 'About a million each, reportedly in three to four days. For scale, ChatGPT reportedly took about five days to reach its first million users. Paid for by billboard ads, about ₦62 million in four days. Secondary reports, and players are not the same as sign-ups.',
       learn: 'A city became a game world, and brands paid to be inside it. Nobody knows yet how many of those players would visit the real Lagos, because nobody has asked them.' },
     { id: 'T-return', mood: 'Creativity brings visitors', tag: '$1.9B', stop: 'Ghana’s Year of Return: a cultural invitation, an estimated $1.9 billion', tone: 'wonder',
       q: 'In 2019 Ghana invited the African diaspora home for the 400th anniversary of the first enslaved Africans reaching Virginia. The official estimate of what it brought in was about:',

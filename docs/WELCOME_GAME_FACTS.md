@@ -106,7 +106,7 @@ Renaissance Monument: Jeff Attaway, CC BY 2.0 (cropped). Arch 22: Travel Local, 
 | T-rwanda | Kwita Izina gorilla naming ceremony since 2005; communities get 10% of park tourism revenue; tourism US$1.5bn, 9.8% of GDP in 2024. | Travel Weekly; trade.gov; New Times | Confirm the 10% share and the US$1.5bn at the Rwanda Development Board. |
 | H-lagos | Lagos Run and Lagos Life browser games: about 1m players in 3 to 4 days each; Lagos Life launched Oct 2026; about N62m (US$46,900) in 4 days from billboard ads. | WeAreTech Africa; WeeTracker; Beninwebtv | Secondary reports. A claim of "more users in a week than any game in the world" was NOT found and is NOT used. |
 
-Note: one source puts the 2025 African games market at US$2.29bn (H-games) and another at US$229m; the first is likelier. Confirm.
+Comparison used in the H-lagos reveal: ChatGPT reportedly reached 1m users in about 5 days (Nov to Dec 2022; one outlet says 7). Threads reportedly reached 1m in about an hour in July 2023, so 'fastest in the world' is NOT claimed. Players, sign-ups and downloads are different measures, so the comparison is for scale only.\n\nNote: one source puts the 2025 African games market at US$2.29bn (H-games) and another at US$229m; the first is likelier. Confirm.
 
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
