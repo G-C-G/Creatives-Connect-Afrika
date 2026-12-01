@@ -524,3 +524,10 @@ body.end:has(.save:not([hidden])) .yn{margin-top:4px}
 body.end:has(.save:not([hidden])) .yn-opt span{padding:6px 14px;font-size:13px;min-width:84px}
 body.end:has(.save:not([hidden])) .yn-thanks{font-size:15px}
 @media (max-height:600px){body.end:has(.save:not([hidden])) .end-mark{width:min(18vw,70px)}body.end:has(.save:not([hidden])) .display{font-size:24px}body.end:has(.save:not([hidden])) .ask-line{font-size:16px}}
+
+body.end .save-pdf{display:block;margin:6px 0 0;padding:0;background:none;border:0;color:#cfcfcf;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
+body.end .save-btns .btn{text-decoration:none}
+body.end:has(.save:not([hidden])) .save{padding-right:100px}
+body.end:has(.save:not([hidden])) .save-btns{flex-wrap:nowrap}
+body.end:has(.save:not([hidden])) .save-btns .btn{padding:8px 6px;font-size:11.5px;letter-spacing:.03em}
+@media (max-height:600px){body.end:has(.save:not([hidden])) .save-lead{font-size:10.5px;margin-bottom:4px}body.end:has(.save:not([hidden])) .end-mark{display:none}}

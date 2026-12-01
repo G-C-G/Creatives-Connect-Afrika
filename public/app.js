@@ -167,7 +167,8 @@
     var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {} if (!L || !L.rec) return;
     box.setAttribute('data-ready', '1');
     var R = resultsLines(L), to = box.getAttribute('data-email'), body = R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note;
-    var mail = box.querySelector('[data-save-mail]'), pdfBtn = box.querySelector('[data-save-pdf]');
+    var mail = box.querySelector('[data-save-mail]'), pdfBtn = box.querySelector('[data-save-pdf]'), wa = box.querySelector('[data-save-wa]');
+    if (wa) wa.href = 'https://wa.me/' + box.getAttribute('data-wa') + '?text=' + encodeURIComponent(body);
     mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(R.X.subject + (L.rec.code ? ' (' + L.rec.code + ')' : '')) + '&body=' + encodeURIComponent(body);
     pdfBtn.addEventListener('click', function () {
       var L2 = null; try { L2 = JSON.parse(load('cca-last') || 'null'); } catch (e) {} var R2 = L2 ? resultsLines(L2) : R;
@@ -176,7 +177,7 @@
       var u = URL.createObjectURL(blob), l = doc.createElement('a'); l.href = u; l.download = name; doc.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 1500);
     });
     if (window.CCA_COLLECT_URL) {   // sent in the platform: no email app needed
-      mail.hidden = true; var lead = box.querySelector('.save-lead'); if (lead) lead.hidden = true;
+      mail.hidden = true; if (wa) wa.hidden = true; var lead = box.querySelector('.save-lead'); if (lead) lead.hidden = true;
       var stEl = box.querySelector('[data-save-state]');
       if (stEl) { stEl.hidden = false; var tick = function () { stEl.textContent = outbox().length ? R.X.sending : R.X.sent; return !outbox().length; }; if (!tick()) { var iv = setInterval(function () { if (tick()) clearInterval(iv); }, 700); } }
     }
@@ -185,7 +186,8 @@
   // keep the email link in step with what is in this phone's copy (e.g. after they answer the yes/no)
   function refreshSave(box) {
     var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {} if (!L || !L.rec) return;
-    var R = resultsLines(L), mail = box.querySelector('[data-save-mail]'), to = box.getAttribute('data-email');
+    var R = resultsLines(L), mail = box.querySelector('[data-save-mail]'), wa2 = box.querySelector('[data-save-wa]'), to = box.getAttribute('data-email');
+    if (wa2) wa2.href = 'https://wa.me/' + box.getAttribute('data-wa') + '?text=' + encodeURIComponent(R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note);
     if (mail) mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(R.X.subject + (L.rec.code ? ' (' + L.rec.code + ')' : '')) + '&body=' + encodeURIComponent(R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note);
   }
   // the ending's question: "Do you want to know what everyone else thinks?" Yes / No. Saved with their results, and sent on if a collector is connected.

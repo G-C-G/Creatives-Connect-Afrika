@@ -44,7 +44,7 @@ export const fr = {
   'err.required': 'Veuillez compléter ce champ.', 'err.summary': 'Veuillez corriger les éléments surlignés.',
   'err.network': 'Envoi impossible. Vos réponses sont enregistrées sur ce téléphone. Appuyez de nouveau sur Valider pour réessayer.',
   'err.server': 'Un problème est survenu. Veuillez réessayer.',
-  'save.sent': 'Vos résultats ont été envoyés à Gold Coast Games.', 'save.sending': 'Envoi de vos résultats…', 'save.lead': 'Envoyez vos résultats à', 'save.mail': 'Envoyer mes résultats par e-mail', 'save.pdf': 'Télécharger mes résultats',
+  'save.sent': 'Vos résultats ont été envoyés à Gold Coast Games.', 'save.sending': 'Envoi de vos résultats…', 'save.lead': 'Envoyez vos résultats à', 'save.mail': 'Envoyer par e-mail', 'save.wa': 'Envoyer par WhatsApp', 'save.or': 'ou WhatsApp', 'save.pdf': 'Ou télécharger mes résultats en PDF',
   'cliff.4q': 'Voulez-vous savoir ce que pensent les autres ?', 'yn.yes': 'Oui', 'yn.no': 'Non', 'yn.thanks': 'Noté.',
   'err.invalid': 'Veuillez vérifier cette saisie.',
   'js.fix': 'Veuillez compléter la question surlignée.',

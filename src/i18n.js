@@ -139,7 +139,7 @@ export const en = {
   'err.server': 'Something went wrong. Please try again.',
   'cliff.4q': 'Do you want to know what everyone else thinks?', 'yn.yes': 'Yes', 'yn.no': 'No', 'yn.thanks': 'Noted.',
   'err.invalid': 'Please check this entry.',
-  'save.sent': 'Your results have been sent to Gold Coast Games.', 'save.sending': 'Sending your results\u2026', 'save.lead': 'Send your results to', 'save.mail': 'Email my results', 'save.pdf': 'Download my results',
+  'save.sent': 'Your results have been sent to Gold Coast Games.', 'save.sending': 'Sending your results\u2026', 'save.lead': 'Send your results to', 'save.mail': 'Email my results', 'save.wa': 'WhatsApp my results', 'save.or': 'or WhatsApp', 'save.pdf': 'Or download my results as a PDF',
   'goal.write': 'Write it here', 'goal.other': 'Other', 'other.role': 'Tell us what describes you', 'other.act': 'Tell us what you do',
   'lang.q': 'Do you want to continue in French?', 'lang.q.fr': 'Voulez-vous continuer en fran\u00e7ais ?',
 };

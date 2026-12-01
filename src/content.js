@@ -3,6 +3,7 @@
 
 // Delegates send their results here from the end of the onboarding (they tap Email my results, or download the PDF and attach it).
 export const RESULTS_EMAIL = 'goldcoastgamesghana@gmail.com';
+export const RESULTS_WHATSAPP = '233535149898';   // +233 53 514 9898, the same results can be sent there on WhatsApp
 
 export const EVENT = {
   name: 'Creatives Connect Afrika 2026',

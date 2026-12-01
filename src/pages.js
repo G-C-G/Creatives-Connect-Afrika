@@ -1,6 +1,6 @@
 import { h } from './html.js';
 import { t, label } from './i18n.js';
-import { COUNTRIES, SECTORS, GOALS, VALUES, FACT_SLOTS, LOGOS, GCG_LOGO, CCA_HERO, sidesOf, detailOf, RESULTS_EMAIL, PICKABLE_COUNTRIES, ROLES, ACTIVITIES, takeText, countryLabel, FRENCH_COUNTRIES } from './content.js';
+import { COUNTRIES, SECTORS, GOALS, VALUES, FACT_SLOTS, LOGOS, GCG_LOGO, CCA_HERO, sidesOf, detailOf, RESULTS_EMAIL, RESULTS_WHATSAPP, PICKABLE_COUNTRIES, ROLES, ACTIVITIES, takeText, countryLabel, FRENCH_COUNTRIES } from './content.js';
 
 let showLogos = true;
 export const configure = ({ logos }) => { showLogos = logos; };
@@ -190,8 +190,8 @@ export function donePage({ participant, existing = false, emailQueued = false, n
       <div class="cl c4 yn" data-yn role="radiogroup" aria-label="${t(lang, 'cliff.4q')}"><label class="yn-opt"><input type="radio" name="wants_results" value="yes"><span>${t(lang, 'yn.yes')}</span></label><label class="yn-opt"><input type="radio" name="wants_results" value="no"><span>${t(lang, 'yn.no')}</span></label><p class="yn-thanks" data-yn-thanks hidden>${t(lang, 'yn.thanks')}</p></div></div>
     <div class="cl c6 codecard"><p class="kicker">${t(lang, 'cliff.code')}</p><p class="bignum" aria-label="${t(lang, 'cliff.code')}">${participant.number}</p><p class="keep">${t(lang, 'cliff.keep')}</p></div>
     <div class="cl c5 end-band">
-      <div class="save" data-save data-email="${RESULTS_EMAIL}" hidden><p class="save-state" data-save-state hidden></p><p class="save-lead">${t(lang, 'save.lead')} <b>${RESULTS_EMAIL}</b></p>
-        <div class="save-btns"><a class="btn" href="#" data-save-mail>${t(lang, 'save.mail')}</a><button type="button" class="btn ghost" data-save-pdf>${t(lang, 'save.pdf')}</button></div></div></div>` });
+      <div class="save" data-save data-email="${RESULTS_EMAIL}" data-wa="${RESULTS_WHATSAPP}" hidden><p class="save-state" data-save-state hidden></p><p class="save-lead">${t(lang, 'save.lead')} <b>${RESULTS_EMAIL}</b> ${t(lang, 'save.or')} <b>+233 53 514 9898</b></p>
+        <div class="save-btns"><a class="btn" href="#" data-save-mail>${t(lang, 'save.mail')}</a><a class="btn ghost" href="#" target="_blank" rel="noopener" data-save-wa>${t(lang, 'save.wa')}</a></div><button type="button" class="save-pdf" data-save-pdf>${t(lang, 'save.pdf')}</button></div></div>` });
 }
 
 export function finalIdentityPage({ fails = 0, error = false, lang = 'en', state = 'open' }) {
