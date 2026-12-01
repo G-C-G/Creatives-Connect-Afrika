@@ -213,6 +213,11 @@
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
   // shocking money, cultures and underrated places (round 2 draws from these too)
   var EXTRA = [
+    { id: 'X-song', mood: 'The money', tag: '1B', stop: 'A billion streams for Calm Down: only a few million dollars', tone: 'gap',
+      q: 'Rema’s “Calm Down” (with Selena Gomez) was the first African-led song to pass 1 billion Spotify streams, in 2023. About how much does a billion streams pay out in total?',
+      opts: ['About US$4 million', 'About US$400,000', 'About US$40 million', 'About US$400 million'], ans: 0, big: '≈US$4 million',
+      line: 'About US$3 to 5 million in total, before the label, managers and writers take their share. That is an estimate at roughly 0.3 to 0.5 US cents a stream, not a reported figure. Nobody publishes what one song earned.',
+      learn: 'A song heard a billion times earns about what one hotel does in a good week. That is why Africa’s money has to come from shows, tourism and ownership, not streams alone.' },
     { id: 'H-scale', mood: 'The horizon', tag: '3 days', stop: 'Lagos Life: a million players in days', tone: 'hope',
       q: 'Lagos Life, a Nigerian browser game, reportedly reached 1 million players in about 3 to 4 days. Which of these reached its first million faster?',
       opts: ['Netflix', 'Twitter', 'Facebook', 'Instagram', 'ChatGPT', 'None of the above'], ans: 5,
@@ -321,7 +326,7 @@
   // round 2: creativity brings visitors; round 3: who earns what in the creative economy; round 5: the horizon
   SLOTS = [[MATCH_EASY],
     pool(['T-return', 'T-december', 'T-mawazine', 'T-jazz', 'T-rwanda', 'W-travel', 'G-travel', 'G-money', 'G-sa', 'G-kenya', 'L-accra', 'L-table', 'L-renaissance', 'L-arch22', 'X-cabo', 'X-danakil', 'X-coffin', 'X-cal', 'X-timbuktu', 'W-pyramid', 'W-kili', 'W-congo', 'W-fest', 'D-gorilla', 'D-ghana']),
-    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-afro', 'G-young', 'G-size']),
+    pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'X-song', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-afro', 'G-young', 'G-size']),
     [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos', 'H-scale'])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
