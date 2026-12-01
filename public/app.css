@@ -570,3 +570,16 @@ body.wg{margin:0;min-height:100vh;min-height:100dvh;background:#E2AC4A;color:#11
 .wg-tl li.lit{background:#111;color:#fff}.wg-tl li.dim{box-shadow:inset 0 0 0 2px rgba(17,17,17,.4);opacity:.65}
 .wg-note{margin:8px 0 6px;font-size:14px;line-height:1.3;font-weight:600}.wg-sent{margin:0;font-size:12.5px;opacity:.8}
 @media (max-height:640px){.wg-main{padding:12px 14px 14px}.wg-q{font-size:23px;margin:4px 0 10px}.wg-opt{padding:11px 12px;font-size:14px}.wg-tl li{padding:6px 9px;margin-bottom:4px}.wg-title{font-size:48px}.wg-lead{font-size:19px;margin-bottom:8px}.wg-final{font-size:30px;margin:2px 0 8px}.wg-reveal{padding:10px 12px 12px}.wg-line{font-size:18px}.wg-bar{margin:4px 0}}
+
+/* the game's moods: a label above each question, a big number on the reveal, a heavier panel for the cost, one line that teaches */
+.wg-mood{margin:0 0 2px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.wg-big{margin:2px 0 6px;font:800 clamp(40px,12.5vw,54px)/.95 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase}
+.wg-learn{margin:10px 0 0;padding-top:8px;border-top:2px solid currentColor;font-size:13.5px;line-height:1.3}.wg-learn b{display:block;font:800 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;opacity:.7}
+.wg-reveal.tone-cost{background:#111;color:#fff}.wg-reveal.tone-cost.ok .wg-verdict{background:#fff;color:#111}.wg-reveal.tone-cost.miss .wg-verdict{box-shadow:inset 0 0 0 2px #fff}
+.wg-reveal.tone-cost .wg-btn{background:#fff;color:#111}
+.wg-reveal.tone-hope{background:#fff;box-shadow:inset 0 0 0 4px #111}
+.wg-pledge{margin:8px 0 6px}.wg-pledge label{display:block;margin:0 0 3px;font-size:13px;font-weight:700}
+.wg-pledge input{width:100%;box-sizing:border-box;font:600 16px/1.2 system-ui,sans-serif;padding:11px 12px;border:0;border-radius:0;background:#fff;color:#111;border-bottom:3px solid #111}
+.wg-btn.small{margin-top:8px;padding:11px 12px}
+@media (max-height:640px){.wg-learn{margin-top:6px;padding-top:6px;font-size:12.5px}.wg-big{font-size:38px}.wg-pledge{margin:4px 0}.wg-note{font-size:13px}}
+@media (max-height:600px){.wg-main{padding:10px 12px 10px}.wg-tl li{padding:5px 8px;margin-bottom:3px;grid-template-columns:58px 1fr}.wg-tl b{font-size:16px}.wg-tl span{font-size:12.5px;line-height:1.2}.wg-final{font-size:26px;margin:0 0 6px}.wg-note{margin:6px 0 4px;font-size:12.5px;line-height:1.25}.wg-pledge{margin:2px 0}.wg-pledge label{font-size:12px;margin-bottom:2px}.wg-pledge input{padding:8px 10px}.wg-btn.small{padding:9px 10px;margin-top:5px}.wg-line{font-size:17px}.wg-learn{font-size:12px}.wg-reveal{padding:9px 11px 11px}.wg-bar{margin:3px 0}.wg-verdict{font-size:17px;margin-bottom:5px}.wg-q.small{font-size:17px;margin-bottom:8px}}

@@ -10,11 +10,15 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActive(), sh = d.game ? (ss.getSheetByName('Welcome game') || ss.insertSheet('Welcome game')) : ss.getSheets()[0];   // welcome-game scores get their own tab
     var head = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
-    if (d.update) {   // a later answer for a row we already have (e.g. the yes/no at the end): fill that row's cell
-      var col = head.indexOf('wants_results'); if (col < 0) { head.push('wants_results'); col = head.length - 1; sh.getRange(1, col + 1).setValue('wants_results'); }
-      var idc = head.indexOf('id') + 1, rows = sh.getRange(2, idc, Math.max(sh.getLastRow() - 1, 1), 1).getValues();
-      for (var r = 0; r < rows.length; r++) if (String(rows[r][0]) === String(d.update)) { sh.getRange(r + 2, col + 1).setValue(d.wants_results); break; }
-      return out({ ok: true, updated: true });
+    if (d.update) {   // a later answer for a row we already have (the yes/no, the pledge): fill those cells on that row
+      var idc = head.indexOf('id') + 1, rows = sh.getRange(2, idc, Math.max(sh.getLastRow() - 1, 1), 1).getValues(), at = -1;
+      for (var r = 0; r < rows.length; r++) if (String(rows[r][0]) === String(d.update)) { at = r + 2; break; }
+      if (at > 0) Object.keys(d).forEach(function (k) {
+        if (k === 'id' || k === 'update' || k === 'game') return;
+        var col = head.indexOf(k); if (col < 0) { head.push(k); col = head.length - 1; sh.getRange(1, col + 1).setValue(k); }
+        sh.getRange(at, col + 1).setValue(d[k]);
+      });
+      return out({ ok: true, updated: at > 0 });
     }
     if (head.indexOf('id') > -1 && d.id) {   // a retry of a row we already have is ignored
       var ids = sh.getRange(2, head.indexOf('id') + 1, Math.max(sh.getLastRow() - 1, 1), 1).getValues();

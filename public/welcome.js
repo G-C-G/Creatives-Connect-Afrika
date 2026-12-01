@@ -8,27 +8,34 @@
   if (!root) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Five rounds, one arc: wonder, the gap, the cost, the distance, the horizon. Each reveal gives the fact, then ONE line that teaches something new.
   var ROUNDS = [
-    { year: '1968', stop: 'Grazing in the Grass reaches No. 1 in the US',
+    { mood: 'Wonder', tag: '1968', stop: 'Africa has topped the US chart before', tone: 'wonder',
       q: 'Which of these African hits reached No. 1 on the US Billboard Hot 100?',
-      opts: ['Pata Pata · Miriam Makeba, 1967', 'Grazing in the Grass · Hugh Masekela, 1968', 'Essence · Wizkid ft. Tems, 2021', 'Calm Down · Rema, 2023'], ans: 1,
+      opts: ['Pata Pata \u00b7 Miriam Makeba, 1967', 'Grazing in the Grass \u00b7 Hugh Masekela, 1968', 'Essence \u00b7 Wizkid ft. Tems, 2021', 'Calm Down \u00b7 Rema, 2023'], ans: 1,
       bars: [['Pata Pata, 1967', 12], ['Grazing in the Grass, 1968', 1], ['Essence, 2021', 9], ['Calm Down, 2023', 3]],
-      line: 'A South African instrumental from 1968 climbed higher than Essence (No. 9) and Calm Down (No. 3).' },
-    { year: '1982', stop: 'Michael Jackson borrows a chant from Soul Makossa',
-      q: 'Michael Jackson’s “Wanna Be Startin’ Somethin’” borrowed a chant from which 1972 African single?',
-      opts: ['Soul Makossa · Manu Dibango, Cameroon', 'Zombie · Fela Kuti, Nigeria', 'Yeke Yeke · Mory Kanté, Guinea', 'Mbube · Solomon Linda, South Africa'], ans: 0,
-      line: 'Manu Dibango’s 1972 hit from Cameroon. Rihanna borrowed the same chant again in 2007.' },
-    { year: '2018', stop: 'Black Panther earns about $1.33 billion',
-      q: 'Black Panther (2018): about how much did it earn at the box office worldwide?', slider: true, lo: 1000, hi: 1700, truth: '$1.33 billion',
-      line: 'About $1.33 billion, on a $200 million budget.' },
-    { year: '2020s', stop: 'Calm Down is the first African-led track past 1 billion Spotify streams',
-      q: 'Which track was the first led by an African artist to reach 1 billion Spotify streams?',
-      opts: ['Calm Down · Rema, Nigeria', 'Essence · Wizkid, Nigeria', 'Jerusalema · Master KG, South Africa', 'Last Last · Burna Boy, Nigeria'], ans: 0,
-      line: 'Rema’s “Calm Down” got there first. It also reached No. 3 on the Billboard Hot 100.' },
-    { year: '2025', stop: 'In Ghana, business travel leads, even in December',
-      q: 'What is the biggest reason international visitors come to Ghana?',
-      opts: ['Business travel', 'Beach holidays', 'Festivals like Detty December', 'Visiting family'], ans: 0,
-      line: 'Business travel leads, even in December, according to a Ghana Tourism Authority 2025 report.' }
+      line: 'A South African instrumental from 1968 climbed higher than Essence (No. 9) and Calm Down (No. 3).',
+      learn: 'Africa has been reaching the world\u2019s biggest music market for almost sixty years.' },
+    { mood: 'The gap', tag: '0.4%', stop: 'Sub-Saharan Africa earns about 0.4% of the world\u2019s recorded-music money', tone: 'gap',
+      q: 'What share of the world\u2019s recorded-music revenue does sub-Saharan Africa earn?',
+      opts: ['About 8%', 'About 4%', 'About 1.5%', 'Under 0.5%'], ans: 3, big: '0.4%',
+      line: 'US$120 million of US$31.7 billion in 2025 (IFPI), about 0.4%.',
+      learn: 'IFPI counts the money paid through to labels, distributors and artists, so it shows who gets paid, not who is listening.' },
+    { mood: 'The cost', tag: '1939', stop: 'Solomon Linda sold the rights to a song worth millions', tone: 'cost',
+      q: 'Solomon Linda recorded \u201cMbube\u201d in 1939. It became \u201cThe Lion Sleeps Tonight\u201d. When he died in 1962, how much was in his bank account?',
+      opts: ['About $25 to $40', 'About $2,500', 'About $25,000', 'About $250,000'], ans: 0, big: 'Under R150',
+      line: 'He had sold the rights. The song is estimated to have earned $15 million or more for others. In 2006 his heirs won 25% of future royalties.',
+      learn: 'Whoever owns a song\u2019s rights owns its future, so ownership matters as much as the hit.' },
+    { mood: 'The distance', tag: '787k', stop: 'One cinema screen for about 787,000 people (France: 11,000)', tone: 'gap',
+      q: 'Africa makes thousands of films a year. About how many people share each cinema screen on the continent (UNESCO, 2019)?',
+      opts: ['About 8,000', 'About 80,000', 'About 790,000', 'About 7.9 million'], ans: 2, big: '1 per 787,000',
+      line: 'About 1,650 screens in Africa. France has one for about 11,000 people. Piracy is estimated to take 50 to 75% of film revenue.',
+      learn: 'Nigeria alone makes about 2,500 films a year, but Africa has fewer cinema screens per person than any other continent.' },
+    { mood: 'The horizon', tag: '20M', stop: 'UNESCO: film alone could create over 20 million jobs', tone: 'hope',
+      q: 'Africa\u2019s film industry employs about 5 million people today. UNESCO says it could create how many jobs?',
+      opts: ['About 8 million', 'About 12 million', 'Over 20 million', 'About 50 million'], ans: 2, big: '20 million+',
+      line: 'Over 20 million jobs and $20 billion added to the continent\u2019s GDP.',
+      learn: 'That is four times today\u2019s size. The horizon is real. The question is who builds it.' }
   ];
   var TOTAL = ROUNDS.length, state = { i: 0, answers: [], right: [], name: '', code: '' };
 
@@ -70,9 +77,10 @@
   function round(i) {
     state.i = i; var R = ROUNDS[i]; clear(); doc.body.className = 'wg play';
     root.appendChild(meta(i));
+    root.appendChild(h('p', { class: 'wg-mood', text: R.mood }));
     root.appendChild(h('h2', { class: 'wg-q', text: R.q }));
     var area = h('div', { class: 'wg-area' }); root.appendChild(area);
-    if (R.slider) slider(area, R, i); else options(area, R, i);
+    options(area, R, i);
   }
   function options(area, R, i) {
     var box = h('div', { class: 'wg-opts' });
@@ -81,17 +89,6 @@
       b.addEventListener('click', function () { lock(box, b, k, i); }); box.appendChild(b);
     });
     area.appendChild(box);
-  }
-  function slider(area, R, i) {
-    // a guess on a log scale from $100 million to $5 billion; the answer counts if it lands within about a quarter of the truth
-    var MIN = 100, MAX = 5000, val = h('div', { class: 'wg-val', text: '$1 billion' }), r = h('input', { type: 'range', min: '0', max: '1000', value: '500', 'aria-label': 'Your guess' });
-    var toNum = function (p) { return Math.round(MIN * Math.pow(MAX / MIN, p / 1000)); };
-    var fmt = function (n) { return n >= 1000 ? '$' + (n / 1000).toFixed(n >= 4000 ? 1 : 2).replace(/\.?0+$/, '') + ' billion' : '$' + n + ' million'; };
-    var upd = function () { val.textContent = fmt(toNum(+r.value)); }; r.addEventListener('input', upd); upd();
-    var wrap = h('div', { class: 'wg-slide' }, [val, r, h('div', { class: 'wg-scale' }, [h('span', { text: '$100 million' }), h('span', { text: '$5 billion' })])]);
-    var b = h('button', { type: 'button', class: 'wg-btn', text: 'Lock my guess' });
-    b.addEventListener('click', function () { r.disabled = true; b.disabled = true; var g = toNum(+r.value); settle(area, R, i, g >= R.lo && g <= R.hi, { guess: g, fmt: fmt }); });
-    area.appendChild(wrap); area.appendChild(b);
   }
   function lock(box, btn, k, i) {
     [].slice.call(box.children).forEach(function (c) { c.disabled = true; c.classList.add(c === btn ? 'locked' : 'fade'); });
@@ -103,15 +100,15 @@
     var n = 0, roll = setInterval(function () { n++; s('tick'); if (n >= (calm ? 1 : 4)) { clearInterval(roll); setTimeout(function () { reveal(area, R, i, ok, extra); }, 200); } }, 190);
   }
   function reveal(area, R, i, ok, extra) {
-    s(ok ? 'chime' : 'miss');
-    var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') });
+    s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
+    var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
     p.appendChild(h('p', { class: 'wg-verdict', text: ok ? 'Correct' : 'Not quite' }));
-    if (R.slider) { var rt = extra.guess / 1330, gap = rt >= 1.2 ? 'That is about ' + (rt >= 2 ? Math.round(rt) + ' times' : rt.toFixed(1) + ' times') + ' too high.' : rt <= 0.83 ? 'That is about ' + (1 / rt >= 2 ? Math.round(1 / rt) + ' times' : (1 / rt).toFixed(1) + ' times') + ' too low.' : 'Very close.';
-      p.appendChild(h('p', { class: 'wg-you', text: 'You said ' + extra.fmt(extra.guess) + '. The answer: ' + R.truth + '. ' + gap })); }
-    else if (!ok) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' · ')[0] + '.' }));
+    if (!ok) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
+    if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
     p.appendChild(h('p', { class: 'wg-line', text: R.line }));
-    var nx = h('button', { type: 'button', class: 'wg-btn', text: i + 1 < TOTAL ? 'Next' : 'See the timeline' });
+    p.appendChild(h('p', { class: 'wg-learn', html: '<b>What this shows</b> ' + esc(R.learn) }));
+    var nx = h('button', { type: 'button', class: 'wg-btn', text: i + 1 < TOTAL ? 'Next' : 'Where does that leave us?' });
     nx.addEventListener('click', function () { s('tick'); if (i + 1 < TOTAL) round(i + 1); else finish(); });
     p.appendChild(nx); area.innerHTML = ''; area.appendChild(p);
     var q = root.querySelector('.wg-q'); if (q) q.classList.add('small');
@@ -121,22 +118,30 @@
   function finish() {
     var score = state.right.filter(Boolean).length, perfect = score === TOTAL;
     clear(); doc.body.className = 'wg end';
-    root.appendChild(h('p', { class: 'wg-kicker', text: 'Then to now' }));
-    root.appendChild(h('h2', { class: 'wg-final', html: perfect ? '5 for 5.<br><em>You’re in the draw.</em>' : score + ' for 5.<br><em>Thanks for playing.</em>' }));
+    root.appendChild(h('p', { class: 'wg-kicker', text: 'From wonder to work' }));
+    root.appendChild(h('h2', { class: 'wg-final', html: perfect ? '5 for 5.<br><em>You\u2019re in the draw.</em>' : score + ' for 5.<br><em>Thanks for playing.</em>' }));
     var tl = h('ol', { class: 'wg-tl' });
-    ROUNDS.forEach(function (R, k) { tl.appendChild(h('li', { class: state.right[k] ? 'lit' : 'dim' }, [h('b', { text: R.year }), h('span', { text: R.stop })])); });
+    ROUNDS.forEach(function (R, k) { tl.appendChild(h('li', { class: state.right[k] ? 'lit' : 'dim' }, [h('b', { text: R.tag }), h('span', { text: R.stop })])); });
     root.appendChild(tl);
-    root.appendChild(h('p', { class: 'wg-note', text: perfect ? 'The whole line is yours. The draw is live on the main stage.' : 'The line fills in with every right answer. Only 5 for 5 enters the draw.' }));
-    var st = h('p', { class: 'wg-sent', text: state.name + (state.code ? ' · ' + state.code : '') }); root.appendChild(st);
+    root.appendChild(h('p', { class: 'wg-note', text: 'Africa\u2019s creativity already reaches the world. The money and the ownership do not yet. That is the work.' }));
+    var pl = h('div', { class: 'wg-pledge' }, [h('label', { for: 'wg-pl', text: 'One thing I will do about it' }), h('input', { id: 'wg-pl', type: 'text', maxlength: '140', placeholder: 'Optional' })]);
+    var pb = h('button', { type: 'button', class: 'wg-btn small', text: 'Add my pledge' }); pl.appendChild(pb); root.appendChild(pl);
+    var st = h('p', { class: 'wg-sent', text: state.name + (state.code ? ' \u00b7 ' + state.code : '') }); root.appendChild(st);
     if (perfect) { s('boom'); if (!calm) setTimeout(function () { if (window.CCAConfetti) window.CCAConfetti(); }, 300); }
-    send(score, st);
+    var rec = send(score, st, perfect);
+    pb.addEventListener('click', function () { var t = doc.getElementById('wg-pl').value.trim(); if (!t) return; pb.disabled = true; pb.textContent = 'Added'; pledge(rec, t); });
   }
-  function send(score, st) {
+  function pledge(rec, text) {
+    var url = window.CCA_COLLECT_URL; store('cca-pledge', text); if (!url) return;
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: rec.id + '-p', update: rec.id, game: 'welcome', pledge: text }), keepalive: true }).catch(function () {});
+  }
+  function send(score, st, perfect) {
     var rec = { id: 'g' + Date.now() + Math.random().toString(36).slice(2, 6), game: 'welcome', time: new Date().toISOString(), name: state.name, code: state.code, score: score, answers: state.right.map(function (r) { return r ? '1' : '0'; }).join('') };
     store('cca-game-last', JSON.stringify(rec));
-    var url = window.CCA_COLLECT_URL; if (!url) { st.textContent += '  ·  Screenshot this to show your score.'; return; }
+    var url = window.CCA_COLLECT_URL; if (!url) { st.textContent += '  ·  Screenshot this to show your score.'; return rec; }
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec), keepalive: true }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { if (!j || j.ok !== true) throw new Error('x'); st.textContent += '  ·  Your score has been sent.'; })
       .catch(function () { st.textContent += '  ·  Not sent yet: please screenshot this screen.'; });
+    return rec;
   }
 
   // a small burst for 5 for 5, in the CCA colours (same as the onboarding ending)
