@@ -588,3 +588,8 @@ body.wg{margin:0;min-height:100vh;min-height:100dvh;background:#E2AC4A;color:#11
 .wg-mark{display:block;margin:2px auto 0;padding:6px 10px;font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#E2AC4A;text-decoration:none;text-align:center}
 .wg-mark:hover,.wg-mark:focus-visible{text-decoration:underline;color:#fff}
 @media (max-height:600px){main.landing .band-bottom .wg-mark{padding:3px 10px}}
+
+/* drawn landmark on a picture question */
+.wg-art{margin:2px auto 6px;width:min(100%,200px);aspect-ratio:200/120;background:#111;border-radius:6px;color:#E2AC4A;padding:4px;box-sizing:border-box}
+.wg-art svg{display:block;width:100%;height:100%;fill:currentColor}
+@media (max-height:640px){.wg-art{width:150px;margin:0 auto 4px}}

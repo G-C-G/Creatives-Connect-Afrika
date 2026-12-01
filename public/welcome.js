@@ -10,6 +10,16 @@
 
   // Five slots, one arc: wonder, the gap, the cost, the distance, the horizon. Each slot has several questions from different forms of entertainment and tourism;
   // every player gets a random one per slot, so each game covers a different mix. Each reveal gives the fact, then ONE line that teaches something new.
+
+  // Simple drawn silhouettes of well-known landmarks (original drawings, not photographs). Gold on dark.
+  var ART = {
+    renaissance: '<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 120 L0 104 Q60 82 100 86 Q150 82 200 104 L200 120Z" opacity=".45"/><path d="M92 86 L94 40 Q96 28 104 26 L112 30 L112 86Z"/><circle cx="103" cy="18" r="8"/><path d="M110 34 L142 10 L146 15 L116 44Z"/><path d="M96 46 L74 36 L72 42 L94 56Z"/><circle cx="74" cy="31" r="5"/><path d="M94 56 L88 72 L98 74Z" opacity=".7"/></svg>',
+    arch22: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M56 112 L56 44 L76 44 L76 112Z"/><path d="M124 112 L124 44 L144 44 L144 112Z"/><rect x="48" y="30" width="104" height="16"/><path d="M84 30 L88 12 L112 12 L116 30Z"/><rect x="92" y="2" width="16" height="12"/><rect x="82" y="66" width="36" height="46" opacity=".25"/></svg>',
+    accra: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="112" width="200" height="8" opacity=".45"/><path d="M40 112 L40 60 Q40 22 100 22 Q160 22 160 60 L160 112 L138 112 L138 62 Q138 44 100 44 Q62 44 62 62 L62 112Z"/><polygon points="100,2 105,15 119,15 108,23 112,37 100,29 88,37 92,23 81,15 95,15"/></svg>',
+    table: '<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 120 L0 92 L30 78 L44 40 L60 36 L150 34 L168 40 L186 72 L200 84 L200 120Z"/><path d="M60 36 L150 34" stroke="currentColor" stroke-width="2" fill="none"/><path d="M96 94 L120 38" stroke="#111" stroke-width="2" fill="none"/><rect x="104" y="64" width="10" height="7" fill="#111" transform="rotate(-24 109 67)"/></svg>',
+    pyramid: '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="0" y="110" width="200" height="10" opacity=".45"/><path d="M20 110 L82 22 L144 110Z"/><path d="M82 22 L144 110 L102 110Z" opacity=".5"/><path d="M118 110 L152 62 L186 110Z" opacity=".8"/></svg>'
+  };
+
   var SLOTS = [
     [ // 1. WONDER
       { id: 'W-music', mood: 'Wonder', tag: '1968', stop: 'Africa has topped the US chart before', tone: 'wonder',
@@ -48,7 +58,7 @@
         opts: ['Tunisia', 'Burkina Faso', 'Egypt', 'Senegal'], ans: 0,
         line: 'The Carthage Film Festival in Tunis, 1966. FESPACO in Burkina Faso followed in 1969.',
         learn: 'It was created to show African and Arab cinema to African and Arab audiences.' }
-      ,{ id: 'W-pyramid', mood: 'Wonder', tag: '2,500 BC', stop: 'The Great Pyramid still stands', tone: 'wonder',
+      ,{ id: 'W-pyramid', art: 'pyramid', mood: 'Wonder', tag: '2,500 BC', stop: 'The Great Pyramid still stands', tone: 'wonder',
         q: 'Only one of the Seven Wonders of the Ancient World is still standing. Which?',
         opts: ['The Great Pyramid of Giza', 'The Hanging Gardens of Babylon', 'The Colossus of Rhodes', 'The Lighthouse of Alexandria'], ans: 0,
         line: 'The Great Pyramid of Giza, Egypt, built about 4,500 years ago. The Lighthouse of Alexandria was also in Egypt, and is gone.',
@@ -68,6 +78,16 @@
         opts: ['Tanzania', 'Kenya', 'Uganda', 'Ethiopia'], ans: 0, big: '5,895 m',
         line: 'Tanzania. It can be seen from Kenya, which is why many people guess wrong.',
         learn: 'Some of the world’s best-known places are African, and many visitors still cannot place them.' }
+      ,{ id: 'L-renaissance', art: 'renaissance', mood: 'The symbols', tag: '49 m', stop: 'Dakar’s African Renaissance Monument: Africa’s tallest statue', tone: 'gap',
+        q: 'This statue on a hill outside the capital is billed as Africa’s tallest. Which country is it in?',
+        opts: ['Senegal', 'Gambia', 'Ghana', 'Ivory Coast'], ans: 0, big: '49 metres',
+        line: 'Senegal: the African Renaissance Monument above Dakar, opened in 2010. Its administrator once reported 5,000 to 10,000 visitors a month, and a 2016 report said the income did not cover running costs.',
+        learn: 'One of the continent’s boldest symbols cost a fortune to build. Few people have been given a reason to go and spend.' }
+      ,{ id: 'L-arch22', art: 'arch22', mood: 'The symbols', tag: '35 m', stop: 'Arch 22 in Banjul: the Gambia’s tallest structure', tone: 'gap',
+        q: 'Which country’s capital is marked by this arch, built after the 1994 change of government?',
+        opts: ['The Gambia', 'Senegal', 'Sierra Leone', 'Liberia'], ans: 0, big: '35 metres',
+        line: 'The Gambia: Arch 22 in Banjul, finished in 1996, the tallest structure in the country. Entry is about D200 a person. No official yearly visitor count is published.',
+        learn: 'A landmark that nobody counts is a landmark nobody can sell. Counting visitors comes first.' }
     ],
     [ // 2. THE GAP
       { id: 'G-music', mood: 'The gap', tag: '0.4%', stop: 'Sub-Saharan Africa earns about 0.4% of the world’s recorded-music money', tone: 'gap',
@@ -110,6 +130,16 @@
         opts: ['54', '44', '64', '34'], ans: 0, big: '54',
         line: '54 countries and about 1.5 billion people. The African Union counts 55 members, because it includes Western Sahara. More than 2,000 languages are spoken.',
         learn: 'Africa is not one country. Most visitors plan a trip as if it were.' }
+      ,{ id: 'L-accra', art: 'accra', mood: 'The symbols', tag: '266k', stop: 'Accra’s Independence Arch and the Nkrumah park beside it', tone: 'gap',
+        q: 'This arch stands in Black Star Square, Accra. Next to it, the Kwame Nkrumah Memorial Park. How many people visited the park in 2025?',
+        opts: ['About 266,000', 'About 26,000', 'About 2.6 million', 'About 800,000'], ans: 0, big: '266,000',
+        line: 'About 266,000 visitors and about GH¢10 million in income, according to the park’s executive director. Roughly 75% of visitors were Ghanaians, 25% foreigners.',
+        learn: 'Ghana’s national symbols are mostly visited by Ghanaians. The foreign visitor is still the unclaimed audience.' }
+      ,{ id: 'L-table', art: 'table', mood: 'The symbols', tag: '1M', stop: 'Table Mountain’s cableway: about a million rides a year', tone: 'gap',
+        q: 'About how many people ride the cable car up Table Mountain, Cape Town, in a year?',
+        opts: ['About 1 million', 'About 100,000', 'About 5 million', 'About 10 million'], ans: 0, big: '≈1 million',
+        line: 'About one million a year, with 567,000 in the first half of 2024. It is one of South Africa’s best-known attractions, and it is run like a business.',
+        learn: 'The difference is not the view. It is ticketing, counting, marketing and maintenance, year after year.' }
     ],
     [ // 3. THE COST
       { id: 'C-rights', mood: 'The cost', tag: '1939', stop: 'Solomon Linda sold the rights to a song worth millions', tone: 'cost',
@@ -221,6 +251,7 @@
     root.appendChild(meta(i));
     root.appendChild(h('p', { class: 'wg-mood', text: R.mood }));
     root.appendChild(h('h2', { class: 'wg-q', text: R.q }));
+    if (R.art && ART[R.art]) root.appendChild(h('div', { class: 'wg-art', html: ART[R.art] }));
     var area = h('div', { class: 'wg-area' }); root.appendChild(area);
     options(area, R, i);
   }

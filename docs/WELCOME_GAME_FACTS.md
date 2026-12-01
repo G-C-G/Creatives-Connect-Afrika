@@ -13,7 +13,7 @@ The arc: **wonder, the gap, the cost, the distance, the horizon.** Each reveal g
 | 5 | The horizon | UNESCO 2021: African film employs about **5 million** people and could create **over 20 million jobs** and add **US$20 billion** to GDP. | UN News, 5 Oct 2021; Africa Renewal; UNESCO report page | Secondary source (UN News citing UNESCO). The UNESCO page itself was not opened. |
 
 ## How the bank works
-Five slots (wonder, the gap/picture, the cost, the distance/price, the horizon). Each slot holds several questions; every player gets a RANDOM one per slot, so each game covers a different mix and answers are harder to copy. 30 questions in total: 11 wonder, 8 picture, 3 cost, 3 distance, 5 horizon. Six are deliberately WELL-KNOWN questions most people in the room can answer (pyramid, Black Panther, Afrobeats, Kilimanjaro, median age, 54 countries) so everyone gets a few wins. Difficulty varies between questions, so a 5-for-5 is not exactly equal for everyone: decide if that is acceptable for the prize.
+Five slots (wonder, the gap/picture, the cost, the distance/price, the horizon). Each slot holds several questions; every player gets a RANDOM one per slot, so each game covers a different mix and answers are harder to copy. 34 questions in total: 13 wonder, 10 picture, 3 cost, 3 distance, 5 horizon. Six are deliberately WELL-KNOWN questions most people in the room can answer (pyramid, Black Panther, Afrobeats, Kilimanjaro, median age, 54 countries) so everyone gets a few wins. Difficulty varies between questions, so a 5-for-5 is not exactly equal for everyone: decide if that is acceptable for the prize.
 
 Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tunisia, Kenya, Tanzania, Rwanda, DR Congo, Republic of the Congo, Burkina Faso, Uganda, Senegal (as a distractor), France, the USA.
 
@@ -49,6 +49,16 @@ Countries and places touched: South Africa, Nigeria, Ghana, Egypt, Morocco, Tuni
 | W-kili | Kilimanjaro, Tanzania, 5,895 m. | Strong. |
 | G-young | Africa median age about 19; Europe about 42; world about 30 (UN World Population Prospects). | Confirm current year's figure. |
 | G-size | 54 UN-recognised countries; AU has 55 members (includes Western Sahara); 2,000+ languages is a commonly quoted estimate. | Count depends on who is counted: the reveal says so. |
+
+## The landmark questions ("The symbols"; drawn silhouettes, not photographs; UNVERIFIED search summaries)
+| Id | Fact | Source | Care needed |
+|---|---|---|---|
+| L-renaissance | African Renaissance Monument, Dakar, 49 m, opened 2010, billed as Africa's tallest statue. Administrator once said 5,000 to 10,000 visitors a month; a 2016 article said income did not cover running costs. | Seneweb (undated); Amusing Planet 2016; Wikipedia | Visitor figure is old and undated. Other sites say 60,000 to 200,000 a year. |
+| L-arch22 | Arch 22, Banjul, 35 m, built after the July 1994 coup, finished 1996. Entry about D200 (some say D100). No visitor count found. | AccessGambia; tour listings; Wikipedia | Confirm the fee locally. |
+| L-accra | Kwame Nkrumah Memorial Park (beside Black Star Square): about 266,000 visitors and about GH¢10m in 2025, 75% domestic (director's statement, Jan 2026). Earlier years: about 333,000 and under GH¢8m. | Graphic Online; MyJoyOnline | Park-wide, not the Square alone. One site says about 98,000, so confirm with the park. |
+| L-table | Table Mountain Aerial Cableway: about 1 million a year (about 567,000 Jan to Jun 2024; one million in 2025). | Wesgro; Outlier; Tourism Update | No full-year 2024 figure found. |
+
+Revenue per landmark is mostly NOT published. The game asks for visitors where revenue isn't known. To add the revenue guess you asked for, we need a source per site.
 
 Found but NOT used (sources conflict): Tanzania's 2024 arrivals (2.14 million per the Bank of Tanzania, 2.66 million per the Bureau of Statistics; the top non-African market is the US or Italy depending on the source). Not found: Trevor Noah and African comedy, sports, fashion-week and design prizes. Ask for more countries (Senegal, Mali, Ethiopia, Cabo Verde, Algeria, Uganda) and I will search them.
 
