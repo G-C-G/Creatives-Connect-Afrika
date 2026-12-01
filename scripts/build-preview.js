@@ -57,7 +57,7 @@ await page(`/done?t=${dummy.magic_token}`, 'done.html', codeSwap);
 await page(`/done?t=${dummy.magic_token}&lang=fr`, 'done.fr.html', codeSwap);
 
 // a small 'Welcome game' mark on the homepage so the game is reachable from the same site
-const markWelcome = (h) => h.replace('</a>\n  </section>', '</a>\n  <a class="wg-mark" href="welcome.html">Welcome game &rarr;</a>\n  </section>');
+const markWelcome = (h) => h.replace('</a>\n  </section>', '</a>\n  <a class="wg-mark" href="welcome.html">CCA Tourist Trap &rarr;</a>\n  </section>');
 
 // landing = the artifact's main page: a fragment (the host adds the document skeleton)
 if (SITE) {

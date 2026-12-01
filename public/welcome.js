@@ -1,4 +1,4 @@
-// The welcome game: "Then to now". Five rounds, lock then reveal, a timeline that fills in as you get things right.
+// The welcome game: "CCA Tourist Trap". Five rounds, lock then reveal, a timeline that fills in as you get things right.
 // Runs entirely on the phone (no server). If the page was built with a collector (window.CCA_COLLECT_URL) the finished score is sent to it.
 // No points, lives, timers or leaderboard. Five out of five enters the prize draw.
 // FACTS: every fact below comes from a source listed in docs/WELCOME_GAME_FACTS.md. They are still marked UNVERIFIED there until the owner confirms them.
@@ -164,7 +164,7 @@
     var first = (L && L.rec && L.rec.first_name) || '', code = (L && L.rec && L.rec.code) || '';
     clear(); doc.body.className = 'wg intro';
     root.appendChild(h('p', { class: 'wg-kicker', text: 'CCA 2026 · Welcome game' }));
-    root.appendChild(h('h1', { class: 'wg-title', html: 'Then <em>to</em> now' }));
+    root.appendChild(h('h1', { class: 'wg-title', html: 'CCA <em>Tourist Trap</em>' }));
     root.appendChild(h('p', { class: 'wg-lead', text: 'Five rounds across music, books, film, fashion, games and travel. From wonder to work.' }));
     root.appendChild(h('p', { class: 'wg-prize', html: '<b>5 for 5 enters the prize draw.</b> Drawn live on the main stage.' }));
     var f = h('div', { class: 'wg-form' }, [

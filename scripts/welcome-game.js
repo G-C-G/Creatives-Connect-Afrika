@@ -3,7 +3,7 @@ export function welcomePage({ collect = false, base = '' } = {}) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Then to now: CCA 2026 welcome game</title>
+<title>CCA Tourist Trap: CCA 2026 welcome game</title>
 <link rel="icon" href="static/logos/africa-accent.png">
 <link rel="preload" href="static/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/app.css">

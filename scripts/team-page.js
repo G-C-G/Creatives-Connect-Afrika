@@ -52,7 +52,7 @@ ul{margin:6px 0 0;padding-left:18px}li{margin:3px 0}
 
 <h2>How it fits together</h2>
 <div class="box"><b>1. Before the event: onboarding</b><p>Delegates pick their country, then answer five hot takes: choose a side, say how strongly they feel, say how far they would take it. Then name, role, what they do, goals and email. They get a personal code. Target: under five minutes.</p></div>
-<div class="box"><b>2. At the event: welcome game</b><p>A quick game on phones, played with that code.</p></div>
+<div class="box"><b>2. At the event: CCA Tourist Trap (the welcome game)</b><p>A quick game on phones, played with that code.</p></div>
 <div class="box"><b>3. On the main stage</b><p>A separate 10-minute live segment with the room. Still being designed.</p></div>
 <div class="box"><b>4. Day 3: the review</b><p>The same five questions asked again, to show how the room moved: then versus now.</p></div>
 
