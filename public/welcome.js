@@ -213,6 +213,12 @@
   // one question per slot, at random (add ?p=0,1,2,0,1 to the address to force a mix, for testing)
   // shocking money, cultures and underrated places (round 2 draws from these too)
   var EXTRA = [
+    { id: 'H-scale', mood: 'The horizon', tag: '3 days', stop: 'Lagos Life: a million players in days', tone: 'hope',
+      q: 'Lagos Life, a Nigerian browser game, reportedly reached 1 million players in about 3 to 4 days. Which of these reached its first million faster?',
+      opts: ['Facebook', 'Instagram', 'ChatGPT', 'None of the above'], ans: 3,
+      list: [['Netflix', 'about 3.5 years'], ['Twitter', 'about 2 years'], ['Facebook', 'about 10 months'], ['Spotify', 'about 5 months'], ['Instagram', 'about 2.5 months'], ['ChatGPT', 'about 5 days'], ['Lagos Run / Lagos Life', '3 to 4 days (reported)'], ['Threads', 'about 1 hour']],
+      line: 'None of them. Only Threads, built on Instagram’s users, was faster. Reported figures, for scale.',
+      learn: 'A Nigerian game sits in the same table as the biggest apps. The funding and the counting are what is missing.' },
     { id: 'H-lagos', mood: 'The horizon', tag: '1M', stop: 'Lagos Life and Lagos Run: a city as a game, 1 million players in days', tone: 'hope',
       q: 'Lagos Run and Lagos Life are free browser games set in Lagos, made by Nigerian developers. Each passed about how many players within days of launch?',
       opts: ['About 1 million', 'About 10,000', 'About 100,000', 'About 50 million'], ans: 0, big: '≈1 million in days',
@@ -314,7 +320,7 @@
   SLOTS = [[MATCH_EASY],
     pool(['T-return', 'T-december', 'T-mawazine', 'T-jazz', 'T-rwanda', 'W-travel', 'G-travel', 'G-money', 'G-sa', 'G-kenya', 'L-accra', 'L-table', 'L-renaissance', 'L-arch22', 'X-cabo', 'X-danakil', 'X-coffin', 'X-cal', 'X-timbuktu', 'W-pyramid', 'W-kili', 'W-congo', 'W-fest', 'D-gorilla', 'D-ghana']),
     pool(['C-rights', 'C-piracy', 'C-heritage', 'D-screens', 'X-music', 'X-games', 'X-boxng', 'X-nolly', 'X-burna', 'G-music', 'G-fashion', 'W-music', 'W-books', 'W-film', 'W-grammy', 'W-panther', 'W-afro', 'G-young', 'G-size']),
-    [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos'])];
+    [MATCH_HARD], pool(['H-jobs', 'H-games', 'H-streams', 'H-mice', 'H-gem', 'H-lagos', 'H-scale'])];
   function drawRounds() {
     var force = (location.search.match(/[?&]p=([\d,]+)/) || [])[1], f = force ? force.split(',').map(Number) : null;
     return SLOTS.map(function (v, k) { return v[f && f[k] < v.length ? f[k] : Math.floor(Math.random() * v.length)]; });
@@ -441,9 +447,10 @@
     var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
     p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + R.match.length : (ok ? 'Correct' : 'Not quite') }));
     if (R.match) { var ul = h('ul', { class: 'wg-pairs' }); extra.pairs.forEach(function (x) { ul.appendChild(h('li', { class: x.ok ? 'ok' : 'miss', text: (x.ok ? '\u2713 ' : '\u2717 ') + x.P.name + ': ' + x.P.country })); }); p.appendChild(ul); }
-    else if (!ok) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
+    else if (!ok && !R.list) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
+    if (R.list) { var lu = h('ul', { class: 'wg-pairs wg-list' }); R.list.forEach(function (x) { lu.appendChild(h('li', {}, [h('b', { text: x[0] }), doc.createTextNode(': ' + x[1])])); }); p.appendChild(lu); }
     p.appendChild(h('p', { class: 'wg-line', text: R.line }));
     p.appendChild(h('p', { class: 'wg-learn', html: '<b>What this shows</b> ' + esc(R.learn) }));
     var nx = h('button', { type: 'button', class: 'wg-btn', text: i + 1 < TOTAL ? 'Next' : 'Where does that leave us?' });
