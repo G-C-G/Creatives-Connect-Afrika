@@ -215,9 +215,9 @@
   var EXTRA = [
     { id: 'H-scale', mood: 'The horizon', tag: '3 days', stop: 'Lagos Life: a million players in days', tone: 'hope',
       q: 'Lagos Life, a Nigerian browser game, reportedly reached 1 million players in about 3 to 4 days. Which of these reached its first million faster?',
-      opts: ['Facebook', 'Instagram', 'ChatGPT', 'None of the above'], ans: 3,
-      list: [['Netflix', 'about 3.5 years'], ['Twitter', 'about 2 years'], ['Facebook', 'about 10 months'], ['Spotify', 'about 5 months'], ['Instagram', 'about 2.5 months'], ['ChatGPT', 'about 5 days'], ['Lagos Run / Lagos Life', '3 to 4 days (reported)']],
-      line: 'None of them. Reported figures, and players are not the same as sign-ups, so this is for scale.',
+      opts: ['Netflix', 'Twitter', 'Facebook', 'Instagram', 'ChatGPT', 'None of the above'], ans: 5,
+      list: [['Netflix', 'about 3.5 years'], ['Twitter', 'about 2 years'], ['Facebook', 'about 10 months'], ['Instagram', 'about 2.5 months'], ['ChatGPT', 'about 5 days'], ['Lagos Run / Lagos Life', '3 to 4 days (reported)']],
+      line: 'None of them. Lagos Life got there in days. Reported figures, and players are not the same as sign-ups, so this is for scale.',
       learn: 'A Nigerian game sits in the same table as the biggest apps. The funding and the counting are what is missing.' },
     { id: 'H-lagos', mood: 'The horizon', tag: '1M', stop: 'Lagos Life and Lagos Run: a city as a game, 1 million players in days', tone: 'hope',
       q: 'Lagos Run and Lagos Life are free browser games set in Lagos, made by Nigerian developers. Each passed about how many players within days of launch?',
@@ -450,7 +450,7 @@
     else if (!ok && !R.list) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
-    if (R.list) { var lu = h('ul', { class: 'wg-pairs wg-list' }); R.list.forEach(function (x) { lu.appendChild(h('li', {}, [h('b', { text: x[0] }), doc.createTextNode(': ' + x[1])])); }); p.appendChild(lu); }
+    if (R.list && !ok) { var lu = h('ul', { class: 'wg-pairs wg-list' }); R.list.forEach(function (x) { lu.appendChild(h('li', {}, [h('b', { text: x[0] }), doc.createTextNode(': ' + x[1])])); }); p.appendChild(lu); }
     p.appendChild(h('p', { class: 'wg-line', text: R.line }));
     p.appendChild(h('p', { class: 'wg-learn', html: '<b>What this shows</b> ' + esc(R.learn) }));
     var nx = h('button', { type: 'button', class: 'wg-btn', text: i + 1 < TOTAL ? 'Next' : 'Where does that leave us?' });
