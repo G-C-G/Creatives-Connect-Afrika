@@ -486,3 +486,27 @@ body.q .other-box{margin:10px 0 0}
 body.q .other-box input{width:100%;box-sizing:border-box;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 14px;border:0;border-radius:0;background:#fff;color:#111;border-bottom:3px solid #111}
 body.q .other-box.row{display:flex;gap:8px}body.q .other-box.row input{flex:1}body.q .other-box.row .btn{padding:10px 16px;min-height:0;white-space:nowrap}
 @media (max-height:620px){body.q .roles .chips{gap:5px}body.q .roles .chip span{min-height:36px;padding:6px 12px}body.q .other-box{margin-top:6px}}
+
+/* the ending: send my results */
+body.end .save{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25)}
+body.end .save-lead{margin:0 0 8px;font-size:12.5px;line-height:1.3;color:#e8e8e8}
+body.end .save-lead b{color:#fff;word-break:break-all}
+body.end .save-btns{display:flex;gap:8px;flex-wrap:wrap}
+body.end .save-btns .btn{flex:1 1 auto;padding:10px 12px;min-height:0;font-size:12.5px;text-align:center;letter-spacing:.06em}
+body.end .save-btns .btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+/* the ending with the save buttons: a tighter, shorter top so everything still fits with no scrolling */
+body.end:has(.save:not([hidden])) .end-mark{width:min(28vw,118px);margin:2px auto 2px}
+body.end:has(.save:not([hidden])) .display{font-size:30px;line-height:1.02}
+body.end:has(.save:not([hidden])) .ask-line{font-size:18px;margin-top:2px}
+body.end:has(.save:not([hidden])) .codecard{padding:8px 14px;margin-bottom:8px}
+body.end:has(.save:not([hidden])) .codecard .bignum{font-size:52px;line-height:1;margin:2px 0}
+body.end:has(.save:not([hidden])) .codecard .keep{margin:0;font-size:12px}
+body.end:has(.save:not([hidden])) .end-band{padding:10px 16px 12px}
+body.end:has(.save:not([hidden])) .end-band .hint{margin-top:2px}
+body.end:has(.save:not([hidden])) .save{margin-top:8px;padding-top:8px;padding-right:104px}
+body.end:has(.save:not([hidden])) .save-lead{font-size:11.5px;margin-bottom:6px}
+body.end:has(.save:not([hidden])) .save-btns .btn{padding:8px 10px;font-size:12px;line-height:1.15}
+@media (max-height:600px){body.end:has(.save:not([hidden])) .end-mark{width:min(22vw,88px)}body.end:has(.save:not([hidden])) .display{font-size:26px}body.end:has(.save:not([hidden])) .codecard .bignum{font-size:44px}}
+
+body.end .save-state{margin:0 0 8px;font:700 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+body.end .end-band .save:first-child{margin-top:0;padding-top:0;border-top:0}

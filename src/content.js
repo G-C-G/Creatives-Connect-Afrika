@@ -1,6 +1,9 @@
 // SEED / CONFIG. Content lives here, not in components.
 // Take text becomes immutable once locked in the DB (see db.js seedContent).
 
+// Delegates send their results here from the end of the onboarding (they tap Email my results, or download the PDF and attach it).
+export const RESULTS_EMAIL = 'goldcoastgamesghana@gmail.com';
+
 export const EVENT = {
   name: 'Creatives Connect Afrika 2026',
   startsAtDefault: '2026-11-30T08:00:00Z',

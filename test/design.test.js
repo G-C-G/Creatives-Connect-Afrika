@@ -57,7 +57,7 @@ test('logos: first page is CCA only, game screens are clean, and the ending repe
   assert.match(done, /class="logos top band"/, 'the ending carries the same logo banner as the opening'); assert.match(done, /class="end-mark"/, 'and the CCA mark');
   assert.ok(done.indexOf('gcg.png') < done.indexOf('end-mark'), 'GCG sits in the top banner of the ending, never in a footer');
   const text = done.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
-  for (const line of ['That’s all.', 'For now.', 'What does everyone else think?', 'Come back Monday.', 'Keep it.']) assert.ok(text.includes(line.replace('’', '&#39;')) || text.includes(line), `ending says: ${line}`);
+  for (const line of ['That’s all.', 'For now.', 'What does everyone else think?', 'Keep it.']) assert.ok(text.includes(line.replace('’', '&#39;')) || text.includes(line), `ending says: ${line}`);
   assert.ok(!/thank you for completing/i.test(text), 'never a thank-you-for-completing page');
   c.close();
 });
@@ -65,7 +65,7 @@ test('logos: first page is CCA only, game screens are clean, and the ending repe
 test('the ending adapts if the event has already started', async () => {
   const c = await boot({ EVENT_STARTS_AT: '2026-11-20T08:00:00Z' });
   const done = (await (await c.call((await c.call('/start', { body: reg() })).headers.get('location'))).text()).replace(/<[^>]*>/g, ' ');
-  assert.match(done, /See you at the event/); assert.doesNotMatch(done, /Come back/);
+  assert.doesNotMatch(done, /Come back|See you at the event|answers are locked in/i, 'the ending no longer carries come-back or locked-in lines'); assert.match(done, /goldcoastgamesghana@gmail\.com/);
   c.close();
 });
 

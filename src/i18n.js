@@ -138,6 +138,7 @@ export const en = {
   'err.network': 'Could not send. Your answers are saved on this phone. Tap Submit again to retry.',
   'err.server': 'Something went wrong. Please try again.',
   'err.invalid': 'Please check this entry.',
+  'save.sent': 'Your results have been sent to Gold Coast Games.', 'save.sending': 'Sending your results\u2026', 'save.lead': 'Send your results to', 'save.mail': 'Email my results', 'save.pdf': 'Download my results',
   'goal.write': 'Write it here', 'goal.other': 'Other', 'other.role': 'Tell us what describes you', 'other.act': 'Tell us what you do',
   'lang.q': 'Do you want to continue in French?', 'lang.q.fr': 'Voulez-vous continuer en fran\u00e7ais ?',
 };

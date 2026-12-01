@@ -45,7 +45,6 @@
     var cliff = document.querySelector('main.cliff');
     if (cliff && !cliff.getAttribute('data-pv')) {
       cliff.setAttribute('data-pv', '1');
-      var band = cliff.querySelector('.end-band .hint'); if (band) band.textContent = 'Preview: nothing is emailed or saved.';
       var host = cliff.querySelector('.end-band');
       if (host) { var go = document.createElement('a'); go.href = 'play.html'; go.textContent = 'Preview the welcome game \u2192'; go.style.cssText = 'display:inline-block;margin-top:8px;color:#E2AC4A;font:700 13px/1.3 system-ui,sans-serif;letter-spacing:.04em;text-decoration:underline'; host.appendChild(go); }
     }

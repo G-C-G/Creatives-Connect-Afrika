@@ -1,6 +1,6 @@
 import { h } from './html.js';
 import { t, label } from './i18n.js';
-import { COUNTRIES, SECTORS, GOALS, VALUES, FACT_SLOTS, LOGOS, GCG_LOGO, CCA_HERO, sidesOf, detailOf, PICKABLE_COUNTRIES, ROLES, ACTIVITIES, takeText, countryLabel, FRENCH_COUNTRIES } from './content.js';
+import { COUNTRIES, SECTORS, GOALS, VALUES, FACT_SLOTS, LOGOS, GCG_LOGO, CCA_HERO, sidesOf, detailOf, RESULTS_EMAIL, PICKABLE_COUNTRIES, ROLES, ACTIVITIES, takeText, countryLabel, FRENCH_COUNTRIES } from './content.js';
 
 let showLogos = true;
 export const configure = ({ logos }) => { showLogos = logos; };
@@ -188,8 +188,9 @@ export function donePage({ participant, existing = false, emailQueued = false, n
       <p class="cl c1 display">${t(lang, 'cliff.1a')} <em>${t(lang, 'cliff.1b')}</em></p>
       <p class="cl c4 ask-line">${t(lang, 'cliff.4')}</p></div>
     <div class="cl c6 codecard"><p class="kicker">${t(lang, 'cliff.code')}</p><p class="bignum" aria-label="${t(lang, 'cliff.code')}">${participant.number}</p><p class="keep">${t(lang, 'cliff.keep')}</p></div>
-    <div class="cl c5 end-band"><p class="lead">${day ? t(lang, 'cliff.5', { day }) : t(lang, 'cliff.5.now')}</p>
-      <p class="hint">${participant.email ? (emailQueued ? t(lang, 'done.email_pending') : t(lang, 'cliff.email')) : t(lang, 'done.no_email')}</p></div>` });
+    <div class="cl c5 end-band">
+      <div class="save" data-save data-email="${RESULTS_EMAIL}" hidden><p class="save-state" data-save-state hidden></p><p class="save-lead">${t(lang, 'save.lead')} <b>${RESULTS_EMAIL}</b></p>
+        <div class="save-btns"><a class="btn" href="#" data-save-mail>${t(lang, 'save.mail')}</a><button type="button" class="btn ghost" data-save-pdf>${t(lang, 'save.pdf')}</button></div></div></div>` });
 }
 
 export function finalIdentityPage({ fails = 0, error = false, lang = 'en', state = 'open' }) {

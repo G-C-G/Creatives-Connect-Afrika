@@ -80,6 +80,7 @@
     })();
   }
   function initEnding() {
+    if (doc.querySelector('main.cliff')) { try { setupSave(); } catch (x) {} }
     if (!doc.querySelector('main.cliff') || calm) return;
     if (SFX) { setTimeout(function () { SFX.cliff(); }, 250); setTimeout(function () { SFX.boom(); }, 2800); }
     setTimeout(confetti, 2800);
@@ -98,7 +99,6 @@
     var rec = q[0]; sendRecord(rec).then(function () { var cur = outbox().filter(function (r) { return r.id !== rec.id; }); store('cca-outbox', cur.length ? JSON.stringify(cur) : null); flush(); }).catch(function () {});
   }
   function collect(form, code) {
-    if (!window.CCA_COLLECT_URL) return;
     var v = function (n) { var e = form.elements[n]; return e && e.value ? e.value : ''; };
     var chosen = function (n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? labelOf(c) : ''; };
     var many = function (n) { return [].slice.call(form.querySelectorAll('input[name="' + n + '"]:checked')).map(labelOf).filter(Boolean); };
@@ -112,9 +112,73 @@
       rec[id + '_choice'] = chosen('t_' + id + '_stance'); rec[id + '_strength'] = chosen('t_' + id + '_strength'); rec[id + '_level'] = chosen('t_' + id + '_level');
     });
     rec.consent = form.querySelector('input[name=consent_aggregate]:checked') ? 'yes' : '';
+    keepResults(form, code, rec);   // this phone's own copy, for the "Email my results" and PDF buttons on the ending
+    if (!window.CCA_COLLECT_URL) return;
     var q = outbox(); q.push(rec); store('cca-outbox', JSON.stringify(q)); flush();
   }
   flush();
+
+  // ---- the ending: the person can email their results to Gold Coast Games or download them as a PDF (no server involved) ----
+  var TXT = { en: { title: 'My CCA 2026 results', code: 'Code', name: 'Name', email: 'Email', country: 'Country', role: 'I am', work: 'I work in', goals: 'I want to leave with', memory: 'From my country\u2019s creative past', side: 'My side', strong: 'How strongly', out: 'Out loud', subject: 'My CCA 2026 results', note: 'Sent from my CCA 2026 onboarding.', sent: 'Your results have been sent to Gold Coast Games.', sending: 'Sending your results\u2026' },
+              fr: { title: 'Mes r\u00e9sultats CCA 2026', code: 'Code', name: 'Nom', email: 'E-mail', country: 'Pays', role: 'Je suis', work: 'Je travaille dans', goals: 'Je veux repartir avec', memory: 'Du pass\u00e9 cr\u00e9atif de mon pays', side: 'Mon camp', strong: '\u00c0 quel point', out: '\u00c0 voix haute', subject: 'Mes r\u00e9sultats CCA 2026', note: 'Envoy\u00e9 depuis mon onboarding CCA 2026.', sent: 'Vos r\u00e9sultats ont \u00e9t\u00e9 envoy\u00e9s \u00e0 Gold Coast Games.', sending: 'Envoi de vos r\u00e9sultats\u2026' } };
+  function keepResults(form, code, rec) {
+    var dil = {}, raw = function (n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }, take = {};
+    [].slice.call(form.querySelectorAll('input[name$="_stance"]')).forEach(function (i) {
+      var id = i.name.replace(/^t_|_stance$/g, ''); if (dil[id]) return;
+      var st = i.closest('[data-step]'), h2 = st && st.querySelector('h2.take'); dil[id] = h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : id;
+      take[id] = [raw('t_' + id + '_stance'), raw('t_' + id + '_strength'), raw('t_' + id + '_level')];
+    });
+    var data = { v: 1, code: code || '', at: new Date().toISOString(), lang: rec.language, name: (rec.first_name + ' ' + rec.surname).trim(), email: rec.email, country: rec.country, role: rec.role, work: rec.activities, goals: rec.goals, memory: rec.memory, takes: take };
+    store('cca-last', JSON.stringify({ rec: rec, dil: dil, data: data }));
+  }
+  function resultsLines(L) {
+    var X = TXT[L.rec.language === 'fr' ? 'fr' : 'en'], r = L.rec, out = [{ t: X.title, s: 20, b: 1 }, { t: ' ' }];
+    [[X.code, r.code], [X.name, (r.first_name + ' ' + r.surname).trim()], [X.email, r.email], [X.country, r.country], [X.role, r.role], [X.work, r.activities], [X.goals, r.goals], [X.memory, r.memory]].forEach(function (p) { if (p[1]) out.push({ t: p[0] + ': ' + p[1], s: 11 }); });
+    out.push({ t: ' ' });
+    Object.keys(L.dil).forEach(function (id, i) {
+      out.push({ t: (i + 1) + '. ' + L.dil[id], s: 11, b: 1 });
+      out.push({ t: '    ' + X.side + ': ' + (r[id + '_choice'] || '-') + '   |   ' + X.strong + ': ' + (r[id + '_strength'] || '-') + '   |   ' + X.out + ': ' + (r[id + '_level'] || '-'), s: 10 });
+    });
+    return { lines: out, data: JSON.stringify(L.data), X: X };
+  }
+  // a small PDF made right on the phone (standard fonts, no library)
+  function makePdf(lines, dataLine) {
+    var W = 595, H = 842, M = 50, pages = [[]], y = H - M, fix = function (s) { return String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/[^\x00-\xff]/g, '?').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); };
+    function put(text, size, bold) {
+      var per = Math.floor((W - 2 * M) / (size * 0.52)), words = String(text).split(' '), line = '', rows = [];
+      words.forEach(function (w) { if ((line + ' ' + w).length > per && line) { rows.push(line); line = w; } else line = line ? line + ' ' + w : w; }); rows.push(line);
+      rows.forEach(function (row) { if (y < M + size) { pages.push([]); y = H - M; } if (row.trim()) pages[pages.length - 1].push('BT /F' + (bold ? 2 : 1) + ' ' + size + ' Tf ' + M + ' ' + y + ' Td (' + fix(row) + ') Tj ET'); y -= size * 1.45; });
+    }
+    lines.forEach(function (l) { put(l.t, l.s || 11, l.b); });
+    y -= 8; put('DATA (for Gold Coast Games):', 7, 1);
+    for (var k = 0; k < dataLine.length; k += 118) { if (y < M + 7) { pages.push([]); y = H - M; } pages[pages.length - 1].push('BT /F1 7 Tf ' + M + ' ' + y + ' Td (' + fix(dataLine.slice(k, k + 118)) + ') Tj ET'); y -= 9.5; }
+    var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
+    pages.forEach(function (pg, i) { var pn = objs.length + 1, cn = pn + 1, stream = pg.join('\n'); kids.push(pn + ' 0 R'); objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cn + ' 0 R >>'); objs.push('<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream'); });
+    objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+    var pdf = '%PDF-1.4\n', offs = []; objs.forEach(function (o, i) { offs.push(pdf.length); pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var x = pdf.length; pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n'; offs.forEach(function (o) { pdf += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+    pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF';
+    var bytes = new Uint8Array(pdf.length); for (var i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+    return new Blob([bytes], { type: 'application/pdf' });
+  }
+  function setupSave() {
+    var box = doc.querySelector('[data-save]'); if (!box) return;
+    var L = null; try { L = JSON.parse(load('cca-last') || 'null'); } catch (e) {} if (!L || !L.rec) return;
+    var R = resultsLines(L), to = box.getAttribute('data-email'), body = R.lines.map(function (l) { return l.t; }).join('\n') + '\n\nDATA: ' + R.data + '\n\n' + R.X.note;
+    var mail = box.querySelector('[data-save-mail]'), pdfBtn = box.querySelector('[data-save-pdf]');
+    mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(R.X.subject + (L.rec.code ? ' (' + L.rec.code + ')' : '')) + '&body=' + encodeURIComponent(body);
+    pdfBtn.addEventListener('click', function () {
+      var blob = makePdf(R.lines, R.data), name = 'CCA-2026-results' + (L.rec.code ? '-' + L.rec.code : '') + '.pdf';
+      try { var file = new File([blob], name, { type: 'application/pdf' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: R.X.subject, text: to }).catch(function () {}); return; } } catch (e) {}
+      var u = URL.createObjectURL(blob), l = doc.createElement('a'); l.href = u; l.download = name; doc.body.appendChild(l); l.click(); setTimeout(function () { URL.revokeObjectURL(u); l.remove(); }, 1500);
+    });
+    if (window.CCA_COLLECT_URL) {   // sent in the platform: no email app needed
+      mail.hidden = true; var lead = box.querySelector('.save-lead'); if (lead) lead.hidden = true;
+      var stEl = box.querySelector('[data-save-state]');
+      if (stEl) { stEl.hidden = false; var tick = function () { stEl.textContent = outbox().length ? R.X.sending : R.X.sent; return !outbox().length; }; if (!tick()) { var iv = setInterval(function () { if (tick()) clearInterval(iv); }, 700); } }
+    }
+    box.hidden = false;
+  }
   function goDone(url) {
     fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (t) {
       var d = new DOMParser().parseFromString(t, 'text/html'), m = d.querySelector('main'), cur = doc.querySelector('main');

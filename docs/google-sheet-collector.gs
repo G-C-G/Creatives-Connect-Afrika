@@ -1,6 +1,8 @@
 // CCA 2026: receives each finished onboarding and adds ONE ROW to this Google Sheet. No server, no database.
 // Paste this whole file into Extensions > Apps Script (in the Sheet you want the results in), then Deploy > New deployment > Web app:
 //   Execute as: Me.   Who has access: Anyone.   Copy the Web app URL: that is the collector address. See docs/COLLECT_TO_GOOGLE_SHEET.md.
+var NOTIFY = 'goldcoastgamesghana@gmail.com';   // every finished onboarding is also emailed here
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -15,6 +17,10 @@ function doPost(e) {
     Object.keys(d).forEach(function (k) { if (head.indexOf(k) < 0) head.push(k); });   // new fields become new columns
     sh.getRange(1, 1, 1, head.length).setValues([head]);
     sh.appendRow(head.map(function (h) { return d[h] === undefined ? '' : d[h]; }));
+    try {   // an email to the inbox, so results arrive there as well as in the Sheet (a mail problem never blocks the row)
+      var lines = Object.keys(d).map(function (k) { return k + ': ' + d[k]; }).join('\n');
+      MailApp.sendEmail(NOTIFY, 'CCA 2026 results (' + (d.code || '') + ') ' + (d.first_name || '') + ' ' + (d.surname || ''), lines + '\n\nDATA: ' + JSON.stringify(d));
+    } catch (err) {}
     return out({ ok: true });
   } finally { lock.releaseLock(); }
 }
