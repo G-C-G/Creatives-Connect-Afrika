@@ -461,7 +461,18 @@
   // the beat: locked, a short drum roll, then the reveal
   function settle(area, R, i, ok, extra) {
     state.answers[i] = extra.pick !== undefined ? extra.pick : extra.guess; state.right[i] = ok;
-    var n = 0, roll = setInterval(function () { n++; s('tick'); if (n >= (calm ? 1 : 4)) { clearInterval(roll); setTimeout(function () { reveal(area, R, i, ok, extra); }, 200); } }, 190);
+    var n = 0, roll = setInterval(function () { n++; s('tick'); if (n >= (calm ? 1 : 4)) { clearInterval(roll); mark(area, R, ok, extra); setTimeout(function () { reveal(area, R, i, ok, extra); }, calm ? 250 : 700); } }, 190);
+  }
+  // green for right, red for wrong: the buttons, a flash and a few sparks
+  function mark(area, R, ok, extra) {
+    var box = area.querySelector ? area.querySelector('.wg-opts') : null;
+    if (box && extra.pick !== undefined) [].slice.call(box.children).forEach(function (b, k) { if (k === R.ans) { b.classList.remove('fade'); b.classList.add('right'); } else if (b.classList.contains('locked')) b.classList.add('wrong'); });
+    spark(ok);
+  }
+  function spark(ok) {
+    var col = ok ? 'green' : 'red', f = h('div', { class: 'wg-flash ' + col }); doc.body.appendChild(f);
+    if (!calm) for (var k = 0; k < 18; k++) { var d = h('i', { class: 'wg-spk ' + col }), a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 140; d.style.setProperty('--x', Math.round(Math.cos(a) * r) + 'px'); d.style.setProperty('--y', Math.round(Math.sin(a) * r) + 'px'); f.appendChild(d); }
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1000);
   }
   function reveal(area, R, i, ok, extra) {
     s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
