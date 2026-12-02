@@ -403,8 +403,7 @@
     lc.forEach(function (c, k) {
       c.addEventListener('pointerdown', function (e) {
         if (locked) return; drag = k; c.setPointerCapture && c.setPointerCapture(e.pointerId); e.preventDefault(); var moved = false;
-        var w = wrap.getBoundingClientRect();
-        function move(ev) { moved = true; paint({ x: ev.clientX - w.left, y: ev.clientY - w.top }); }
+        function move(ev) { moved = true; var h2 = window.innerHeight || 600; if (ev.clientY > h2 - 50) window.scrollBy(0, 14); else if (ev.clientY < 50) window.scrollBy(0, -14); var w = wrap.getBoundingClientRect(); paint({ x: ev.clientX - w.left, y: ev.clientY - w.top }); }
         function up(ev) {
           c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up);
           var el = doc.elementFromPoint(ev.clientX, ev.clientY), pos = rc.indexOf(el && el.closest ? el.closest('.wg-mr') : null); drag = null;
@@ -434,11 +433,10 @@
       if (carry) { var tot = carry.right + right_n; settle(area, carry.R, i, tot >= carry.R.needAll, { guess: tot, pairs: carry.pairs.concat(here) }); return; }
       settle(area, R, i, right_n >= R.need, { guess: right_n, pairs: here });
     });
-    function fit() {   // size the rows so the whole board plus the button fits the screen
-      var top = wrap.getBoundingClientRect().top, nl = pairs.length, nr = order.length;
-      var gap = nr > 5 ? 6 : 8, H = Math.max(190, Math.min(nl * 66 + gap * (nl - 1), (window.innerHeight || 600) - top - go.offsetHeight - 40));
-      var rowL = (H - gap * (nl - 1)) / nl, wl = Math.max(60, Math.min(96, Math.round(rowL * 1.9)));
-      wrap.style.setProperty('--mh', Math.round(H) + 'px'); wrap.style.setProperty('--mg', gap + 'px'); wrap.style.gridTemplateColumns = wl + 'px 1fr';
+    function fit() {   // square pictures: as big as fits, never smaller than 72px (the page scrolls a little on short phones)
+      var top = wrap.getBoundingClientRect().top + (window.pageYOffset || 0), nl = pairs.length, gap = 8;
+      var side = Math.max(72, Math.min(104, Math.floor(((window.innerHeight || 600) - top - go.offsetHeight - 40 - gap * (nl - 1)) / nl))), H = nl * side + gap * (nl - 1);
+      wrap.style.setProperty('--mh', H + 'px'); wrap.style.setProperty('--mg', gap + 'px'); wrap.style.gridTemplateColumns = side + 'px 1fr';
     }
     window.addEventListener('resize', function () { fit(); paint(); });
     setTimeout(function () { fit(); paint(); }, 30); setTimeout(function () { fit(); paint(); }, 400);
@@ -478,7 +476,11 @@
     s(ok ? 'chime' : 'miss'); if (R.tone === 'cost') setTimeout(function () { s('cliff'); }, 500);
     var p = h('div', { class: 'wg-reveal ' + (ok ? 'ok' : 'miss') + ' tone-' + R.tone });
     p.appendChild(h('p', { class: 'wg-verdict', text: R.match ? (ok ? 'Correct' : 'Not quite') + ' · ' + extra.guess + ' of ' + (R.match.length + (R.then ? R.then.match.length : 0)) : (ok ? 'Correct' : 'Not quite') }));
-    if (R.match) { var ul = h('ul', { class: 'wg-pairs' }), bad = extra.pairs.filter(function (x) { return !x.ok; }); if (!bad.length) ul.appendChild(h('li', { class: 'ok', text: '\u2713 Every one right.' })); bad.slice(0, 3).forEach(function (x) { ul.appendChild(h('li', { class: 'miss', text: '\u2717 ' + x.P.name + ': ' + x.P.country })); }); if (bad.length > 3) ul.appendChild(h('li', { class: 'miss', text: '+ ' + (bad.length - 3) + ' more' })); p.appendChild(ul); }
+    if (R.match) {
+      var bad = extra.pairs.filter(function (x) { return !x.ok; });
+      if (!bad.length) p.appendChild(h('ul', { class: 'wg-pairs' }, [h('li', { class: 'ok', text: '\u2713 Every one right.' })]));
+      else { var gr = h('div', { class: 'wg-miss n' + bad.length }); bad.forEach(function (x) { gr.appendChild(h('figure', {}, [h('span', { class: 'wg-art', html: pic(x.P.art) }), h('figcaption', {}, [h('b', { text: x.P.country }), doc.createTextNode(x.P.name)])])); }); p.appendChild(gr); }
+    }
     else if (!ok && !R.list) p.appendChild(h('p', { class: 'wg-you', text: 'The answer: ' + R.opts[R.ans].split(' \u00b7 ')[0] + '.' }));
     if (R.big) p.appendChild(h('p', { class: 'wg-big', text: R.big }));
     if (R.bars) { var bx = h('div', { class: 'wg-bars' }); R.bars.forEach(function (b) { var w = Math.round((13 - b[1]) / 12 * 100); bx.appendChild(h('div', { class: 'wg-bar' + (b[1] === 1 ? ' top' : '') }, [h('span', { class: 'wg-bl', text: b[0] }), h('span', { class: 'wg-bt' }, [h('i', { style: 'width:' + w + '%' })]), h('span', { class: 'wg-bn', text: 'No. ' + b[1] })])); }); p.appendChild(bx); }
